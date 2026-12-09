@@ -1,0 +1,60 @@
+.sort-toolbar, .sort-workspace, .sort-editor, .sort-board, .sort-input, .sort-select, .sort-btn, .sort-score-badge, .sort-modal{font-family:inherit;box-sizing:border-box}
+.sort-btn{padding:10px 18px !important;font-family:inherit !important;font-size:0.95rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2;border-radius:8px}
+.sort-btn-primary{background-color:#2b7de9 !important;color:#ffffff !important}
+.sort-btn-primary:hover{background-color:#1b66c9 !important}
+.sort-btn-success{background-color:#28a745 !important;color:#ffffff !important}
+.sort-btn-success:hover{background-color:#218838 !important}
+.sort-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding:14px 18px;background:#ffffff;border-radius:10px;box-shadow:0 2px 8px rgba(0, 0, 0, 0.08)}
+.sort-tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sort-workspace{background:linear-gradient(135deg, #eceff1 0%, #cfd8dc 100%);border:2px solid #b0bec5;border-radius:12px;padding:20px;box-shadow:0 4px 15px rgba(0, 0, 0, 0.08)}
+.sort-board-header{margin-bottom:16px}
+.sort-board-header h2{margin:0 0 6px 0;color:#263238;font-size:1.4rem;font-family:inherit}
+.sort-desc{margin:0;color:#455a64;font-size:0.95rem;font-family:inherit}
+.sort-board{min-height:460px;background-color:rgba(255, 255, 255, 0.65);border-radius:8px;border:1px dashed #90a4ae;padding:20px;display:flex;flex-direction:column;gap:20px}
+.sort-empty-hint{min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#607d8b;font-size:1rem;text-align:center;padding:20px}
+.sort-pool{background:#ffffff;border:1px solid #cfd8dc;border-radius:10px;padding:14px 16px;min-height:82px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 2px 6px rgba(0, 0, 0, 0.05)}
+.sort-pool.drag-over{border-color:#2b7de9;background:#f0f7ff}
+.sort-groups-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:16px;align-items:start}
+.sort-group-box{background:#ffffff;border:2px solid #90a4ae;border-radius:10px;overflow:hidden;min-height:220px;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(0, 0, 0, 0.06);transition:border-color 0.15s, background-color 0.15s}
+.sort-group-box.drag-over{border-color:#2b7de9;background:#f4f9ff}
+.sort-group-header{background:#37474f;color:#ffffff;padding:10px 14px;font-weight:700;font-size:1rem;text-align:center}
+.sort-group-dropzone{padding:12px;flex:1;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.sort-chip{position:relative;min-height:54px;padding:6px 14px;background:#f8fafc;border:2px solid #78909c;border-radius:10px;font-weight:600;font-size:0.95rem;color:#263238;cursor:grab;display:inline-flex;align-items:center;justify-content:center;gap:8px;user-select:none;box-shadow:0 2px 5px rgba(0, 0, 0, 0.08);transition:transform 0.12s, border-color 0.15s, background-color 0.15s}
+.sort-chip:active{cursor:grabbing;transform:scale(1.03)}
+.sort-chip.correct{border-color:#28a745 !important;background-color:#e8f8ec !important;color:#1e7e34 !important}
+.sort-chip.wrong{border-color:#dc3545 !important;background-color:#fdecea !important;color:#b21f2d !important}
+.sort-chip img{width:40px;height:40px;object-fit:cover;border-radius:6px;display:block;flex-shrink:0}
+.sort-zoom-btn{width:24px;height:24px;border-radius:6px;border:none;background:rgba(33, 37, 41, 0.82);color:#ffffff;font-size:0.72rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.sort-zoom-btn:hover{background:#2b7de9}
+.sort-board-footer{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin-top:15px}
+.sort-score-badge{margin-right:auto;background:#ffffff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:0.95rem;box-shadow:0 2px 6px rgba(0, 0, 0, 0.1)}
+.sort-editor{background:#ffffff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0, 0, 0, 0.08)}
+.sort-form-group{margin-bottom:16px}
+.sort-divider{margin:22px 0;border:0;border-top:1px solid #e0e0e0}
+.sort-subtitle{margin:0 0 14px 0;font-family:inherit;color:#222}
+.sort-input{width:100%;padding:10px 14px;margin-top:6px;border:1px solid #ccc;border-radius:6px;font-size:0.95rem;background:#ffffff;color:#222}
+.sort-groups-editor{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.sort-group-edit-chip{display:inline-flex;align-items:center;gap:8px;background:#f5f6f8;border:1px solid #cfd8dc;border-radius:8px;padding:8px 10px}
+.sort-group-edit-chip input{border:1px solid #ccc;border-radius:5px;padding:6px 10px;font-family:inherit;font-size:0.92rem;width:175px}
+.sort-row{display:grid;grid-template-columns:44px minmax(0, 1.4fr) minmax(0, 1fr) auto;gap:14px;align-items:center;background:#f5f6f8;padding:14px 16px;border-radius:8px;border:1px solid #dfe3e8;margin-bottom:12px}
+.sort-row-num{font-weight:700;color:#555;text-align:center}
+.sort-item-box{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sort-item-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sort-select{padding:8px 10px;border-radius:6px;border:1px solid #ccc;background:#ffffff;font-family:inherit;font-size:0.92rem;width:100%}
+.sort-type-select{width:auto}
+.sort-file-input{font-size:0.85rem;max-width:100%;font-family:inherit}
+.sort-img-preview{display:none;align-items:center;gap:8px;font-size:0.85rem;color:#2e7d32;font-weight:600}
+.sort-img-preview img{width:38px;height:38px;object-fit:cover;border-radius:5px;border:1px solid #cfd8dc}
+.sort-delete-btn{padding:10px 14px !important;font-family:inherit !important;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px}
+.sort-editor-actions{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sort-save-btn{margin-left:auto}
+.sort-modal{display:none;position:fixed;z-index:9999;inset:0;background-color:rgba(0, 0, 0, 0.8);align-items:center;justify-content:center;padding:20px}
+.sort-modal.active{display:flex}
+.sort-modal-content{max-width:90vw;max-height:85vh;border-radius:10px;box-shadow:0 10px 30px rgba(0, 0, 0, 0.5);background:#ffffff;padding:8px;object-fit:contain}
+.sort-modal-close{position:absolute;top:20px;right:32px;color:#ffffff;font-size:38px;font-weight:bold;cursor:pointer;line-height:1}
+.sort-modal-close:hover{color:#2b7de9}
+@media (max-width: 768px){
+	.sort-row{grid-template-columns:1fr}
+	.sort-row-num{text-align:left}
+	.sort-delete-btn, .sort-save-btn{margin-left:0;width:100%}
+}

@@ -1,0 +1,7 @@
+input[aria-invalid=true]{border:2px solid #cc4141;background:#fff4f4}
+.red{background-color:#ff6666;color:#193247}
+.orange{background-color:#faa43c;color:#193247}
+.green{background-color:#c2d13b;color:#193247}
+.cyan{background-color:#70f1e0;color:#193247}
+.content_link{cursor:pointer;color:#334155;font-weight:700;font-size:16px;line-height:inherit;margin-top:20px;display:inline-block}
+.content_link:hover{color:#1e293b;transition:all 0.5s}

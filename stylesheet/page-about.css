@@ -1,0 +1,58 @@
+.author-section{display:flex;align-items:center;gap:20px;border:1px solid #ccc;padding:15px;border-radius:20px;max-width:100%;background-color:#f9f9f9;font-family:inherit}
+.author-avatar{width:200px;height:200px;border-radius:50%;background-color:#ddd;background-image:url('/visual/preview/preview_author.jpg');background-size:cover;background-position:center;border:5px solid #bbb}
+.author-info{flex:1}
+.author-name{font-size:30px;font-weight:bold;margin-bottom:15px}
+.author-nick{font-size:18px;margin-bottom:10px}
+.author-links a{margin-right:12px;color:#333;font-size:30px;text-decoration:none;transition:color 0.3s}
+.author-links a:hover{color:#007bff}
+
+html body .content_container_a{align-items:center;gap:32px}
+html body .about_preview{display:block;width:100%;max-width:520px;margin:0 auto;padding:18px;background:#ffd1e1;border:3px solid #1f1b3d;border-radius:32px;box-shadow:6px 6px 0 #1f1b3d;box-sizing:border-box;transform:rotate(-1.5deg)}
+html body .about_quote{position:relative;margin:0 0 18px;padding:18px 22px;font-size:15px;line-height:1.5;font-weight:700;color:#1f1b3d;background:#ffe08a;border:3px solid #1f1b3d;border-radius:22px;box-shadow:5px 5px 0 #1f1b3d}
+html body .about_quote::before{content:"\201C";position:absolute;top:-22px;left:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;font-family:Georgia, serif;font-size:42px;line-height:1;padding-top:12px;box-sizing:border-box;color:#fff;background:#ff4d8d;border:3px solid #1f1b3d;border-radius:50%}
+html body .about_quote blockquote{margin:8px 0 10px}
+html body .about_quote figcaption{margin:0;font-size:14px;font-weight:800;color:#6a3fa0}
+html body .about_description{padding:22px 26px;margin:34px 0 10px;font-size:18px;line-height:1.6;font-weight:700;text-align:left;color:#1f1b3d;background:#fff;border:3px solid #1f1b3d;border-left:14px solid #ffd93d;border-radius:24px;box-shadow:5px 5px 0 #1f1b3d}
+html body .content_title .about_mark{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-right:10px;font-size:20px;vertical-align:middle;color:#1f1b3d;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;transform:rotate(-6deg)}
+html body .about_mark--pink{background:#ff9ec7}
+html body .about_mark--blue{background:#7fd6f5}
+html body .license-container{gap:24px;align-items:stretch}
+html body .license-container .column{background:#fff;border:3px solid #1f1b3d;border-radius:24px;box-shadow:5px 5px 0 #1f1b3d;padding:22px 24px}
+html body .license-container .column:nth-child(1){border-top:14px solid #7fd6f5}
+html body .license-container .column:nth-child(2){border-top:14px solid #ff9ec7}
+html body .license-container .column h2{margin:0 0 14px;font-size:22px;font-weight:900;color:#1f1b3d}
+html body .license-container .column p{color:#1f1b3d;font-weight:600}
+html body .license-container .column a{font-weight:900;color:#6a3fa0;word-break:break-all}
+html body .author-section{gap:28px;padding:26px 28px;background:#fff;border:3px solid #1f1b3d;border-radius:28px;box-shadow:6px 6px 0 #1f1b3d;align-items:flex-start}
+html body .author-avatar{flex:0 0 auto;width:190px;height:190px;border:5px solid #1f1b3d;background-color:#ffd93d;box-shadow:0 0 0 8px #ffd93d, 6px 6px 0 8px #1f1b3d;margin:8px}
+html body .author-name{margin:0 0 8px;font-size:32px;font-weight:900;color:#1f1b3d}
+html body .author-nick{display:inline-block;margin-bottom:14px;padding:3px 14px;font-size:15px;font-weight:900;color:#1f1b3d;background:#b7f0c6;border:2px solid #1f1b3d;border-radius:999px;box-shadow:2px 2px 0 #1f1b3d}
+html body .author-roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+html body .author-roles li{padding:4px 12px;font-size:14px;font-weight:800;color:#1f1b3d;background:#fff3b0;border:2px solid #1f1b3d;border-radius:12px}
+html body .author-links{display:flex;gap:12px;margin-bottom:16px}
+html body .author-links a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0;font-size:22px;color:#1f1b3d;background:#ffd93d;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;transition:transform .2s, box-shadow .2s}
+html body .author-links a:hover{color:#1f1b3d;transform:rotate(-5deg) translateY(-2px);box-shadow:4px 6px 0 #1f1b3d}
+html body .author-manifest .about_description{margin:0;padding:14px 18px;font-size:16px;font-weight:700;background:#f3ecff;border:3px solid #1f1b3d;border-left-width:3px;border-radius:18px;box-shadow:none}
+html[data-theme="dark"] body .about_preview{background:#3a2a5a;border-color:#6e63a8;box-shadow:6px 6px 0 #6e63a8}
+html[data-theme="dark"] body .about_quote{background:#4a3d1a !important;border-color:#6e63a8 !important;box-shadow:5px 5px 0 #6e63a8}
+html[data-theme="dark"] body .about_quote *{color:#f5f0ff !important}
+html[data-theme="dark"] body .about_quote::before{color:#fff !important;border-color:#1f1b3d}
+html[data-theme="dark"] body .about_description, html[data-theme="dark"] body .license-container .column, html[data-theme="dark"] body .author-section{background:#2a2358 !important;border-color:#6e63a8 !important;box-shadow:5px 5px 0 #6e63a8;color:#f5f0ff !important}
+html[data-theme="dark"] body .about_description{border-left-color:#ffd93d !important}
+html[data-theme="dark"] body .license-container .column h2, html[data-theme="dark"] body .license-container .column p, html[data-theme="dark"] body .author-name{color:#f5f0ff !important}
+html[data-theme="dark"] body .license-container .column a{color:#c9b3ff !important}
+html[data-theme="dark"] body .author-manifest .about_description{background:#1b1640 !important;box-shadow:none}
+html[data-theme="dark"] body .author-nick, html[data-theme="dark"] body .author-roles li, html[data-theme="dark"] body .author-links a, html[data-theme="dark"] body .about_mark{color:#1f1b3d !important}
+html[data-theme="dark"] body .author-avatar{border-color:#1f1b3d !important;background-color:#ffd93d !important;box-shadow:0 0 0 8px #ffd93d, 6px 6px 0 8px #6e63a8}
+@media (max-width:900px){
+	html body .author-section{flex-direction:column;align-items:center;text-align:center}
+	html body .author-roles, html body .author-links{justify-content:center}
+	html body .license-container{flex-direction:column}
+	html body .about_preview{max-width:360px}
+}
+@media (max-width:760px){
+	html body .content_container_a{flex-direction:column;align-items:stretch;gap:24px}
+	html body .content_container_a .content_child_list{width:100%;max-width:none;flex-basis:auto}
+	html body .about_preview{max-width:300px}
+	html body .about_description{font-size:16px;padding:16px 18px}
+}

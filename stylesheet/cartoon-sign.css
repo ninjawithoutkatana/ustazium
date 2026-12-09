@@ -1,0 +1,38 @@
+:root{--ink:#1f1b3d;--cream:#fff4d6;--sun:#ffd93d;--sky:#4cc9f0;--bubblegum:#ff6b9d;--lime:#7ed957;--bounce:cubic-bezier(.34, 1.56, .64, 1)}
+body, input{font-family:"Nunito", "Segoe UI", system-ui, sans-serif;color:var(--ink)}
+main{background-color:var(--cream);background-image:radial-gradient(circle at 20px 20px, rgba(31, 27, 61, .09) 2px, transparent 2.5px), radial-gradient(circle at 60px 60px, rgba(255, 107, 157, .16) 3px, transparent 3.5px);background-size:80px 80px}
+.main-box{border:4px solid var(--ink);border-radius:36px;box-shadow:10px 10px 0 var(--shade, #1f1b3d)}
+.visual-box{border:3px solid var(--ink);border-radius:28px}
+.sign-return, .toggle-login{font-weight:800}
+.sign-return:hover, .toggle-login:hover{color:var(--bubblegum)}
+.sign-confirm{background:var(--sun);color:var(--ink);font-weight:900;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--shade, #1f1b3d);transition:transform .2s var(--bounce), box-shadow .2s, background-color .2s}
+.sign-confirm:hover{background:var(--lime);transform:rotate(-1deg);box-shadow:6px 7px 0 var(--shade, #1f1b3d)}
+.sign-confirm:active{transform:translate(4px, 4px);box-shadow:0 0 0 var(--shade, #1f1b3d)}
+.sign-error{background:#ffe3ec;border:3px dashed var(--bubblegum);border-radius:14px;padding:8px 12px;color:var(--ink);font-weight:700}
+.input-form{height:50px}
+.input-field{box-sizing:border-box;background:#fff1b8;border:0;border-bottom:4px solid var(--ink);border-radius:14px 14px 0 0;padding:20px 12px 2px;font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:.95rem;color:var(--ink);transition:background-color .2s, border-color .2s, box-shadow .2s}
+.input-field:hover{background:#ffe98a}
+.input-field.active{border-bottom-color:var(--ink)}
+.input-form label{left:12px;top:50%;font-weight:800;color:#6f6a94}
+.input-field.active+label, .input-field:focus+label{font-size:.68rem;top:11px;color:#b88600}
+.input-field:focus{outline:none;background:#fff;border-bottom-color:var(--sun);box-shadow:none}
+html[data-theme="dark"] .input-field{background:#2b2656;border-bottom-color:var(--sun);color:#fff4d6 !important}
+html[data-theme="dark"] .input-field:hover{background:#352f68}
+html[data-theme="dark"] .input-field:focus{background:#1b1740;border-bottom-color:var(--sun);box-shadow:none}
+html[data-theme="dark"] .input-form label{color:#b9b3e0}
+html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .input-field:focus+label{color:var(--sun)}
+:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+	*, *::before, *::after{animation:none !important;transition-duration:.01ms !important}
+}
+.copyright{color:#6b6b6b !important}
+@media (min-width:861px){
+#signUpForm{justify-content:center;gap:0}
+#signUpForm .input-form{margin-bottom:.95rem}
+#signUpForm .sign-header{margin:.55rem 0 .7rem}
+#signUpForm .sign-logo{margin-bottom:.2rem}
+#signUpForm .sign-rules{margin-top:.7rem;font-size:.72rem;line-height:1.3}
+#signUpForm .copyright{margin-top:.5rem}
+#signUpForm .sign-error{margin-bottom:.7rem}
+}
+html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .input-field:focus+label{color:var(--sun)}

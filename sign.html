@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="./stylesheet/style-sign.css" />
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
+    <title>Ustazium Жүйесіне кіру</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Жүйесіне кіру">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/sign.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon-sign.css?v=opt5">
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <main>
+        <div class="main-box">
+            <div class="content-box">
+                <div class="forms-box">
+
+                    <form autocomplete="off" class="sign-in-form" id="signInForm" novalidate>
+
+                        <div class="sign-logo">
+                            <img class="sign-logo-icon" src="/visual/icon/icon_ustazium.svg" alt="icon-logo">
+                            <p class="sign-logo-text">Қолданушы</p>
+                        </div>
+
+                        <div class="sign-header">
+                            <a class="sign-return" href="/index.html"><i class="fa-solid fa-house"></i> Басты бетшеге оралу</a>
+                            <p class="sign-header-begin">Қош келдіңіз!</p>
+                            <p class="sign-header-login">Әлі тіркелмедіңіз бе?</p>
+                            <a class="toggle-login" href="#signup">Тіркелу</a>
+                        </div>
+                        <p class="sign-error" hidden></p>
+                        <div class="sign-form">
+                            <div class="input-form">
+                                <input class="input-field" type="email" name="email" autocomplete="email" required />
+                                <label>Электронды поштаңыз</label>
+                            </div>
+
+                            <div class="input-form">
+                                <input class="input-field" type="password" name="password" minlength="6" autocomplete="current-password" required />
+                                <label>Құпиясөз</label>
+                            </div>
+
+                            <input class="sign-confirm" type="submit" value="Кіру" />
+                            <p class="sign-rules">Құпиясөзді ұмыттыңыз ба? <a href="/component/support.html">Көмек алыңыз</a>.</p>
+                        </div>
+                        <p class="copyright">&copy;2023-2026 <a href="/index.html">«Ustazium»</a> - Open-source educational platform</p>
+                    </form>
+
+                    <form autocomplete="off" class="sign-up-form" id="signUpForm" novalidate>
+
+                        <div class="sign-logo">
+                            <img class="sign-logo-icon" src="/visual/icon/icon_ustazium.svg" alt="icon-logo">
+                            <p class="sign-logo-text">Қолданушы</p>
+                        </div>
+
+                        <div class="sign-header">
+                            <p class="sign-header-begin">Бастау</p>
+                            <p class="sign-header-login">Сіздің кіру деректеріңіз бар ма?</p>
+                            <a class="toggle-login" href="#signin">Кіру</a>
+                        </div>
+                        <p class="sign-error" hidden></p>
+                        <div class="sign-form">
+                            <div class="input-form">
+                                <input class="input-field" type="text" name="name" minlength="2" autocomplete="name" required />
+                                <label>Есіміңіз</label>
+                            </div>
+
+                            <div class="input-form">
+                                <input class="input-field" type="email" name="email" autocomplete="email" required />
+                                <label>Электронды поштаңыз</label>
+                            </div>
+
+                            <div class="input-form">
+                                <input class="input-field" type="password" name="password" minlength="6" autocomplete="current-password" required />
+                                <label>Құпиясөз</label>
+                            </div>
+
+                            <div class="input-form">
+                                <input class="input-field" type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+                                <label>Ustazium Pass коды</label>
+                            </div>
+
+                            <input class="sign-confirm" type="submit" value="Тіркелу" />
+                            <p class="sign-rules">Ustazium жүйесіне тіркелу арқылы Мен <a href="/component/agreement.html">Қызмет көрсету шарттарымен</a> және <a href="/component/privacypolicy.html">Құпиялылық саясатымен</a> келісемін.</p>
+                        </div>
+
+                        <p class="copyright">&copy;2023-2026 <a href="/index.html">«Ustazium»</a> - Open-source educational platform</p>
+                    </form>
+                </div>
+
+                <div class="visual-box">
+                    <div class="swiffy-slider slider-nav-arrow slider-nav-sm slider-nav-autoplay slider-indicators-dark slider-indicators-outside slider-indicators-highlight" data-slider-nav-autoplay-interval="2600">
+                        <ul class="slider-container">
+                            <li><img loading="lazy" decoding="async" src="/visual/decor/decor_sign(1).svg" class="u1" alt=""></li>
+                            <li><img loading="lazy" decoding="async" src="/visual/decor/decor_sign(2).svg" class="u1" alt=""></li>
+                            <li><img loading="lazy" decoding="async" src="/visual/decor/decor_sign(3).svg" class="u1" alt=""></li>
+                        </ul>
+                    </div>
+
+                    <div class="images-text-box">
+                        <p class="images-text">Өзіңіздің жұмысыңызбен бөлісіңіз, тәжірибе алмасуға өзіңіздің үлесіңізді қосыңыз және материалдар қорын көбейтуге атсалысыңыз!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <script src="/script/account.js?v=8"></script>
+    <script src="/script/sign-page.js?v=9"></script>
+</body>
+
+</html>

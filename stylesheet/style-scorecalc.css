@@ -1,0 +1,71 @@
+:root{font-family:inherit;line-height:1.5}
+.eyebrow{font-weight:bold;letter-spacing:1px;font-size:16px;margin-bottom:8px}
+.sub{margin:0 0 24px}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0}
+.card{flex:1;min-width:180px;background:white;border:1px solid #dde7ef;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0, 0, 0, 0.04)}
+.card strong{display:block;font-size:26px;margin-top:10px;margin-bottom:10px}
+.panel{background:white;border:1px solid #dde7ef;border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 8px rgba(0, 0, 0, 0.04)}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button, select, input, textarea{font:inherit}
+button{background:black;color:white;border:0;border-radius:8px;padding:10px 15px;cursor:pointer}
+button:hover{background:blue;transition:0.2s all}
+button.secondary{background:#eaf2f7;color:black}
+button.secondary:hover{background:#d4e3ee}
+button.delete{background:#fff0ef;color:#ae3941;padding:6px 10px}
+button.delete:hover{background:blue;color:white}
+input, textarea, select{border:1px solid #bccdd9;border-radius:6px;padding:8px;background:white;color:black}
+input:focus, textarea:focus, select:focus{outline:2px solid #1d4ed8;border-color:#1d4ed8;outline-offset:1px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th, td{padding:8px 4px;border-bottom:1px solid #e0e8ee;text-align:center;white-space:nowrap}
+th{background:#eaf3fa;font-size:13px;color:black}
+td input{width:76px;text-align:center;font-weight:bold}
+td input.name{width:210px;text-align:left}
+th input{width:70px;padding:5px;text-align:center}
+th small{display:block;font-weight:normal;margin:4px 0;color:black}
+tbody tr:hover{background:#f8fbfc}
+.result{font-weight:bold;color:black}
+.badge{display:inline-block;border-radius:7px;padding:4px 13px;font-size:19px;font-weight:bold}
+.error{color:#b1303a;font-size:12px;white-space:normal;max-width:170px;text-align:left}
+.muted{color:#657c8d;font-size:13px}
+textarea{width:98%;height:100px;resize:vertical}
+details summary{cursor:pointer;font-weight:bold;color:#334155;margin-bottom:8px}
+a{text-decoration:none}
+footer{font-size:13px;color:black;margin-top:25px;line-height:1.6}
+.formula{background:#f2f6fa;padding:12px;border-radius:8px;color:#193247}
+#status{min-height:24px;margin:8px 0;color:#334155;font-weight:bold}
+.help-link{color:gray;text-decoration:none;transition:color 0.2s ease}
+.help-link:hover{color:#0056b3;text-decoration:underline}
+.table-container{border:1px solid #dde7ef;border-radius:14px;overflow:hidden;background:white;margin-top:15px;box-shadow:0 2px 8px rgba(0, 0, 0, 0.04)}
+.scroll{overflow-x:auto;overflow-y:hidden;width:100%;margin-top:0;border:none;-webkit-overflow-scrolling:touch}
+@media(max-width: 600px){
+	.card{min-width:100%;padding:12px}
+	.card strong{font-size:22px}
+}
+@media print{
+	body{background:white}
+	.tools, .noprint, td:last-child, th:last-child{display:none}
+	.scroll{overflow:visible}
+	.panel{padding:5px;border:0;box-shadow:none}
+	input{border:0 !important;padding:0;width:55px !important}
+	input.name{width:140px !important}
+	th, td{padding:6px 3px;font-size:10px}
+	.cards{margin:10px 0}
+	footer{font-size:10px}
+	@page{size:landscape;margin:10mm}
+}
+.page .panel{border:3px solid #1f1b3d;border-radius:22px;box-shadow:4px 4px 0 #1f1b3d;margin:22px 4px 22px 0}
+.page .panel h2{margin:0 0 16px;font-weight:900}
+.tools{gap:12px}
+.page .tools button{margin:0}
+.page .tools label{display:flex;align-items:center;gap:8px;font-weight:800}
+.page .table-container{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.page .scroll{overflow-x:auto;overflow-y:hidden;padding:0 5px 8px 0}
+.page .scroll table{display:table;width:max-content;min-width:100%;overflow:visible;box-shadow:3px 3px 0 #1f1b3d}
+.card{box-sizing:border-box;border:3px solid #1f1b3d;border-radius:16px;box-shadow:3px 3px 0 #1f1b3d}
+.cards{margin-right:3px}
+.formula{border:3px solid #1f1b3d;border-radius:16px;background:#bfe9ff;color:#1f1b3d}
+@media(max-width:600px){
+	.page .panel{padding:16px 14px}
+	.page .tools button{flex:1 1 auto}
+}

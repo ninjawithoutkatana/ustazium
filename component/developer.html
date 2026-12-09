@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <script>
+        if (
+            navigator.userAgent.match(/iPhone/i) ||
+            navigator.userAgent.match(/iPad/i) ||
+            navigator.userAgent.match(/Android/i) ||
+            navigator.userAgent.match(/Blackberry/i) ||
+            navigator.userAgent.match(/WebOs/i)
+        ) {
+            window.location.replace("/component/notsupported.html");
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1" />
+    <link rel="stylesheet" href="/stylesheet/content.css?v=opt1" />
+    <link rel="stylesheet" href="/stylesheet/resource.css?v=opt1" />
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_application.svg" />
+    <title>Ustazium Developer</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Developer">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/component/developer.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/page-developer.css?v=5">
+</head>
+
+<body>
+
+    <header class="page_header">
+        <div class="page_container">
+            <nav class="page_navigate">
+                <a class="page_navigate_logotype" href="/index.html">
+                    <img class="page_navigate_logotype_icon" src="/visual/icon/icon_ustazium.svg" alt="logotype_icon" />
+                </a>
+                <ul class="page_navigate_menu"></ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page_section">
+        <div class="page_container">
+
+            <div class="dev-hero">
+                <div class="dev-hero_body">
+                    <span class="dev-hero_tag"><i class="fas fa-code"></i> Developer</span>
+                    <h1 class="dev-hero_title">Ustazium Developer</h1>
+                    <p class="dev-hero_text">Біз қосымшаны пайдалануға оңай, жылдам жүктелетіндей етіп жасауға тырысудамыз. Сонымен қатар, сіздердің қолдауларыңыз біз үшін маңызды 💖</p>
+                </div>
+                <svg class="dev-hero_art" viewBox="0 0 280 220" aria-hidden="true">
+                    <g stroke="#1f1b3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M30 40l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#ffd93d"/>
+                        <path d="M246 28l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#ff7eb6"/>
+                        <circle cx="250" cy="110" r="7" fill="#7be0d3"/>
+                        <rect x="40" y="148" width="200" height="14" rx="7" fill="#ffd93d"/>
+                        <rect x="62" y="48" width="156" height="104" rx="12" fill="#fff"/>
+                        <rect x="72" y="58" width="136" height="84" rx="6" fill="#1f1b3d"/>
+                        <path d="M104 84l-16 16 16 16" fill="none" stroke="#ffd93d" stroke-width="7"/>
+                        <path d="M176 84l16 16-16 16" fill="none" stroke="#7be0d3" stroke-width="7"/>
+                        <path d="M148 80l-16 40" fill="none" stroke="#ff7eb6" stroke-width="7"/>
+                        <path d="M150 162h-20l4 12h12z" fill="#fff"/>
+                        <rect x="198" y="170" width="38" height="34" rx="6" fill="#ff7eb6"/>
+                        <path d="M236 178h8a8 8 0 010 18h-8" fill="none"/>
+                        <path d="M210 160c-4-8 4-8 0-16M222 160c-4-8 4-8 0-16" fill="none" stroke="#fff"/>
+                        <circle cx="62" cy="186" r="20" fill="#ffd1e1"/>
+                        <path d="M52 182v2M72 182v2" fill="none" stroke-width="5"/>
+                        <path d="M55 192q7 6 14 0" fill="none"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="dev-grid">
+                <article class="dev-card dev-card--home">
+                    <span class="dev-card_icon"><i class="fas fa-home"></i></span>
+                    <h3 class="dev-card_title">Сайтқа оралу</h3>
+                    <p class="dev-card_text">Басты бетке қайта оралып, негізгі мәзірлер мен жаңалықтарға қол жеткізу.</p>
+                    <a href="/index.html" class="dev-card_btn">Басты бетшеге оралу <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="dev-card dev-card--map">
+                    <span class="dev-card_icon"><i class="fa-solid fa-globe"></i></span>
+                    <h3 class="dev-card_title">Сайт картасы</h3>
+                    <p class="dev-card_text">Сайттағы барлық беттер мен бөлімдердің толық тізімі мен құрылымы.</p>
+                    <label class="dev-card_btn" for="open-dialog">Сайт картасын көру <i class="fas fa-arrow-right"></i></label>
+                </article>
+
+                <article class="dev-card dev-card--support">
+                    <span class="dev-card_icon"><i class="fa-solid fa-mug-hot"></i></span>
+                    <h3 class="dev-card_title">Жобаны қолдау</h3>
+                    <p class="dev-card_text">Егер жобамызды ұнатсаңыз, қолдау көрсетіп, дамытуға көмектесіңіз.</p>
+                    <a href="https://wa.me/77789517778?text=#" target="_blank" rel="noopener noreferrer" class="dev-card_btn">Қолдау көрсету <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="dev-footer">
+        <svg class="dev-footer_wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22c50 0 50-18 100-18s50 18 100 18 50-18 100-18 50 18 100 18 50-18 100-18 50 18 100 18 50-18 100-18 50 18 100 18 50-18 100-18 50 18 100 18 50-18 100-18 50 18 100 18V40z"/></svg>
+        <div class="page_container">
+            <div class="dev-footer_grid">
+                <div class="dev-footer_brand">
+                    <a class="dev-footer_logo" href="/index.html">Ustazium</a>
+                    <p class="dev-footer_about">Қол ұшын созыңыз! Сіз бұл жобаны қолдауыңыз арқылы одан әрі дамуына үлкен үлес қосасыз!</p>
+                    <div class="dev-footer_owl">
+                        <svg viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="66" rx="34" ry="36" fill="#9b5de5" stroke="#1f1b3d" stroke-width="4"/><ellipse cx="50" cy="76" rx="20" ry="22" fill="#fff4d6" stroke="#1f1b3d" stroke-width="3"/><circle cx="36" cy="52" r="13" fill="#fff" stroke="#1f1b3d" stroke-width="4"/><circle cx="64" cy="52" r="13" fill="#fff" stroke="#1f1b3d" stroke-width="4"/><circle cx="37" cy="53" r="5" fill="#1f1b3d"/><circle cx="63" cy="53" r="5" fill="#1f1b3d"/><path d="M44 62 L56 62 L50 72 Z" fill="#ff9f1c" stroke="#1f1b3d" stroke-width="3" stroke-linejoin="round"/><path d="M16 28 L50 12 L84 28 L50 42 Z" fill="#1f1b3d"/><rect x="34" y="34" width="32" height="8" rx="3" fill="#1f1b3d"/><path d="M84 28 L88 48" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="50" r="4" fill="#ffd93d"/></svg>
+                        <span class="dev-footer_bubble">Сабақ жақсы өтсін!</span>
+                    </div>
+                </div>
+
+                <nav class="dev-footer_col" aria-label="Жылдам сілтемелер">
+                    <h4 class="dev-footer_head">Жылдам сілтемелер</h4>
+                    <a class="dev-footer_link" href="/fragment/content.html">Бөлімдер</a>
+                    <a class="dev-footer_link" href="/fragment/instrument.html">Құралдар</a>
+                    <a class="dev-footer_link" href="/fragment/material.html">Материалдар</a>
+                    <a class="dev-footer_link" href="/fragment/interactive.html">Interactive</a>
+                    <a class="dev-footer_link" href="/component/support.html">Қолдау</a>
+                </nav>
+
+                <div class="dev-footer_col">
+                    <h4 class="dev-footer_head">Байланыс</h4>
+                    <a class="dev-chip dev-chip--red" href="https://www.youtube.com/channel/UCgsBtFRV--wrICXphD-H3Sg?sub_confirmation=1"><img loading="lazy" decoding="async" src="/visual/icon/icon_youtube.svg" alt=""><span>YouTube</span></a>
+                    <a class="dev-chip dev-chip--blue" href="https://t.me/edufilebot"><img loading="lazy" decoding="async" src="/visual/icon/icon_telegram.svg" alt=""><span>Telegram-бот</span></a>
+                    <a class="dev-chip dev-chip--green" href="tel:77789517778"><img loading="lazy" decoding="async" src="/visual/icon/icon_whatsapp.svg" alt=""><span>+7 (778) 951-77-78</span></a>
+                    <a class="dev-chip dev-chip--yellow" href="mailto:diplomatpanda@protonmail.com"><img loading="lazy" decoding="async" src="/visual/icon/icon_mail.svg" alt=""><span>diplomatpanda@protonmail.com</span></a>
+                </div>
+            </div>
+
+            <div class="dev-footer_bottom">
+                <span class="dev-footer_version">v9.4.2 <i>(build#1226)</i></span>
+                <p class="dev-footer_copy">&copy;2023-2026 <a class="page_footnote_copy_link" href="/component/developer.html">ninjawithoutkatana</a> - <a class="page_footnote_copy_link" href="/index.html">«Ustazium»</a> -
+                    Open-source educational
+                    platform. This project is licensed under the <a class="page_footnote_copy_link" href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener noreferrer">GNU
+                        GPL v3</a>.</p>
+                <a class="dev-footer_top" href="#" aria-label="Жоғары көтерілу" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="material_container">
+        <input type="checkbox" id="open-dialog" class="dialog_toggle" />
+        <div class="dialog_backstage"></div>
+        <div class="dialog" style="width: 50vw;">
+            <label class="dialog_close" for="open-dialog"></label>
+            <div class="dialog_content">
+                <h1 class="dialog_title"><i class="fas fa-sitemap"></i> Сайт картасы</h1>
+                <div class="dialog_home u4">
+                    <div class="material_details_list">
+                        <p class="dialog_description_title">Сайт картасы - бұл сайттың құрылымы мен барлық беттерінің тізімі. Ол сізге сайттың барлық бөлімдері мен беттерін жылдам табуға көмектеседі.</p>
+
+                        <ul class="dialog_description u28">
+                            <li class="nav_item"><i class="fas fa-home icon_fix"></i> <a class="sitemap_link" href="/index.html">index</a></li>
+
+                            <li class="nav_item"><i class="fas fa-sign-in-alt icon_fix"></i> <a class="sitemap_link" href="/sign.html">sign</a>
+                                <ul class="u3">
+                                    <li class="nav_item"><i class="fas fa-life-ring icon_fix"></i> <a class="sitemap_link" href="/component/support.html">support</a></li>
+                                    <li class="nav_item"><i class="fas fa-file-contract icon_fix"></i> <a class="sitemap_link" href="/component/privacypolicy.html">privacypolicy</a></li>
+                                    <li class="nav_item"><i class="fas fa-file-alt icon_fix"></i> <a class="sitemap_link" href="/component/agreement.html">agreement</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav_item"><i class="fas fa-file-alt icon_fix"></i> <a class="sitemap_link" href="/fragment/content.html">content</a>
+                                <ul class="u3">
+                                    <li class="nav_item"><i class="fas fa-tools icon_fix"></i> <a class="sitemap_link" href="/fragment/instrument.html">instrument</a>
+                                        <ul class="u3">
+                                            <li class="nav_item"><i class="fas fa-chalkboard-teacher icon_fix"></i> <a class="sitemap_link" href="/instrument/board.html">board</a></li>
+                                            <li class="nav_item"><i class="fas fa-chalkboard icon_fix"></i> <a class="sitemap_link" href="/instrument/classroom.html">classroom</a></li>
+                                            <li class="nav_item"><i class="fas fa-border-all icon_fix"></i> <a class="sitemap_link" href="/instrument/crossword.html">crossword</a></li>
+                                            <li class="nav_item"><i class="fas fa-pen icon_fix"></i> <a class="sitemap_link" href="/instrument/fillgaps.html">fillgaps</a></li>
+                                            <li class="nav_item"><i class="fas fa-object-group icon_fix"></i> <a class="sitemap_link" href="/instrument/groupsort.html">groupsort</a></li>
+                                            <li class="nav_item"><i class="fas fa-image icon_fix"></i> <a class="sitemap_link" href="/instrument/imagegenerator.html">imagegenerator</a></li>
+                                            <li class="nav_item"><i class="fas fa-file-lines icon_fix"></i> <a class="sitemap_link" href="/instrument/textkit.html">textkit</a></li>
+                                            <li class="nav_item"><i class="fas fa-link icon_fix"></i> <a class="sitemap_link" href="/instrument/matching.html">matching</a></li>
+                                            <li class="nav_item"><i class="fas fa-coins icon_fix"></i> <a class="sitemap_link" href="/instrument/million.html">million</a></li>
+                                            <li class="nav_item"><i class="fas fa-dove icon_fix"></i> <a class="sitemap_link" href="/instrument/owljump.html">owljump</a></li>
+                                            <li class="nav_item"><i class="fas fa-magnifying-glass icon_fix"></i> <a class="sitemap_link" href="/instrument/wordsearch.html">wordsearch</a></li>
+                                            <li class="nav_item"><i class="fas fa-brush icon_fix"></i> <a class="sitemap_link" href="/instrument/oiqor.html">oiqor</a></li>
+                                            <li class="nav_item"><i class="fas fa-comment-dots icon_fix"></i> <a class="sitemap_link" href="/instrument/openfield.html">openfield</a></li>
+                                            <li class="nav_item"><i class="fas fa-qrcode icon_fix"></i> <a class="sitemap_link" href="/instrument/qrgenerator.html">qrgenerator</a></li>
+                                            <li class="nav_item"><i class="fas fa-question icon_fix"></i> <a class="sitemap_link" href="/instrument/quizmaker.html">quizmaker</a></li>
+                                            <li class="nav_item"><i class="fas fa-percent icon_fix"></i> <a class="sitemap_link" href="/instrument/scorecalculate.html">scorecalculate</a></li>
+                                            <li class="nav_item"><i class="fas fa-percent icon_fix"></i> <a class="sitemap_link" href="/instrument/scorecalculate-lower.html">scorecalculate-lower</a></li>
+                                            <li class="nav_item"><i class="fas fa-list-ol icon_fix"></i> <a class="sitemap_link" href="/instrument/scorekeeper.html">scorekeeper</a></li>
+                                            <li class="nav_item"><i class="fas fa-stopwatch icon_fix"></i> <a class="sitemap_link" href="/instrument/stopwatch.html">stopwatch</a></li>
+                                            <li class="nav_item"><i class="fas fa-random icon_fix"></i> <a class="sitemap_link" href="/instrument/teamrandomizer.html">teamrandomizer</a></li>
+                                            <li class="nav_item"><i class="fas fa-hourglass-start icon_fix"></i> <a class="sitemap_link" href="/instrument/timer.html">timer</a></li>
+                                            <li class="nav_item"><i class="fas fa-spinner icon_fix"></i> <a class="sitemap_link" href="/instrument/wheelofnames.html">wheelofnames</a></li>
+                                            <li class="nav_item"><i class="fas fa-cloud icon_fix"></i> <a class="sitemap_link" href="/instrument/wordcloud.html">wordcloud</a></li>
+                                            <li class="nav_item"><i class="fas fa-file-alt icon_fix"></i> <a class="sitemap_link" href="/instrument/worksheet.html">worksheet</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav_item"><i class="fas fa-layer-group icon_fix"></i><a class="sitemap_link" href="/fragment/platform.html">platform</a>
+                                        <ul class="u3">
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-a.html">platform-a</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-b.html">platform-b</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-c.html">platform-c</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-d.html">platform-d</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-e.html">platform-e</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-f.html">platform-f</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-g.html">platform-g</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-h.html">platform-h</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-i.html">platform-i</a></li>
+                                            <li class="nav_item"><i class="fas fa-cube icon_fix"></i><a class="sitemap_link" href="/fragment/platform-j.html">platform-j</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav_item"><i class="fas fa-cubes icon_fix"></i> <a class="sitemap_link" href="/fragment/interactive.html">interactive</a></li>
+                                    <li class="nav_item"><i class="fas fa-book icon_fix"></i> <a class="sitemap_link" href="/fragment/material.html">material</a></li>
+                                    <li class="nav_item"><i class="fas fa-layer-group icon_fix"></i> <a class="sitemap_link" href="/fragment/resource.html">resource</a></li>
+                                    <li class="nav_item"><i class="fas fa-clipboard-list icon_fix"></i> <a class="sitemap_link" href="/fragment/specification.html">specification</a></li>
+
+                                </ul>
+                            </li>
+
+                            <li class="nav_item"><i class="fas fa-info-circle icon_fix"></i> <a class="sitemap_link" href="/fragment/about.html">about</a></li>
+                            <hr>
+                            <p class="dialog_description_title u29">Current software version: (#ustazium9.3.12.26)<br>For testing</p>
+
+                            <li class="nav_item"><i class="fas fa-user-cog icon_fix"></i> <a class="sitemap_link" href="/component/developer.html">developer</a>
+                                <ul class="u3">
+                                    <li class="nav_item"><i class="fas fa-exclamation-triangle icon_fix"></i> <a class="sitemap_link" href="/component/error.html">error</a></li>
+                                    <li class="nav_item"><i class="fas fa-ban icon_fix"></i> <a class="sitemap_link" href="/component/denied.html">denied</a></li>
+                                    <li class="nav_item"><i class="fas fa-ban icon_fix"></i> <a class="sitemap_link" href="/component/notsupported.html">notsupported</a></li>
+                                    <li class="nav_item"><i class="fas fa-unlink icon_fix"></i> <a class="sitemap_link" href="/404.html">404</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

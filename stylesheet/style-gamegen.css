@@ -1,0 +1,51 @@
+.gg-wrap{display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto;padding:6px 0 30px;font-family:"Nunito", system-ui,sans-serif;color:#1f1b3d}
+.gg-card{padding:20px;background:#fffdf6;border:4px solid #1f1b3d;border-radius:24px;box-shadow:6px 6px 0 #1f1b3d}
+.gg-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.gg-title{margin:0;font-size:22px;font-weight:900;color:#1f1b3d !important}
+.gg-quota{display:flex;align-items:center;gap:8px;padding:5px 14px;font-size:14px;font-weight:900;background:#dff6ff;border:2px solid #1f1b3d;border-radius:999px}
+.gg-quota b{display:inline-flex;gap:4px}
+.gg-quota i{width:12px;height:12px;border:2px solid #1f1b3d;border-radius:50%;background:#7ed957}
+.gg-quota i.off{background:#fff}
+.gg-text{width:100%;min-height:130px;padding:14px;font:inherit;font-size:16px;font-weight:700;line-height:1.5;color:#1f1b3d;background:#fff;border:3px solid #1f1b3d;border-radius:16px;resize:vertical;box-sizing:border-box}
+.gg-text:focus{outline:none;box-shadow:0 0 0 4px #ffd93d}
+.gg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.gg-count{font-size:13px;font-weight:800;opacity:.7}
+.gg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gg-chip{all:unset;padding:5px 13px;font-size:13px;font-weight:900;cursor:pointer;background:#fff;border:2px solid #1f1b3d;border-radius:999px;transition:transform .15s,background .15s}
+.gg-chip:hover{background:#ffd93d;transform:translateY(-2px)}
+.gg-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.gg-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;font-size:15px;font-weight:900;cursor:pointer;color:#1f1b3d;background:#ffd93d;border:3px solid #1f1b3d;border-radius:16px;box-shadow:4px 4px 0 #1f1b3d;transition:transform .15s,box-shadow .15s}
+.gg-btn:hover{transform:translate(-2px,-2px)}
+.gg-btn:active{transform:translate(3px,3px);box-shadow:none}
+.gg-btn.alt{background:#fff;padding:8px 14px;font-size:13px}
+.gg-btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 #1f1b3d}
+.gg-wait{font-size:14px;font-weight:800}
+.gg-edit{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:800}
+.gg-edit input{width:18px;height:18px;accent-color:#7c5cff}
+.gg-msg{margin-top:12px;padding:10px 14px;font-size:14px;font-weight:800;background:#ffe3e3;border:2px solid #1f1b3d;border-radius:14px}
+.gg-msg[hidden]{display:none}
+.gg-stage{position:relative;display:flex;flex-direction:column;gap:12px}
+.gg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gg-bar-btns{display:flex;flex-wrap:wrap;gap:8px}
+.gg-frame{display:block;width:100%;height:min(74vh,640px);background:#fff;border:4px solid #1f1b3d;border-radius:18px}
+.gg-empty{padding:46px 18px;text-align:center;font-weight:800;opacity:.6;border:3px dashed #1f1b3d;border-radius:18px}
+.gg-loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 18px;text-align:center;font-weight:900;border:3px dashed #1f1b3d;border-radius:18px;background:#f4efff}
+.gg-dots{display:flex;gap:10px}
+.gg-dots i{width:20px;height:20px;border:3px solid #1f1b3d;border-radius:6px;animation:gg-bounce .9s ease-in-out infinite}
+.gg-dots i:nth-child(1){background:#ffd93d}
+.gg-dots i:nth-child(2){background:#ff6b9d;animation-delay:.15s}
+.gg-dots i:nth-child(3){background:#4cc9f0;animation-delay:.3s}
+@keyframes gg-bounce{50%{transform:translateY(-16px) rotate(90deg)}}
+.gg-hint{font-size:13px;font-weight:700;opacity:.7}
+html[data-theme="dark"] .gg-card{background:#252046;border-color:#6e63a8;box-shadow:6px 6px 0 #6e63a8;color:#fff}
+html[data-theme="dark"] .gg-wrap, html[data-theme="dark"] .gg-title{color:#fff !important}
+html[data-theme="dark"] .gg-quota, html[data-theme="dark"] .gg-chip, html[data-theme="dark"] .gg-btn.alt{color:#1f1b3d}
+html[data-theme="dark"] .gg-loading{background:#2f2960;border-color:#6e63a8}
+html[data-theme="dark"] .gg-empty{border-color:#6e63a8}
+html[data-theme="dark"] .gg-msg{color:#1f1b3d}
+@media(max-width:600px){
+	.gg-card{padding:14px;border-radius:20px;box-shadow:4px 4px 0 #1f1b3d}
+	.gg-frame{height:64vh}
+}
+.gg-chips-label{margin:14px 0 0;font-size:14px;font-weight:900}
+.gg-chips-label+.gg-chips{margin-top:8px}

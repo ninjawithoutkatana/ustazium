@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_percent_lower.svg">
+    <title>Ustazium 2-4 сынып тоқсандық сапа пайызын есептеу</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium 2-4 сынып тоқсандық сапа пайызын есептеу">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/scorecalculate-lower.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="stylesheet" href="/stylesheet/style-scorecalc.css?v=opt2">
+    <link rel="stylesheet" href="/stylesheet/page-scorecalculate-lower.css?v=opt1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Тоқсандық сапа пайызын есептеу</h1>
+                <p class="application-version">APPLICATION?Ustaziumscorecalculate/v2.5(#ustazium9.3.12.26)/ID:app11_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app11_">
+                    <form class="stars">
+                        <input type="radio" id="app11_5" name="app11_" value="5"><label for="app11_5">★</label>
+                        <input type="radio" id="app11_4" name="app11_" value="4"><label for="app11_4">★</label>
+                        <input type="radio" id="app11_3" name="app11_" value="3"><label for="app11_3">★</label>
+                        <input type="radio" id="app11_2" name="app11_" value="2"><label for="app11_2">★</label>
+                        <input type="radio" id="app11_1" name="app11_" value="1"><label for="app11_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="eyebrow">Оқушылардың сапасын алдын-ала есептеу · 2–4 сыныптар</div>
+            <p class="sub">Оқушылардың аты-жөнін және жинаған ұпайларын енгізіңіз — жалпы пайыз бен ұсынылатын баға автоматты түрде есептеледі.<br><i class="fas fa-exclamation-triangle" style="color: #ff0000;"></i> Деректер осы браузер бетінде есептеледі. Бетті қайта ашқанда енгізілген мәндер сақталмайды. Нәтижені сақтау үшін CSV жүктеңіз.</p>
+
+            <div class="panel">
+                <h2>Оқушылар тізімі</h2>
+                <div class="tools">
+                    <label for="grade">Сынып:</label>
+                    <select id="grade">
+                        <option>2-сынып</option>
+                        <option>3-сынып</option>
+                        <option>4-сынып</option>
+                    </select>
+                    <label for="abcount">АБ саны:</label>
+                    <select id="abcount">
+                        <option>1</option>
+                        <option selected>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                    </select>
+                    <button id="add"><i class="fas fa-plus"></i> Оқушы қосу</button>
+                    <button class="secondary" id="sample"><i class="fas fa-magic"></i> Үлгі қосу</button>
+                    <button class="secondary" id="csv"><i class="fas fa-file-csv"></i> CSV жүктеу (Excel)</button>
+                    <button class="secondary" id="print"><i class="fas fa-print"></i> Басып шығару / PDF</button>
+                </div>
+
+                <details class="noprint u6">
+                    <summary>Оқушылар тізімін бірден енгізу</summary>
+                    <p class="muted">Әр жолға бір оқушының аты-жөнін жазыңыз. Тізімдегі оқушылардың соңына қосылады.</p>
+                    <textarea id="names" aria-label="Оқушылар тізімі" placeholder="Оқушының аты-жөні&#10;Оқушының аты-жөні"></textarea>
+                    <button id="batch" class="u15"><i class="fas fa-list"></i> Тізімді қосу</button>
+                </details>
+
+                <div id="status" class="status" role="status" aria-live="polite"></div>
+                <div class="table-container">
+                    <div class="scroll">
+                        <table aria-label="Оқушылардың тоқсандық нәтижелері">
+                            <thead id="head"></thead>
+                            <tbody id="body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="muted u6">ФБ пайызын 0–50 аралығында енгізіңіз: журналға өткен кезде тиісті оқушының ФБ пайызын көшіріп салыңыз. ФБ пайызын көрсету жолағында үтір де, нүкте де қабылданады. АБ үшін ең жоғары ұпай сыныпқа қарай автоматты түрде орнатылады.</p>
+                <p class="muted u2">Толық тоқсандық нәтиже үшін барлық жоспарланған жұмысты енгізіңіз. ФБ пайызы және кемінде бір АБ болмаса, жалпы пайыз бен баға көрсетілмейді.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Есептеу формуласы</h2>
+                <div class="cards">
+                    <div class="card">Формативті бағалар<strong>50%</strong>Дайын %ФБ мәні енгізіледі</div>
+                    <div class="card">Аралық бағалау<strong>50%</strong>АБ ұпайларының қосындысы</div>
+                </div>
+                <div class="formula">Жалпы пайыз = енгізілген %ФБ + %АБ<br><br>Ұсынылатын баға бүтін санға жуықталған жалпы пайыздан анықталады: <br><b>0–39% → 2</b> · <b>40–64% → 3</b> · <b>65–84% → 4</b> · <b>85–100% → 5</b></div>
+                <p class="muted u16">Аралық есептер жуықталмайды. <b>Жалпы пайыз</b> көрсеткіші нақты және жуықталған пайызбен көрсетіледі. Ұсынылатын баға — есептік нәтиже; қорытынды бағаны мұғалім қояды. Есептеу ережесі: <a class="help-link" href="https://help.bilimland.kz/l_kaz/knowledge_base/item/368231" target="_blank" rel="noopener">BilimClass — журналдағы мәндерді есептеу</a>; <a class="help-link" href="https://help.bilimland.kz/l_kaz/knowledge_base/item/354267" target="_blank" rel="noopener">бағалау шкаласы және үлгерімді есептеу</a>. <span class="u17">(09.2026 бойынша негізге алынды)</span></p>
+                <p class="navigationmenu-link u18" onclick="javascript:window.open('https://www.bilimclass.kz/2026/frontoffice/dashboard/')">BilimClass өту <i class="fas fa-external-link-alt"></i></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="/script/rating.js"></script>
+    <script src="/script/application/scorecalculate-l.js"></script>
+</body>
+
+</html>

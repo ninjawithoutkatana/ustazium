@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Ustazium Classroom — сабаққа арналған интерактивті сынып тақтасы: таймер, кездейсоқ оқушы, топтар, бор, құжаттар.">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Classroom — интерактивті сынып тақтасы">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/classroom.html">
+
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
+    <title>Интерактивті сынып тақтасы — Ustazium</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <noscript><p class="u41">Ustazium Classroom жұмыс істеуі үшін JavaScript қосылуы тиіс.</p></noscript>
+
+    <div id="classroomBoard">
+
+        <canvas id="screenChalkCanvas"></canvas>
+
+        <div id="chalkToolbar" class="fixed top-3.5 left-1/2 -translate-x-1/2 z-[9500] items-center gap-1.5 px-3 py-1.5">
+            <span class="text-[11px] font-bold text-amber-300 mr-1 hidden md:inline">
+                <i class="fas fa-chalkboard-teacher mr-1"></i>Бор
+            </span>
+            <button data-chalk-color="#ffffff" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-amber-300 ring-2 ring-white/60 transition hover:scale-110" style="background:#ffffff;" title="Ақ бор"></button>
+            <button data-chalk-color="#fde047" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-white/50 transition hover:scale-110" style="background:#fde047;" title="Сары бор"></button>
+            <button data-chalk-color="#7dd3fc" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-white/50 transition hover:scale-110" style="background:#7dd3fc;" title="Көгілдір бор"></button>
+            <button data-chalk-color="#86efac" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-white/50 transition hover:scale-110" style="background:#86efac;" title="Жасыл бор"></button>
+            <button data-chalk-color="#fda4af" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-white/50 transition hover:scale-110" style="background:#fda4af;" title="Қызғылт бор"></button>
+            <button data-chalk-color="#ef4444" class="chalk-color-btn w-5 h-5 rounded-full border-2 border-white/50 transition hover:scale-110" style="background:#ef4444;" title="Қызыл бор"></button>
+
+            <div class="w-px h-4 bg-white/20 mx-0.5"></div>
+
+            <input type="range" id="chalkSizeInput" class="w-14 accent-amber-400 cursor-pointer" min="2" max="18" value="5" title="Бор қалыңдығы">
+
+            <button id="chalkEraserBtn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition" title="Өшіргіш">
+                <i class="fas fa-eraser"></i>
+            </button>
+            <button id="chalkClearBtn" class="px-2 py-1 rounded-lg bg-red-500/25 hover:bg-red-500/45 text-red-200 text-xs font-semibold transition" title="Экрандағы борды өшіру">
+                <i class="fas fa-trash-alt mr-1"></i><span class="hidden sm:inline">Өшіру</span>
+            </button>
+            <button id="chalkExitBtn" class="px-2 py-1 rounded-lg bg-emerald-500/30 hover:bg-emerald-500/50 text-emerald-200 text-xs font-bold transition" title="Бор режимінен шығу (Esc)">
+                <i class="fas fa-check"></i>
+            </button>
+        </div>
+
+        <div class="fixed top-3.5 left-3.5 z-[8500] flex items-center gap-2">
+            <a href="/fragment/instrument.html" title="Артқа қайту" aria-label="Артқа қайту" class="cs-brand cs-brand-icon flex items-center px-3 py-1.5">
+                <img class="w-6 h-6 rounded-lg object-contain" src="/visual/icon/icon_ustazium.svg" alt="Ustazium"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2256%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2222%22>U</text></svg>';">
+            </a>
+            <button type="button" id="btnAbout" class="cs-brand flex items-center gap-2.5 px-3 py-1.5" aria-haspopup="dialog">
+                <span class="cs-brand-name">Ustazium Classroom</span><i class="fas fa-circle-info cs-info-ico"></i>
+            </button>
+        </div>
+
+        <div class="fixed top-3.5 right-3.5 z-[9500] flex items-center gap-2">
+            <button id="btnToggleChalk" title="Бүкіл экранға сызу (Бор режимі)"
+                    class="cs-fab cs-fab-wide">
+                <i class="fas fa-chalkboard-teacher text-xs"></i>
+                <span class="hidden sm:inline">Бор</span>
+            </button>
+            <button id="btnClearBoard" title="Барлық виджеттерді жабу"
+                    class="cs-fab cs-fab-wide">
+                <i class="fas fa-trash-alt text-xs"></i>
+                <span class="hidden sm:inline">Тазарту</span>
+            </button>
+            <button id="btnLockBoard" title="Экранды бұғаттау / Ашу"
+                    class="cs-fab cs-fab-sq">
+                <i class="fas fa-lock-open text-xs" id="lockIcon"></i>
+            </button>
+            <button id="btnToggleDock" title="Төменгі панельді жасыру/көрсету"
+                    class="cs-fab cs-fab-sq">
+                <i class="fas fa-eye-slash text-xs" id="dockEyeIcon"></i>
+            </button>
+            <button id="btnNativeFullscreen" title="Браузерді толық экранға ашу (F11)"
+                    class="cs-fab cs-fab-sq">
+                <i class="fas fa-expand text-xs" id="fsIcon"></i>
+            </button>
+        </div>
+
+        <div id="boardLockOverlay" class="fixed inset-0 z-[9400] bg-slate-950/20 backdrop-blur-[1px] items-end justify-center pb-24">
+            <div class="px-4 py-2 rounded-2xl bg-slate-900/90 text-white text-xs font-semibold border border-white/20 shadow-xl flex items-center gap-2">
+                <i class="fas fa-lock text-amber-400"></i>
+                <span>Тақта бұғатталған. Өзгерту үшін жоғарғы оң жақтағы құлыпты ашыңыз.</span>
+            </div>
+        </div>
+
+        <div id="widgetsLayer" class="relative w-full h-full"></div>
+
+        <div id="boardToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 transition-opacity duration-300">
+            <div class="px-4 py-2 rounded-2xl bg-slate-900/90 text-white text-xs sm:text-sm font-medium shadow-2xl border border-white/15 backdrop-blur-md flex items-center gap-2">
+                <i class="fas fa-info-circle text-sky-400"></i>
+                <span id="boardToastMsg">Хабарлама</span>
+            </div>
+        </div>
+
+        <div class="cs-dock-wrapper" id="dockWrapper">
+            <div class="cs-dock" id="dockBar">
+                <button class="dock-btn" data-widget="background" title="Тақта фонын өзгерту">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-image text-sky-400"></i>
+                    <span>Фон</span>
+                </button>
+                <button class="dock-btn" data-widget="randomName" title="Кездейсоқ оқушы таңдау">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-random text-amber-400"></i>
+                    <span>Кездейсоқ</span>
+                </button>
+                <button class="dock-btn" data-widget="dice" title="Ойын сүйектері">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-dice text-rose-400"></i>
+                    <span>Сүйектер</span>
+                </button>
+                <button class="dock-btn" data-widget="soundLevel" title="Сыныптағы шу деңгейі">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-volume-up text-emerald-400"></i>
+                    <span>Дыбыс</span>
+                </button>
+                <button class="dock-btn" data-widget="drawing" title="Сурет салу және жазу тақтасы">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-paint-brush text-purple-400"></i>
+                    <span>Сурет</span>
+                </button>
+                <button class="dock-btn" data-widget="text" title="Мәтіндік жазба / Тапсырма">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-align-left text-blue-300"></i>
+                    <span>Мәтін</span>
+                </button>
+                <button class="dock-btn" data-widget="workSymbols" title="Жұмыс тәртібі белгілері">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-users text-teal-300"></i>
+                    <span>Тәртіп</span>
+                </button>
+                <button class="dock-btn" data-widget="trafficLight" title="Бағдаршам">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-traffic-light text-yellow-300"></i>
+                    <span>Бағдаршам</span>
+                </button>
+                <button class="dock-btn" data-widget="timer" title="Кері санақ таймері">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-hourglass-half text-orange-400"></i>
+                    <span>Таймер</span>
+                </button>
+                <button class="dock-btn" data-widget="stopwatch" title="Секундомер">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-stopwatch text-cyan-300"></i>
+                    <span>Секундомер</span>
+                </button>
+                <button class="dock-btn" data-widget="clock" title="Сағат">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-clock text-indigo-300"></i>
+                    <span>Сағат</span>
+                </button>
+                <button class="dock-btn" data-widget="calendar" title="Күнтізбе">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-calendar-alt text-violet-300"></i>
+                    <span>Күнтізбе</span>
+                </button>
+                <button class="dock-btn" data-widget="qrCode" title="QR код генераторы">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-qrcode text-slate-200"></i>
+                    <span>QR код</span>
+                </button>
+                <button class="dock-btn" data-widget="poll" title="Жылдам сауалнама">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-poll text-pink-400"></i>
+                    <span>Сауалнама</span>
+                </button>
+                <button class="dock-btn" data-widget="groupMaker" title="Оқушыларды топтарға бөлу">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-layer-group text-lime-400"></i>
+                    <span>Топтар</span>
+                </button>
+                <button class="dock-btn" data-widget="classes" title="Сыныптар және оқушылар тізімі">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-chalkboard-user text-emerald-300"></i>
+                    <span>Сыныптар</span>
+                </button>
+                <button class="dock-btn" data-widget="lessonPlan" title="Сабақ жоспары: кезеңдер бойынша таймер">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-list-check text-amber-300"></i>
+                    <span>Жоспар</span>
+                </button>
+                <button class="dock-btn" data-widget="boardSave" title="Тақтаны сақтау / қалпына келтіру">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-floppy-disk text-sky-300"></i>
+                    <span>Сақтау</span>
+                </button>
+                <button class="dock-btn" data-widget="pdfViewer" title="PDF, DOCX, PPTX құжаттарды ашу және белгілеу">
+                    <span class="active-dot"></span>
+                    <i class="fas fa-file-alt text-red-400"></i>
+                    <span>Құжаттар</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="csAbout" class="cs-about-back" hidden>
+        <div class="cs-about" role="dialog" aria-modal="true" aria-labelledby="csAboutTitle">
+            <div class="cs-about-art">
+                <img class="cs-about-logo" src="/visual/icon/icon_ustazium.svg" alt="Ustazium" width="40" height="40">
+                <svg viewBox="0 0 170 110" aria-hidden="true"><g class="ga"><rect x="14" y="16" width="112" height="72" rx="12" fill="#2563eb" stroke="#fff" stroke-width="3" transform="rotate(-5 70 52)"/><path d="M34 40h56M34 56h38" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-5 70 52)"/><rect x="34" y="66" width="48" height="8" rx="4" fill="#ffd93d" transform="rotate(-5 70 52)"/></g><g class="gb"><rect x="86" y="30" width="62" height="52" rx="12" fill="#ffd93d" stroke="#fff" stroke-width="3" transform="rotate(7 117 56)"/><circle cx="117" cy="56" r="15" fill="#fff" stroke="#1f1b3d" stroke-width="3"/><path d="M117 47v9l7 4" fill="none" stroke="#1f1b3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="gc"><circle cx="146" cy="84" r="15" fill="#7ed957" stroke="#fff" stroke-width="3"/><path d="M139 84l5 5 9-10" fill="none" stroke="#1f1b3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M20 12l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><circle cx="156" cy="20" r="4" fill="#6fd3ff"/></svg>
+            </div>
+            <div class="cs-about-main">
+                <button type="button" class="cs-about-x" id="csAboutClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button>
+                <h2 id="csAboutTitle">Ustazium Classroom</h2>
+                <div class="cs-about-rate">
+                    <p class="summary_title">Қолданбаны бағалаңыз</p>
+                    <div class="block" data-id="app19_">
+                        <form class="stars">
+                            <input type="radio" id="app19_5" name="app19_" value="5"><label for="app19_5">★</label>
+                            <input type="radio" id="app19_4" name="app19_" value="4"><label for="app19_4">★</label>
+                            <input type="radio" id="app19_3" name="app19_" value="3"><label for="app19_3">★</label>
+                            <input type="radio" id="app19_2" name="app19_" value="2"><label for="app19_2">★</label>
+                            <input type="radio" id="app19_1" name="app19_" value="1"><label for="app19_1">★</label>
+                        </form>
+                        <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                    </div>
+                </div>
+                <p class="cs-about-id">APPLICATION?UstaziumClassroom/v1.7(#ustazium9.3.12.26)/ID:app19_</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script/account.js?v=8"></script>
+    <script src="/script/application/classroom.js?v=4"></script>
+    <script src="/script/rating.js"></script>
+    <script>
+        (function () {
+            var m = document.getElementById("csAbout");
+            var open = function () { m.hidden = false; };
+            var close = function () { m.hidden = true; };
+            document.getElementById("btnAbout").addEventListener("click", open);
+            document.getElementById("csAboutClose").addEventListener("click", close);
+            m.addEventListener("click", function (e) { if (e.target === m) close(); });
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
+        })();
+    </script>
+
+</body>
+
+</html>

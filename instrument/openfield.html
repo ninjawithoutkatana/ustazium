@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-openfield.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_openfield.svg">
+    <title>Ustazium Өрісті ашу</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Өрісті ашу">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/openfield.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Өрісті ашу</h1>
+                <p class="application-version">APPLICATION?Ustaziumopenfield/v1.1(#ustazium9.3.12.26)/ID:app13_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app13_">
+                    <form class="stars">
+                        <input type="radio" id="app13_5" name="app13_" value="5"><label for="app13_5">★</label>
+                        <input type="radio" id="app13_4" name="app13_" value="4"><label for="app13_4">★</label>
+                        <input type="radio" id="app13_3" name="app13_" value="3"><label for="app13_3">★</label>
+                        <input type="radio" id="app13_2" name="app13_" value="2"><label for="app13_2">★</label>
+                        <input type="radio" id="app13_1" name="app13_" value="1"><label for="app13_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="field-toolbar">
+                <div class="field-tabs">
+                    <button type="button" class="button field-btn" id="btnToggleMode" onclick="toggleEditorMode()">
+                        <i class="fas fa-pen"></i> Тапсырма құрастыру
+                    </button>
+                </div>
+            </div>
+
+            <div id="playSection" class="field-workspace">
+                <div class="field-board-header">
+                    <h2 id="displayTitle">Өрісті ашу</h2>
+                    <p id="displayDesc" class="field-desc">Ішіндегі тапсырманы көру үшін нөмірленген өрістерді бірінен соң бірін басыңыз.</p>
+                </div>
+
+                <div id="fieldBoard" class="field-board"></div>
+
+                <div class="field-board-footer">
+                    <div id="progressBadge" class="field-progress-badge" style="display: none;"></div>
+                    <button type="button" class="button field-btn" onclick="resetFields()">
+                        <i class="fas fa-redo"></i> Қайта жабу
+                    </button>
+                    <button type="button" class="button field-btn field-btn-primary" onclick="revealAllFields()">
+                        <i class="fas fa-lock-open"></i> Барлығын ашу
+                    </button>
+                </div>
+            </div>
+
+            <div id="editSection" class="field-editor" style="display: none;">
+                <div class="field-form-group">
+                    <label for="inputTitle"><strong>Тапсырма тақырыбы:</strong></label>
+                    <input type="text" id="inputTitle" class="field-input" placeholder="Мысалы: Сұрақтар мен сөздер">
+                </div>
+
+                <div class="field-form-group">
+                    <label for="inputDesc"><strong>Тапсырма нұсқаулығы:</strong></label>
+                    <input type="text" id="inputDesc" class="field-input" placeholder="Мысалы: Әр өрісті ашып, ішіндегі тапсырманы орындаңыз">
+                </div>
+
+                <hr class="field-divider">
+
+                <div id="itemsList" class="field-items-list"></div>
+
+                <div class="field-editor-actions">
+                    <button type="button" class="button field-btn" onclick="addFieldRow()">
+                        <i class="fas fa-plus"></i> Өріс қосу
+                    </button>
+                    <button type="button" class="button field-btn" onclick="addSampleItems()">
+                        <i class="fas fa-eye"></i> Үлгі тапсырма
+                    </button>
+                    <button type="button" class="button field-btn field-btn-success field-save-btn" onclick="saveAndPlay()">
+                        <i class="fas fa-check-circle"></i> Сақтау және бастау
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="imageModal" class="field-modal" onclick="closeImageModal()">
+        <span class="field-modal-close" onclick="closeImageModal()">&times;</span>
+        <img loading="lazy" decoding="async" id="modalImage" class="field-modal-content" src="" alt="Үлкейтілген сурет" onclick="event.stopPropagation()">
+    </div>
+
+    <script src="/script/application/shared.js"></script>
+    <script src="/script/application/openfield.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

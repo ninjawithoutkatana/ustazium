@@ -1,0 +1,16 @@
+.platform_author{color:black;font-size:16px}
+.platform_text{color:black;font-size:18px;font-weight:400;line-height:1em}
+.platform_text span{font-size:24px;font-weight:800}
+.platform_video{width:100%;height:25%;margin:30px 0;border-radius:20px;box-shadow:0px 0px 20px rgba(100, 100, 100, 1)}
+.qna{transition:all 0.4s;border:1px solid #E2E2E2;border-radius:10px}
+.qna.active{position:relative}
+.qna.active::before{position:absolute;left:0;width:5px;height:100%;content:'';background:black;top:0;border-radius:10px}
+.qna:hover{background:#f5f5f5}
+.question{color:#333;cursor:pointer;user-select:none;font-size:18px;margin:0;padding:28px 63px 28px 42px;transition:color 0.3s;letter-spacing:0;position:relative}
+.question:hover{color:#000}
+.qna.active .question::before{transform:rotate(135deg);right:42px}
+.qna .answer{height:0px;transition:0.3s linear;overflow:hidden;padding:0 42px}
+.qna.active .answer{height:auto}
+.qna .question::before{position:absolute;right:35px;top:50%;content:'';width:16px;height:16px;background:transparent;border-left:2px solid #000000;border-bottom:2px solid #000000;transform:rotate(315deg) translateY(-50%);transform-origin:center;margin-top:-8px;transition:all 0.4s}
+.image1{width:200px;height:auto;margin:30px 0;border-radius:10px}
+.image2{width:100%;height:auto;margin:30px 0;border-radius:20px;box-shadow:0px 0px 20px rgba(100, 100, 100, 1)}

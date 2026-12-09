@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-application.css?v=opt2">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_imagegenerator.svg">
+    <title>Ustazium Сурет генераторы</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Сурет генераторы">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/imagegenerator.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+
+    <link rel="stylesheet" href="/stylesheet/page-imagegenerator.css?v=opt1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+    <link rel="stylesheet" href="/stylesheet/account.css?v=opt12">
+    <script src="/script/account.js?v=8"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Сурет генераторы</h1>
+                <p class="application-version">APPLICATION?Ustaziumimagegenerator/v3.0(#ustazium9.3.12.26)/ID:app10_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app10_">
+                    <form class="stars">
+                        <input type="radio" id="app10_5" name="app10_" value="5"><label for="app10_5">★</label>
+                        <input type="radio" id="app10_4" name="app10_" value="4"><label for="app10_4">★</label>
+                        <input type="radio" id="app10_3" name="app10_" value="3"><label for="app10_3">★</label>
+                        <input type="radio" id="app10_2" name="app10_" value="2"><label for="app10_2">★</label>
+                        <input type="radio" id="app10_1" name="app10_" value="1"><label for="app10_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="icon_application">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="flex-container">
+                <div class="controls">
+                    <h1 class="u14">Сурет генерациялау</h1>
+
+                    <div class="lang-notice-banner" role="note">
+                        <i class="fa-solid fa-language"></i>
+                        <span>Ескерту: сұранысты <strong>ағылшын тілінде</strong> жазыңыз — модель сұранысты ағылшынша дұрыс қабылдайды.</span>
+                    </div>
+
+                    <textarea id="promptInput" placeholder="Enter your image prompt in English..." style="resize: none; width:100%; height:8em; font-family:inherit; font-size: 14px; font-weight: normal; margin-bottom: 25px; border-radius: 10px;" required></textarea>
+
+                    <div class="example-prompts">
+                        <p class="example-label">Ұсыныс сұраныстар тізбегі</p>
+                        <div class="example-chips">
+                            <span class="example-chip" onclick="useExamplePrompt('Distant exoplanet in deep space with three moons, a giant ring system, and sleek spaceships floating nearby, sci-fi digital art, high detail')">Space Landscape</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Enchanted forest at night with glowing bioluminescent mushrooms and ancient magical trees, soft mist, mystical atmosphere, detailed illustration')">Fairy Forest</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Futuristic Kazakh steppe at sunset with high-tech yurts, autonomous drones herding livestock, cyber-ethnic style, wide cinematic view')">Kazakh Steppe Future</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Futuristic underwater city beneath clear glass domes, surrounded by colorful fish, coral reefs, and glowing lights, ultra detailed')">Underwater City</span>
+                            <span class="example-chip" onclick="useExamplePrompt('A brave Kazakh warrior standing on a mountain peak facing a giant dragon, dramatic lighting, epic fantasy art')">Dragon and Warrior</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Ancient Otrar city with turquoise domes and intricate mosaic walls shining in bright golden sunlight, historical Central Asian architecture')">Historic Otrar</span>
+                            <span class="example-chip" onclick="useExamplePrompt('A sailing ship flying through the sky among clouds and birds at sunset, warm golden light on sails, fantasy concept art')">Sky Ship</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Friendly robots of different shapes gardening in a future park, planting flowers and watering plants, colorful cartoon style')">Robot Garden</span>
+                            <span class="example-chip" onclick="useExamplePrompt('Modern futuristic Kazakh school classroom with smart interactive boards, educational drones, and subtle traditional ornaments')">Future Kazakh School</span>
+                            <span class="example-chip" onclick="useExamplePrompt('School students wearing traditional Kazakh national attire standing in front of a school in spring, warm sunny atmosphere, natural portrait')">Students in National Attire</span>
+                        </div>
+                    </div>
+
+                    <br>
+
+                    <div class="settings-container">
+                        <p class="example-label">Параметрлер</p>
+                        <div class="select-group">
+                            <div class="select-item">
+                                <div class="form-label">Бейне өлшемі</div>
+                                <select id="aspectRatio" class="form-select">
+                                    <option value="1:1">1:1 (Шаршы)</option>
+                                    <option value="16:9">16:9 (Кең экран)</option>
+                                    <option value="4:3">4:3 (Классикалық)</option>
+                                    <option value="9:16">9:16 (Портрет)</option>
+                                </select>
+                            </div>
+
+                            <div class="select-item">
+                                <div class="form-label">Сурет саны</div>
+                                <select id="imageCount" class="form-select" disabled title="Қазір тек 1 сурет қолжетімді">
+                                    <option value="1" selected>1 (Бір сурет)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button id="generateBtn" type="button" class="home_welcome_tocontent_button" onclick="generateImages()">Суретті генерациялау</button>
+
+                        <div class="error-container hidden" id="errorContainer">
+                            <p class="error-message" id="errorMessage"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="images">
+                    <div class="loader hidden" id="loader">
+                        <div class="ws-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <p>Сурет генерациялануда...</p>
+                    </div>
+
+                    <div class="output hidden" id="output"></div>
+                </div>
+            </div>
+
+            <p class="application_disclaimer">Сурет генераторы қолданбасы Ustazium OiQor көмегімен жұмыс атқарады. Суретті алған кезде қателіктер болмауын қадағалаңыз.</p>
+        </div>
+    </section>
+
+    <div id="imageLightbox" class="image-lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Суретті үлкейтіп көру">
+        <button type="button" id="lightboxCloseBtn" class="image-lightbox-close" title="Жабу (Esc)">&times;</button>
+        <div class="image-lightbox-box">
+            <img loading="lazy" decoding="async" id="lightboxImg" class="image-lightbox-img" src="" alt="Үлкейтілген сурет">
+            <a id="lightboxDownloadBtn" class="image-lightbox-download" href="#" download="ustazium-cf-1.jpg">
+                <i class="fa-solid fa-download"></i> Суретті жүктеу
+            </a>
+        </div>
+    </div>
+
+    <script src="/script/application/imagegenerator.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+h2{color:#2c3e50;text-align:center}
+label{font-weight:bold;margin-top:20px;margin-bottom:10px;display:block}
+input{font-family:inherit;width:100%;padding:8px;margin-top:5px;border:1px solid gray;border-radius:10px;box-sizing:border-box}
+.editor-container{border:1px solid #ccc;border-radius:4px;margin-top:5px}
+.error{color:red;font-size:14px;display:none}
+#successMessage{display:none;background:#2ecc71;color:white;padding:10px;margin-top:10px;text-align:center;border-radius:4px}
+html body .ql-toolbar.ql-snow{box-sizing:border-box;margin-top:5px;padding:8px 10px;background:#fff8d6;border:3px solid #1f1b3d;border-bottom-width:0;border-radius:14px 14px 0 0;font-family:'Nunito', sans-serif}
+html body .ql-container.ql-snow, html body .editor-container.ql-container{margin-top:0;background:#fff;border:3px solid #1f1b3d;border-radius:0 0 14px 14px;font-family:'Nunito', sans-serif;font-size:16px}
+html body .ql-editor{min-height:130px;padding:12px 16px;color:#1f1b3d;font-weight:600;line-height:1.5}
+html body .ql-editor.ql-blank::before{left:16px;right:16px;color:#8a85a8;font-style:normal;font-weight:600}
+html body .ql-snow .ql-stroke{stroke:#1f1b3d}
+html body .ql-snow .ql-fill, html body .ql-snow .ql-stroke.ql-fill{fill:#1f1b3d}
+html body .ql-snow .ql-picker, html body .ql-snow .ql-picker-label{color:#1f1b3d;font-weight:800}
+html body .ql-snow.ql-toolbar button:hover, html body .ql-snow.ql-toolbar button.ql-active, html body .ql-snow.ql-toolbar .ql-picker-label:hover, html body .ql-snow.ql-toolbar .ql-picker-label.ql-active{background:var(--sun, #ffd93d);border-radius:8px;color:#1f1b3d}
+html body .ql-snow.ql-toolbar button:hover .ql-stroke, html body .ql-snow.ql-toolbar button.ql-active .ql-stroke, html body .ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke{stroke:#1f1b3d}
+html body .ql-snow.ql-toolbar button:hover .ql-fill, html body .ql-snow.ql-toolbar button.ql-active .ql-fill{fill:#1f1b3d}
+html body .ql-snow .ql-picker-options{background:#fff;color:#1f1b3d;border:3px solid #1f1b3d;border-radius:12px;box-shadow:3px 3px 0 #1f1b3d;padding:6px}
+html body .ql-snow .ql-tooltip{background:#fff;color:#1f1b3d;border:3px solid #1f1b3d;border-radius:12px;box-shadow:3px 3px 0 #1f1b3d}
+html[data-theme="dark"] body .ql-toolbar.ql-snow{background:#262049 !important;border-color:#6e63a8}
+html[data-theme="dark"] body .ql-container.ql-snow, html[data-theme="dark"] body .editor-container.ql-container{background:#1b1638 !important;border-color:#6e63a8}
+html[data-theme="dark"] body .ql-editor{color:#f5f0ff !important}
+html[data-theme="dark"] body .ql-editor.ql-blank::before{color:#9a93c4 !important}
+html[data-theme="dark"] body .ql-snow .ql-stroke{stroke:#f5f0ff !important}
+html[data-theme="dark"] body .ql-snow .ql-fill, html[data-theme="dark"] body .ql-snow .ql-stroke.ql-fill{fill:#f5f0ff !important}
+html[data-theme="dark"] body .ql-snow .ql-picker, html[data-theme="dark"] body .ql-snow .ql-picker-label{color:#f5f0ff !important;border:0 !important;background:transparent !important}
+html[data-theme="dark"] body .ql-snow .ql-picker-options, html[data-theme="dark"] body .ql-snow .ql-tooltip{background:#262049 !important;color:#f5f0ff !important;border-color:#6e63a8 !important;box-shadow:3px 3px 0 #0e0a24}
+html[data-theme="dark"] body .ql-snow .ql-picker-item{color:#f5f0ff !important}
+html[data-theme="dark"] body .ql-snow .ql-tooltip input[type=text]{background:#1b1638 !important;color:#f5f0ff !important}
+html[data-theme="dark"] body .ql-snow.ql-toolbar button:hover, html[data-theme="dark"] body .ql-snow.ql-toolbar button.ql-active, html[data-theme="dark"] body .ql-snow.ql-toolbar .ql-picker-label:hover, html[data-theme="dark"] body .ql-snow.ql-toolbar .ql-picker-label.ql-active{background:var(--sun, #ffd93d) !important}
+html[data-theme="dark"] body .ql-snow.ql-toolbar button:hover .ql-stroke, html[data-theme="dark"] body .ql-snow.ql-toolbar button.ql-active .ql-stroke, html[data-theme="dark"] body .ql-snow.ql-toolbar .ql-picker-label:hover, html[data-theme="dark"] body .ql-snow.ql-toolbar .ql-picker-label.ql-active{stroke:#1f1b3d !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .ql-snow.ql-toolbar button:hover .ql-fill, html[data-theme="dark"] body .ql-snow.ql-toolbar button.ql-active .ql-fill{fill:#1f1b3d !important}
+html body .ql-snow.ql-toolbar button, html[data-theme="dark"] body .ql-snow.ql-toolbar button{background:transparent;border:0 !important;box-shadow:none !important;border-radius:8px}
+html body .ql-snow.ql-toolbar .ql-picker-label{border:0 !important}

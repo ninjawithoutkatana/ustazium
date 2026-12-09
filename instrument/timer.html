@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_timer.svg">
+    <title>Ustazium Таймер</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Таймер">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/timer.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Таймер</h1>
+                <p class="application-version">APPLICATION?Ustaziumtimer/v0.3(#ustazium9.3.12.26)/ID:app6_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app6_">
+                    <form class="stars">
+                        <input type="radio" id="app6_5" name="app6_" value="5"><label for="app6_5">★</label>
+                        <input type="radio" id="app6_4" name="app6_" value="4"><label for="app6_4">★</label>
+                        <input type="radio" id="app6_3" name="app6_" value="3"><label for="app6_3">★</label>
+                        <input type="radio" id="app6_2" name="app6_" value="2"><label for="app6_2">★</label>
+                        <input type="radio" id="app6_1" name="app6_" value="1"><label for="app6_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="time_container u21" style="display:flex">
+                <div class="time" style="font-size: 10rem; font-weight: bold; display: flex; justify-content: center; font-family: monospace;">
+                    <span id="tspan" class="u22" style="display:inline-block"></span>
+                </div>
+            </div>
+            <br>
+            <div class="u49" style="display:flex">
+                <input id="timerInput" type="number" value="5" min="1" max="59" step="1" placeholder="мин" onchange="this.value=Math.min(Math.max(parseInt(this.value,10)||+this.min,+this.min),+this.max)" style="resize: none; width:3em; height:1em; font-family:inherit; font-size: 20px; font-weight: bold; margin-right: 25px; border: dotted; border-radius: 10px;" required />
+                <button class="button" id="tstart" onclick="startTimer()" style="margin-right: 20px;">Бастау</button>
+                <button class="button_red" id="tend" disabled onclick="resetTimer()">Жою</button>
+            </div>
+
+            <div id="tIns"></div>
+
+            <audio id="beep" preload="auto">
+                <source src="/audio/beep.mp3" type="audio/mpeg">
+            </audio>
+
+        </div>
+    </section>
+
+    <script src="/script/application/timer.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

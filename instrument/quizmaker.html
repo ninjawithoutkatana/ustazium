@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-application.css?v=opt2">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_quiz.svg">
+    <title>Ustazium Тест құрастыру</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Тест құрастыру">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/quizmaker.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="stylesheet" href="/stylesheet/page-quizmaker.css?v=opt1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-quizplus.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+    <link rel="stylesheet" href="/stylesheet/account.css?v=opt12">
+    <script src="/script/account.js?v=8"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html">
+                <i class="fas fa-door-open"></i> Шығу </a>
+            <div class="title">
+                <h1 class="application-name">Тест құрастыру</h1>
+                <p class="application-version">APPLICATION?Ustaziumquizmaker/v1.8(#ustazium9.3.12.26)/ID:app2_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app2_">
+                    <form class="stars">
+                        <input type="radio" id="app2_5" name="app2_" value="5"><label for="app2_5">★</label>
+                        <input type="radio" id="app2_4" name="app2_" value="4"><label for="app2_4">★</label>
+                        <input type="radio" id="app2_3" name="app2_" value="3"><label for="app2_3">★</label>
+                        <input type="radio" id="app2_2" name="app2_" value="2"><label for="app2_2">★</label>
+                        <input type="radio" id="app2_1" name="app2_" value="1"><label for="app2_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+    <section class="page u42">
+        <div class="container u43">
+
+            <section id="builder" class="panel">
+                <h2>Сұрақ құрастыру өрісі</h2>
+                <div class="note">
+                    <i class="fas fa-exclamation-triangle" style="color: #ff0000;"></i> Сұрақтар браузер беті жаңартылғанда жойылып кетпеуі үшін барлық өрістерді толтырғаныңызға көз жеткізіп <strong>Сұрақты қосу</strong> батырмасын басу арқылы сақтаңыз.
+                </div>
+                <form class="form-main" id="questionForm">
+                    <div class="grid">
+                        <div class="field full">
+                            <label for="question">Сұрақты енгізіңіз</label>
+                            <input type="text" id="question" name="question" style="font-size: 16px; font-weight: bold;" required maxlength="300" placeholder="Сұрақ мәтінін жазыңыз">
+                        </div>
+
+                        <div class="field full">
+                            <label for="questionImageInput">Сұраққа сурет қосу (міндетті емес)</label>
+                            <div class="image-upload-box">
+                                <input type="file" id="questionImageInput" accept="image/*">
+                                <button id="removeImageBtn" class="secondary small hidden" type="button">
+                                    <i class="fas fa-times"></i> Суретті өшіру
+                                </button>
+                            </div>
+                            <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+                                <img loading="lazy" decoding="async" id="questionImagePreview" class="question-image-preview" src="" alt="Таңдалған суреттің алдын ала көрінісі">
+                            </div>
+                        </div>
+
+                        <fieldset class="field full u44">
+                            <legend class="legend u45">Жауап нұсқалары</legend>
+                            <p class="hint" style="margin-top: 0; margin-bottom: 8px;">Дұрыс жауаптың жанындағы дөңгелекті белгілеңіз.</p>
+                            <div class="options-editor">
+                                <div class="option-edit">
+                                    <input type="radio" name="correct" value="0" checked aria-label="1-нұсқаны дұрыс деп белгілеу">
+                                    <input id="option0" name="option0" type="text" required maxlength="180" placeholder="1-нұсқа">
+                                </div>
+                                <div class="option-edit">
+                                    <input type="radio" name="correct" value="1" aria-label="2-нұсқаны дұрыс деп белгілеу">
+                                    <input id="option1" name="option1" type="text" required maxlength="180" placeholder="2-нұсқа">
+                                </div>
+                                <div class="option-edit">
+                                    <input type="radio" name="correct" value="2" aria-label="3-нұсқаны дұрыс деп белгілеу">
+                                    <input id="option2" name="option2" type="text" required maxlength="180" placeholder="3-нұсқа">
+                                </div>
+                                <div class="option-edit">
+                                    <input type="radio" name="correct" value="3" aria-label="4-нұсқаны дұрыс деп белгілеу">
+                                    <input id="option3" name="option3" type="text" required maxlength="180" placeholder="4-нұсқа">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="field full u46">
+                            <label for="explanation">Түсіндірме (міндетті емес)</label>
+                            <input id="explanation" name="explanation" type="text" maxlength="300" placeholder="Нәтижеде жауапты түсіндіру үшін">
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="saveQuestion" type="submit"><i class="fas fa-plus"></i> Сұрақты қосу</button>
+                        <button id="cancelEdit" class="secondary hidden" type="button"><i class="fas fa-times"></i> Өңдеуден бас тарту</button>
+                    </div>
+                    <div id="formStatus" class="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <section id="questionsPanelSection" class="panel">
+                <h2>Қосылған сұрақтар <span id="questionCount" class="hint"></span>
+                </h2>
+                <div id="questionList" class="question-list"></div>
+                <p id="emptyQuestions" class="hint">Әзірге сұрақ жоқ. Жоғарыдағы өрісті толтырып, сұрақтарды қосыңыз.</p>
+                <div class="actions">
+                    <button id="startQuiz" type="button" disabled><i class="fas fa-play"></i> Тестілеуді бастау</button>
+                    <button id="clearAll" class="danger" type="button"><i class="fas fa-trash"></i> Барлық сұрақты өшіру</button>
+                </div>
+                <div class="status">Жай күйі: <span id="saveStatus">сақталмаған өзгеріс жоқ.</span>
+                </div>
+            </section>
+
+            <section id="toolsPanel" class="panel">
+                <h2>Қосымша мүмкіндіктер</h2>
+                <div class="qz-grid">
+                    <div class="qz-box">
+                        <h3>OiQor арқылы сұрақ жасау</h3>
+                        <div class="qz-fields">
+                            <input id="aiTopic" type="text" maxlength="120" placeholder="Тақырып, мысалы: Жасуша құрылысы" aria-label="Тақырып">
+                            <input id="aiGrade" type="text" maxlength="30" placeholder="Сынып" aria-label="Сынып">
+                            <input id="aiCount" type="number" min="3" max="8" value="5" aria-label="Сұрақ саны">
+                        </div>
+                        <div class="actions"><button id="aiGen" type="button"><i class="fas fa-wand-magic-sparkles"></i> OiQor-мен жасау</button></div>
+                        <div id="aiStatus" class="status" aria-live="polite"></div>
+                        <p id="aiHint" class="hint"></p>
+                        <p class="hint">Quizmaker қолданбасы Ustazium OiQor көмегімен жұмыс атқарады. Жауапты алған кезде қателіктер болмауын қадағалаңыз</p>
+                    </div>
+                    <div class="qz-box">
+                        <h3>Бөлісу және сақтау</h3>
+                        <div class="actions">
+                            <button id="shareLink" class="secondary" type="button"><i class="fas fa-link"></i> Сілтеме жасау</button>
+                            <button id="exportJson" class="secondary" type="button"><i class="fas fa-file-code"></i> JSON</button>
+                            <button id="exportCsv" class="secondary" type="button"><i class="fas fa-file-csv"></i> CSV</button>
+                            <label class="qz-file secondary"><i class="fas fa-file-import"></i> Импорт<input id="importInput" type="file" accept=".json,.csv,application/json,text/csv"></label>
+                        </div>
+                        <input id="shareOut" class="qz-input hidden" type="text" readonly aria-label="Викторина сілтемесі">
+                        <div id="shareStatus" class="status" aria-live="polite"></div>
+                        <p class="hint">Сілтемеде тек сұрақтар болады, нәтиже жіберілмейді.</p>
+                    </div>
+                    <div class="qz-box qz-class">
+                        <h3>Сынып режимі: нәтиже нақты уақытта</h3>
+                        <p class="hint">Нәтиже мұғалімге тікелей көрінеді.</p>
+                        <input id="classTitle" class="qz-input" type="text" maxlength="60" placeholder="Атауы, мысалы: 7А сынып, Жасуша" aria-label="Атауы">
+                        <div class="actions"><button id="classCreate" type="button"><i class="fas fa-users"></i> Сынып сілтемесін жасау</button></div>
+                        <div id="classStatus" class="status" aria-live="polite"></div>
+                        <div id="classMine"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settingsPanel" class="panel">
+                <h2>Реттеулер</h2>
+                <div class="settings">
+                    <label>
+                        <input id="cardPickMode" type="checkbox" checked> Қобдиша арқылы тапсыру функциясы</label>
+                    <label>
+                        <input id="shuffleQuestions" type="checkbox"> Сұрақтарды араластыру </label>
+                    <label>
+                        <input id="shuffleAnswers" type="checkbox"> Жауаптарды араластыру </label>
+                    <div class="time-inputs">
+                        <span>Уақыт шегі:</span>
+                        <input id="timerMinutes" type="number" min="0" max="120" value="0"> мин <input id="timerSeconds" type="number" min="0" max="59" value="0"> сек
+                    </div>
+                    <span class="hint">Уақыт шектеусіз болғанын қаласаңыз параметрді нөлге қойыңыз.</span>
+                </div>
+            </section>
+
+            <section id="incomingPanel" class="panel qz-center hidden">
+                <h2>Сізге викторина жіберілді</h2>
+                <p id="incomingCount" class="hint"></p>
+                <div class="actions">
+                    <button id="incomingStart" type="button"><i class="fas fa-play"></i> Бастау</button>
+                    <button id="incomingEdit" class="secondary" type="button"><i class="fas fa-pen"></i> Құрастырушыда ашу</button>
+                </div>
+            </section>
+
+            <section id="joinPanel" class="panel qz-center hidden"></section>
+
+            <section id="teacherPanel" class="panel hidden">
+                <div class="qz-thead">
+                    <div><h2 id="tvTitle">Викторина</h2><p class="hint">Код: <b id="tvCode"></b></p></div>
+                    <div class="qz-thead-r"><span id="tvLive" class="qz-live ok">● Жүктелуде…</span>
+                        <div class="actions">
+                            <button id="tvBack" class="secondary small" type="button"><i class="fas fa-arrow-left"></i> Құрастыруға оралу</button>
+                            <button id="tvStudent" class="secondary small" type="button"><i class="fas fa-link"></i> Оқушы сілтемесі</button>
+                            <button id="tvRefresh" class="secondary small" type="button"><i class="fas fa-sync-alt"></i> Жаңарту</button>
+                            <button id="tvCsv" class="small" type="button"><i class="fas fa-file-csv"></i> CSV</button>
+                        </div></div>
+                </div>
+                <div id="tvStats" class="qz-stats"></div>
+                <p id="tvEmpty" class="hint">Әзірге ешкім кірген жоқ. Оқушы сілтемесін жіберіңіз, кіргендер осында автоматты түрде пайда болады.</p>
+                <div class="qz-table-wrap"><table id="tvTable" class="qz-table hidden"><thead><tr><th>№</th><th>Аты-жөні</th><th>Күйі</th><th>Нәтиже</th><th>Уақыт</th><th>Жауаптар</th></tr></thead><tbody id="tvBody"></tbody></table></div>
+                <div id="tvHard" class="qz-hard"></div>
+            </section>
+
+            <section id="playPanel" class="panel hidden" aria-labelledby="playHeading">
+                <div class="play-top">
+                    <span id="playHeading">Тестілеу өтіп жатыр</span>
+                    <span id="timerDisplay" class="timer" aria-live="polite">--:--</span>
+                </div>
+                <div class="progress-wrap" role="progressbar" aria-label="Қалған уақыт көрсеткіші" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                    <div id="progressBar" class="progress"></div>
+                </div>
+                <div id="quizIndexTracker" class="quiz-index-tracker hidden" aria-label="Тапсырылып жатқан тест нөмірі"></div>
+
+                <div id="cardsBoardWrap">
+                    <div class="cards-board-header">
+                        <span class="hint" style="font-weight: bold; color: #193247;">Қобдишаны таңдап, сұрақты ашыңыз</span>
+                        <button id="finishFromBoardBtn" class="secondary small" type="button">
+                            <i class="fas fa-flag-checkered"></i> Нәтижені көру
+                        </button>
+                    </div>
+                    <div id="cardsBoard" class="cards-board" role="list" aria-label="Қобдишалар"></div>
+                </div>
+
+                <div id="classicQuestionBox" class="hidden">
+                    <div id="playQuestion" class="play-question"></div>
+                    <img loading="lazy" decoding="async" id="playImage" class="play-image hidden" src="" alt="Сұрақ суреті">
+                    <div id="answerList" class="answer-list"></div>
+                    <div class="play-actions">
+                        <button id="previousQuestion" class="secondary" type="button"><i class="fas fa-arrow-left"></i> Алдыңғы</button>
+                        <button id="nextQuestion" type="button">Келесі <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div id="playStatus" class="status" aria-live="polite"></div>
+            </section>
+
+            <section id="resultPanel" class="panel hidden" aria-labelledby="resultHeading">
+                <h2 id="resultHeading">Нәтиже</h2>
+                <div id="resultScore" class="result-score"></div>
+                <p id="resultMessage"></p>
+                <div id="reviewList" class="review-list"></div>
+                <div class="actions">
+                    <button id="retryQuiz" type="button"><i class="fas fa-redo"></i> Қайта өту</button>
+                    <button id="backToBuilder" class="secondary" type="button"><i class="fas fa-arrow-left"></i> Құрастыруға оралу</button>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <div class="material_container">
+        <input type="checkbox" id="open-dialog" class="dialog_toggle" />
+        <label class="dialog_backstage" for="open-dialog"></label>
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalBoxTitle">
+            <label class="dialog_close" for="open-dialog"></label>
+            <div class="dialog_content">
+                <h1 id="modalBoxTitle" class="dialog_title">Қобдиша №1</h1>
+                <div class="dialog_home u4">
+                    <div id="modalQuestion" class="play-question"></div>
+                    <img loading="lazy" decoding="async" id="modalImage" class="play-image hidden" src="" alt="Сұрақ суреті">
+                    <div id="modalAnswerList" class="answer-list"></div>
+                    <div id="modalFeedback" class="modal-feedback hidden" aria-live="polite"></div>
+                    <div id="modalStatus" class="status" aria-live="polite"></div>
+                </div>
+                <div class="dialog_footer">
+                    <button id="checkAnswerBtn" type="button">
+                        <i class="fas fa-check"></i> Жауапты тексеру
+                    </button>
+                    <button id="returnToCardsBtn" class="secondary hidden" type="button">
+                        <i class="fas fa-th"></i> Қобдишаларға оралу
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script/application/quizmaker.js"></script>
+    <script src="/script/application/quizmaker-plus.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

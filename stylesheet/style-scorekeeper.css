@@ -1,0 +1,108 @@
+.container h2{font-size:22px;font-weight:900;margin:26px 0 10px}
+.sk-bar{display:flex;align-items:stretch;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sk-timer-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:3px solid #1f1b3d;border-radius:20px;box-shadow:4px 4px 0 #1f1b3d;padding:8px 16px}
+.sk-timer-box .timer{margin:0;font-size:34px;font-weight:900;letter-spacing:1px}
+.sk-timer-btns{display:flex;gap:6px}
+.container #clock.clock{position:static;display:flex;align-items:center;top:auto;right:auto;font-size:34px;padding:8px 20px;border-radius:20px;background:#ffd93d;color:#1f1b3d;border:3px solid #1f1b3d;box-shadow:4px 4px 0 #1f1b3d}
+.container button.sk-ico{width:38px !important;min-width:0 !important;height:38px !important;padding:0 !important;margin:3px !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:12px !important;background:#fff !important;color:#1f1b3d !important;border:3px solid #1f1b3d !important;box-shadow:2px 2px 0 #1f1b3d !important;font-size:15px;line-height:1;transform:none !important}
+.container button.sk-ico.lg{width:46px !important;height:46px !important;font-size:18px;background:#ffd93d !important}
+.container button.sk-ico.plus{background:#9fe870 !important}
+.container button.sk-ico.minus{background:#ffb066 !important}
+.container button.sk-ico.del{background:#ff8a8a !important}
+.container button.sk-ico:hover{transform:translate(-1px,-1px) !important}
+.container button.sk-ico:active{transform:translate(2px,2px) !important;box-shadow:none !important}
+.container button.sk-ico:disabled{opacity:.45;box-shadow:none !important}
+td:last-child:has(.sk-ico){white-space:nowrap;width:1%}
+.lesson-info{border:3px solid #1f1b3d;border-radius:22px;box-shadow:5px 5px 0 #1f1b3d;background:#fff}
+.lesson-field input, .lesson-field textarea, #taskFields input, #playerFields input{border:3px solid #1f1b3d;border-radius:12px;font-weight:700;background:#fff;color:#1f1b3d;outline:none}
+.lesson-field input:focus, .lesson-field textarea:focus, #taskFields input:focus, #playerFields input:focus{box-shadow:0 0 0 4px #ffd93d}
+#taskFields, #playerFields{display:none;background:#fffdf5;border:3px dashed #1f1b3d;border-radius:18px;padding:10px;margin-top:10px}
+#taskFields[style*="block"], #playerFields[style*="block"]{display:flex !important;flex-wrap:wrap;align-items:center;gap:4px}
+#taskFields input, #playerFields input{flex:1 1 140px;width:auto !important;min-width:0}
+#playerFields input{flex-basis:260px}
+.compact-table{border-collapse:separate !important;border-spacing:0;border:3px solid #1f1b3d;border-radius:20px;box-shadow:5px 5px 0 #1f1b3d;overflow:hidden;background:#fff}
+.compact-table th{background:#ffd93d !important;color:#1f1b3d !important;font-weight:900;padding:10px 8px;border:0;border-bottom:3px solid #1f1b3d;font-size:15px}
+.compact-table td{padding:8px;border:0;border-bottom:2px solid #e6e1f5;color:#1f1b3d}
+.compact-table tbody tr:last-child td{border-bottom:0}
+.compact-table tbody tr:hover td:not(.red):not(.orange):not(.green):not(.cyan){background:#fff6cf}
+#players td:first-child{text-align:left;padding-left:18px;font-weight:800}
+#players td[id^="score"]{width:110px;font-size:30px !important;font-weight:900;border-left:2px solid #1f1b3d;border-right:2px solid #1f1b3d}
+.red{background:#ff8a8a !important;color:#1f1b3d !important}
+.orange{background:#ffb066 !important;color:#1f1b3d !important}
+.green{background:#a8e86a !important;color:#1f1b3d !important}
+.cyan{background:#7ad9ff !important;color:#1f1b3d !important}
+.container>button, .lesson-info button{margin:8px 6px 0 0}
+.sk-actions{display:flex;flex-wrap:wrap;align-items:center}
+.sk-actions button{margin:0}
+.container button.sk-main{background:#7ed957 !important}
+.sk-empty{margin:0;border:3px dashed #1f1b3d;font-weight:700}
+.sk-hist{overflow:auto;border:3px solid #1f1b3d;border-radius:20px;box-shadow:5px 5px 0 #1f1b3d;background:#fff}
+.container button.sk-x{position:absolute;top:3px;right:3px;width:18px !important;height:18px !important;min-width:0 !important;margin:0 !important;padding:0 !important;border-radius:6px !important;font-size:13px;line-height:1;background:#fff !important;color:#1f1b3d !important;border:2px solid #1f1b3d !important;box-shadow:none !important;display:flex;align-items:center;justify-content:center}
+.container button.sk-x:hover{background:#ff8a8a !important}
+html[data-theme="dark"] body .sk-timer-box, html[data-theme="dark"] body .lesson-info, html[data-theme="dark"] body .compact-table, html[data-theme="dark"] body .sk-hist{background:#2a2450 !important;border-color:#6e63a8;box-shadow:5px 5px 0 #6e63a8;color:#f3efff}
+html[data-theme="dark"] body .container #clock.clock{background:#8a6d00;color:#fff;border-color:#6e63a8;box-shadow:4px 4px 0 #6e63a8}
+html[data-theme="dark"] body .compact-table th{background:#8a6d00 !important;color:#fff !important;border-color:#6e63a8}
+html[data-theme="dark"] body :is(.compact-table,.sk-hist-table) td:not(.red):not(.orange):not(.green):not(.cyan){color:#f3efff !important}
+html[data-theme="dark"] body .compact-table td{border-color:#4a4180}
+html[data-theme="dark"] body .compact-table td.red{background:#ff8a8a !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .compact-table td.orange{background:#ffb066 !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .compact-table td.green{background:#a8e86a !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .compact-table td.cyan{background:#7ad9ff !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .lesson-info :is(p,strong,label,span,h2){color:#f3efff !important}
+html[data-theme="dark"] body :is(.lesson-field input,.lesson-field textarea,#taskFields input,#playerFields input){background:#1d1840;color:#f3efff;border-color:#6e63a8}
+html[data-theme="dark"] body :is(#taskFields,#playerFields,.sk-empty){background:#1d1840;border-color:#6e63a8;color:#f3efff}
+html[data-theme="dark"] body .container button.sk-ico{border-color:#6e63a8 !important;box-shadow:2px 2px 0 #6e63a8 !important;color:#1f1b3d !important}
+html[data-theme="dark"] body .container button.sk-x{background:#3d3566 !important;color:#f3efff !important;border-color:#6e63a8 !important}
+@media(max-width:700px){
+	.compact-table td, .compact-table th{padding:6px 4px;font-size:14px}
+	#players td:first-child{padding-left:8px;font-size:18px !important}
+	#players td[id^="score"]{width:60px;font-size:24px !important}
+	.sk-timer-box .timer{font-size:26px}
+	.container #clock.clock{font-size:26px}
+	#tasksTable{display:block;overflow-x:auto}
+}
+.sk-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:22px 0 0;padding:16px 18px;background:#fffdf5;border:3px solid #1f1b3d;border-radius:22px;box-shadow:5px 5px 0 #1f1b3d}
+.sk-panel-class{display:flex;flex-direction:column;gap:8px;min-width:240px}
+.sk-panel-title{font-weight:900;font-size:15px}
+.sk-panel .ua-picker{gap:10px}
+.sk-panel .ua-picker-label{display:none}
+.sk-panel .ua-select{min-width:200px;height:44px;border-radius:14px;font-size:16px}
+.sk-panel-btns{display:flex;flex-wrap:wrap;gap:10px}
+.container .sk-panel-btns button{margin:0;height:48px;padding:0 20px;font-size:16px;border-radius:16px;display:inline-flex;align-items:center;gap:8px}
+.container .sk-panel-btns button.sk-main{background:#7ed957}
+.container h2#x{margin:0}
+.sk-empty{display:flex;align-items:center;gap:10px;padding:18px 20px;border-radius:20px;font-size:16px;background:#fffdf5}
+.sk-actions{margin:16px 0 0;gap:10px}
+.container .sk-actions button{height:44px;padding:0 18px;border-radius:14px;margin:0;display:inline-flex;align-items:center;gap:8px}
+html[data-theme="dark"] body .sk-panel{background:#2a2450;border-color:#6e63a8;box-shadow:5px 5px 0 #6e63a8;color:#f3efff}
+html[data-theme="dark"] body .sk-panel-title{color:#f3efff}
+html[data-theme="dark"] body .sk-panel .ua-picker-link{color:#f3efff}
+@media(max-width:700px){
+	.sk-panel{flex-direction:column;align-items:stretch}
+	.sk-panel-btns button{flex:1 1 100%}
+}
+.sk-lessons{display:flex;flex-direction:column;gap:10px}
+.sk-lesson{background:#fff;border:3px solid #1f1b3d;border-radius:18px;box-shadow:3px 3px 0 #1f1b3d;overflow:hidden}
+.sk-lesson-head{position:relative;display:flex;align-items:center;gap:12px;padding:10px 74px 10px 14px;cursor:pointer;flex-wrap:wrap}
+.sk-lesson-head:hover{background:#fff6cf}
+.sk-lesson-date{font-weight:900;font-size:14px;background:#ffd93d;border:2px solid #1f1b3d;border-radius:999px;padding:2px 10px}
+.sk-lesson-topic{font-weight:900;font-size:16px;flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-lesson-meta{font-weight:700;font-size:13px;opacity:.7}
+.sk-lesson-avg{font-weight:900;font-size:13px;border:2px solid #1f1b3d;border-radius:999px;padding:2px 10px;color:#1f1b3d}
+.sk-lesson-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;transition:transform .2s}
+.sk-lesson.open .sk-lesson-arrow{transform:translateY(-50%) rotate(180deg)}
+.sk-lesson-body{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px;padding:10px 14px 14px;border-top:2px solid #e6e1f5}
+.sk-lesson.open .sk-lesson-body{display:grid}
+.sk-score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;padding:4px 0;border-bottom:1px dashed #d9d3ee}
+.sk-score-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-score-row b{min-width:34px;text-align:center;border:2px solid #1f1b3d;border-radius:10px;padding:1px 6px;color:#1f1b3d}
+.container .sk-lesson-head button.sk-x{top:50%;right:42px;transform:translateY(-50%);display:flex}
+html[data-theme="dark"] body .sk-lesson{background:#2a2450;border-color:#6e63a8;box-shadow:3px 3px 0 #6e63a8;color:#f3efff}
+html[data-theme="dark"] body .sk-lesson-head:hover{background:#352d63}
+html[data-theme="dark"] body .sk-lesson-date{color:#fff;background:#8a6d00;border-color:#6e63a8}
+html[data-theme="dark"] body .sk-lesson-body{border-color:#4a4180}
+html[data-theme="dark"] body .sk-score-row{border-color:#4a4180}
+html[data-theme="dark"] body .sk-lesson-avg, html[data-theme="dark"] body .sk-score-row b{color:#1f1b3d !important}
+@media(max-width:700px){
+	.sk-lesson-meta{display:none}
+}

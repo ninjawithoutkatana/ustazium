@@ -1,0 +1,5 @@
+input[aria-invalid=true], .invalid{border:2px solid #cc4141 !important;background:#fff4f4 !important}
+.red{background-color:#ffb5ae;color:#193247}
+.orange{background-color:#ffd295;color:#193247}
+.green{background-color:#d5e695;color:#193247}
+.cyan{background-color:#9ce9dc;color:#193247}

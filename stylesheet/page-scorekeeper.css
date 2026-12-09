@@ -1,0 +1,28 @@
+.timer{font-weight:bold;font-size:25px;margin-bottom:10px}
+.container{position:relative}
+h2 + table, h2 + .table-container, h3 + table{margin-top:16px}
+#clock.clock{top:24px;right:24px;font-size:38px;padding:12px 18px;background:var(--sun, #ffd93d);color:#1f1b3d;border:3px solid #1f1b3d;box-shadow:4px 4px 0 #1f1b3d;border-radius:18px}
+.clock{position:absolute;top:20px;right:20px;font-size:45px;font-weight:bold;background:black;color:white;padding:20px 20px;border-radius:10px}
+table{font-family:inherit;margin:5px auto;border-collapse:collapse;width:20%;background:white;border-radius:10px;overflow:hidden}
+th, td{border:1px solid #ddd;padding:2px;text-align:center}
+th{background-color:#333;color:white}
+button{min-width:35px;font-family:inherit;margin:5px;padding:8px 12px;border:none;cursor:pointer;background:#333;color:white;border-radius:5px}
+button:hover{background:blue;transition:0.2s all}
+button:disabled{background:#aaa;cursor:not-allowed;opacity:0.6}
+.content_link{cursor:pointer;color:black;font-weight:700;font-size:16px;line-height:inherit;margin-top:20px;display:inline-block}
+.content_link:hover{color:blue;transition:all 0.5s}
+input, textarea{font-family:inherit;margin:5px;padding:8px;border:1px solid #ddd;border-radius:5px}
+.compact-table{width:100%}
+.red{background-color:#ff6666}
+.orange{background-color:#faa43c}
+.green{background-color:#c2d13b}
+.cyan{background-color:#70f1e0}
+.lesson-info{background:white;padding:20px;margin:20px 0;border-radius:10px;box-shadow:0 2px 8px rgba(0, 0, 0, 0.1)}
+.lesson-info h2{margin-top:0}
+.lesson-field{display:flex;flex-direction:column;margin-bottom:15px}
+.lesson-field label{font-weight:bold;margin-bottom:5px}
+.lesson-field input, .lesson-field textarea{box-sizing:border-box;width:100%;margin:0;font-size:16px}
+.lesson-field textarea{resize:vertical}
+#lessonDisplay p{font-size:22px;line-height:1;margin:15px 0}
+#lessonDisplay p strong{font-size:24px;font-weight:lighter}
+#displayTopic, #displayGoal{font-size:22px;font-weight:bold;overflow-wrap:anywhere}

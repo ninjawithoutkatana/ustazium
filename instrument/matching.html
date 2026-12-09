@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-matching.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_matching.svg">
+    <title>Ustazium Жұптастыру</title>
+    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium Жұптастыру">
+    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/matching.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Жұптастыру</h1>
+                <p class="application-version">APPLICATION?Ustaziummatching/v2.2(#ustazium9.3.12.26)/ID:app12_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app12_">
+                    <form class="stars">
+                        <input type="radio" id="app12_5" name="app12_" value="5"><label for="app12_5">★</label>
+                        <input type="radio" id="app12_4" name="app12_" value="4"><label for="app12_4">★</label>
+                        <input type="radio" id="app12_3" name="app12_" value="3"><label for="app12_3">★</label>
+                        <input type="radio" id="app12_2" name="app12_" value="2"><label for="app12_2">★</label>
+                        <input type="radio" id="app12_1" name="app12_" value="1"><label for="app12_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="match-toolbar">
+                <div class="match-tabs">
+                    <button class="button match-btn" id="btnToggleMode" onclick="toggleEditorMode()">
+                        <i class="fas fa-pen"></i> Тапсырма құрастыру
+                    </button>
+                </div>
+            </div>
+
+            <div id="playSection" class="match-workspace">
+                <div class="match-board-header">
+                    <h2 id="displayTitle">Жұптастыру</h2>
+                    <p id="displayDesc" class="match-desc">Сақталған тапсырма жоқ. Тапсырма құрастыру үшін «Тапсырма құрастыру» батырмасын басыңыз.</p>
+                </div>
+
+                <div id="gameBoard" class="match-board"></div>
+
+                <div class="match-board-footer">
+                    <div id="scoreBadge" class="match-score-badge" style="display: none;"></div>
+                    <button class="button match-btn" onclick="shuffleBoard()">
+                        <i class="fas fa-random"></i> Араластыру
+                    </button>
+                    <button class="button match-btn match-btn-primary" onclick="checkAnswers()">
+                        <i class="fas fa-check"></i> Жауапты тексеру
+                    </button>
+                </div>
+            </div>
+
+            <div id="editSection" class="match-editor" style="display: none;">
+                <div class="match-form-group">
+                    <label for="inputTitle"><strong>Тапсырма тақырыбы:</strong></label>
+                    <input type="text" id="inputTitle" class="match-input" placeholder="Мысалы: Ағылшын тілі - Сөздік жұптары">
+                </div>
+
+                <div class="match-form-group">
+                    <label for="inputDesc"><strong>Тапсырма нұсқаулығы:</strong></label>
+                    <input type="text" id="inputDesc" class="match-input" placeholder="Мысалы: Сөздерді аудармасымен немесе суретімен сәйкестендіріңіз">
+                </div>
+
+                <hr class="match-divider">
+
+                <div id="pairsList" class="match-pairs-list"></div>
+
+                <div class="match-editor-actions">
+                    <button type="button" class="button match-btn" onclick="addPairRow()">
+                        <i class="fas fa-plus"></i> Жұп қосу
+                    </button>
+
+                    <button type="button" class="button match-btn" onclick="addSamplePairs()">
+                        <i class="fas fa-eye"></i> Үлгі тапсырма
+                    </button>
+
+                    <button type="button" class="button match-btn match-btn-success match-save-btn" onclick="saveAndPlay()">
+                        <i class="fas fa-check-circle"></i> Сақтау және бастау
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="imageModal" class="match-modal" onclick="closeImageModal()">
+        <span class="match-modal-close" onclick="closeImageModal()">&times;</span>
+        <img loading="lazy" decoding="async" id="modalImage" class="match-modal-content" src="" alt="Үлкейтілген сурет" onclick="event.stopPropagation()">
+    </div>
+
+    <script src="/script/application/shared.js"></script>
+    <script src="/script/application/matching.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

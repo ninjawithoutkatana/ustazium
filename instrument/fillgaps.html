@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=4"></script>
+    <script src="/script/gate.js?v=21"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-fillgaps.css?v=opt1">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_fillgaps.svg">
+    <title>Ustazium Бос орындарды толтыру</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt44">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c5"></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Бос орындарды толтыру</h1>
+                <p class="application-version">APPLICATION?Ustaziumfillgaps/v1.2(#ustazium9.3.12.26)/ID:app16_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app16_">
+                    <form class="stars">
+                        <input type="radio" id="app16_5" name="app16_" value="5"><label for="app16_5">★</label>
+                        <input type="radio" id="app16_4" name="app16_" value="4"><label for="app16_4">★</label>
+                        <input type="radio" id="app16_3" name="app16_" value="3"><label for="app16_3">★</label>
+                        <input type="radio" id="app16_2" name="app16_" value="2"><label for="app16_2">★</label>
+                        <input type="radio" id="app16_1" name="app16_" value="1"><label for="app16_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="gap-toolbar">
+                <div class="gap-tabs">
+                    <button type="button" class="button gap-btn" id="btnToggleMode" onclick="toggleEditorMode()">
+                        <i class="fas fa-pen"></i> Тапсырма құрастыру
+                    </button>
+                </div>
+            </div>
+
+            <div id="playSection" class="gap-workspace">
+                <div class="gap-board-header">
+                    <h2 id="displayTitle">Бос орындарды толтыру</h2>
+                    <p id="displayDesc" class="gap-desc">Бос ұяшықтарға сәйкес сөздерді жазыңыз немесе тізімнен таңдаңыз.</p>
+                </div>
+
+                <div id="gapBoard" class="gap-board"></div>
+
+                <div class="gap-board-footer">
+                    <div id="scoreBadge" class="gap-score-badge" style="display: none;"></div>
+                    <button type="button" class="button gap-btn" onclick="clearGaps()">
+                        <i class="fas fa-eraser"></i> Тазарту
+                    </button>
+                    <button type="button" class="button gap-btn gap-btn-primary" onclick="checkGaps()">
+                        <i class="fas fa-check"></i> Тексеру
+                    </button>
+                </div>
+            </div>
+
+            <div id="editSection" class="gap-editor" style="display: none;">
+                <div class="gap-form-group">
+                    <label for="inputTitle"><strong>Тапсырма тақырыбы:</strong></label>
+                    <input type="text" id="inputTitle" class="gap-input" placeholder="Мысалы: Comparatives. Сын есімнің шырайлары">
+                </div>
+
+                <div class="gap-form-group">
+                    <label for="inputDesc"><strong>Тапсырма нұсқаулығы:</strong></label>
+                    <input type="text" id="inputDesc" class="gap-input" placeholder="Мысалы: Мәтіндегі бос орындарды дұрыс сөздермен толтырыңыз">
+                </div>
+
+                <div class="gap-form-group">
+                    <label><strong>Қосымша сурет (міндетті емес):</strong></label>
+                    <div class="gap-image-row">
+                        <input type="file" accept="image/*" class="gap-file-input" onchange="handleCoverImageUpload(event)">
+                        <button type="button" id="btnClearCoverImage" class="button_red gap-remove-img-btn" style="display: none;" onclick="clearCoverImage()">
+                            <i class="fas fa-trash-alt"></i> Суретті өшіру
+                        </button>
+                    </div>
+                    <input type="hidden" id="inputImageData" value="">
+                    <div id="coverImagePreview" class="gap-cover-preview" style="display: none;">
+                        <img loading="lazy" decoding="async" id="coverImagePreviewImg" src="" alt="Сурет">
+                        <span>Сурет бекітілді</span>
+                    </div>
+                </div>
+
+                <hr class="gap-divider">
+
+                <div class="gap-help-box">
+                    <strong>Бос орынды белгілеу тәсілі:</strong> Мәтін ішінде бос орын қойғыңыз келген жерге <code>[жауап]</code> деп жазыңыз (мысалы: <code>He is the [tallest] boy.</code>). Егер таңдау нұсқаларын қосатын болсаңыз, <code>[жауап | нұсқа1, нұсқа2]</code> түрінде көрсетіңіз.
+                </div>
+
+                <div class="gap-form-group">
+                    <label for="inputText"><strong>Мәтін:</strong></label>
+                    <textarea id="inputText" class="gap-textarea" rows="7" placeholder="Мысалы: Tim is ten years old. He's the [oldest] boy of all my friends, but he's not the [tallest] of all."></textarea>
+                </div>
+
+                <div class="gap-editor-actions">
+                    <button type="button" class="button gap-btn" onclick="loadSampleGapExercise()">
+                        <i class="fas fa-eye"></i> Үлгі тапсырма
+                    </button>
+                    <button type="button" class="button gap-btn gap-btn-success gap-save-btn" onclick="saveAndPlay()">
+                        <i class="fas fa-check-circle"></i> Сақтау және бастау
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="imageModal" class="gap-modal" onclick="closeImageModal()">
+        <span class="gap-modal-close" onclick="closeImageModal()">&times;</span>
+        <img loading="lazy" decoding="async" id="modalImage" class="gap-modal-content" src="" alt="Үлкейтілген сурет" onclick="event.stopPropagation()">
+    </div>
+
+    <script src="/script/application/shared.js"></script>
+    <script src="/script/application/fillgaps.js"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>
