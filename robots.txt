@@ -1,9 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /experimental/
 Disallow: /component/denied.html
 Disallow: /component/error.html
 Disallow: /component/notsupported.html
-Disallow: /reflection.html
-Disallow: /reflection-result.html
 
 Sitemap: https://ustazium.kz/sitemap.xml
+Disallow: /live/

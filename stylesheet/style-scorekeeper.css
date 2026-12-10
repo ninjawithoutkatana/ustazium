@@ -9,8 +9,8 @@
 .container button.sk-ico.plus{background:#9fe870 !important}
 .container button.sk-ico.minus{background:#ffb066 !important}
 .container button.sk-ico.del{background:#ff8a8a !important}
-.container button.sk-ico:hover{transform:translate(-1px,-1px) !important}
-.container button.sk-ico:active{transform:translate(2px,2px) !important;box-shadow:none !important}
+.container button.sk-ico:hover{transform:scale(var(--hs,1.04)) !important}
+.container button.sk-ico:active{transform:scale(calc(2 - var(--hs,1.04))) !important;box-shadow:none !important}
 .container button.sk-ico:disabled{opacity:.45;box-shadow:none !important}
 td:last-child:has(.sk-ico){white-space:nowrap;width:1%}
 .lesson-info{border:3px solid #1f1b3d;border-radius:22px;box-shadow:5px 5px 0 #1f1b3d;background:#fff}

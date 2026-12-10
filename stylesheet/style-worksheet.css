@@ -53,7 +53,7 @@
 .ws-dot.on{box-shadow:0 0 0 3px var(--paper), 0 0 0 5px var(--ink)}
 .ws-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 18px;margin-top:8px;font-family:inherit;font-weight:900;font-size:21px;line-height:1;color:#1f1b3d;background:var(--sun);border:3px solid var(--ink);border-radius:18px;box-shadow:var(--pop);cursor:pointer;transition:box-shadow .15s, filter .15s}
 .ws-go:hover:not(:disabled){filter:brightness(1.06);box-shadow:7px 7px 0 var(--shade, #1f1b3d)}
-.ws-go:active:not(:disabled){transform:translate(3px, 3px);box-shadow:2px 2px 0 var(--shade, #1f1b3d)}
+.ws-go:active:not(:disabled){transform:scale(calc(2 - var(--hs,1.04)));box-shadow:2px 2px 0 var(--shade, #1f1b3d)}
 .ws-go:disabled{filter:grayscale(.5) brightness(.95);cursor:not-allowed}
 .ws-recent{display:flex;flex-direction:column;gap:6px}
 .ws-recent-item{display:flex;align-items:center;border:2px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden}

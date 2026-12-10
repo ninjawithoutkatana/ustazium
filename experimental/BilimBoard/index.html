@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <script src="/script/gate.js?v=28"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_bilimboard.svg">
+    <link rel="stylesheet" href="/experimental/BilimBoard/bilimboard.css?v=19">
+    <title>Ustazium BilimBoard</title>
+</head>
+<body>
+<div id="bbApp">
+    <header class="bb-top">
+        <a class="bb-brand" href="/fragment/profile.html" title="Профильге оралу"><img class="bb-logo" src="/visual/icon/icon_bilimboard.svg" alt=""><b>BilimBoard</b><em>тест</em></a>
+        <input id="bbName" class="bb-name" type="text" maxlength="60" value="Жаңа сабақ" aria-label="Сабақ атауы">
+        <span id="bbSaved" class="bb-saved"></span>
+        <div class="bb-top-actions">
+            <button type="button" class="bb-ib" id="bbUndo" title="Болдырмау (Ctrl+Z)"><i class="fas fa-rotate-left"></i></button>
+            <button type="button" class="bb-ib" id="bbRedo" title="Қайталау (Ctrl+Y)"><i class="fas fa-rotate-right"></i></button>
+            <button type="button" class="bb-tb" id="bbLib"><i class="fas fa-folder-open"></i><span>Сабақтар</span></button>
+            <button type="button" class="bb-tb" id="bbCls"><i class="fas fa-users"></i><span>Сыныптар</span></button>
+            <button type="button" class="bb-tb bb-go" id="bbPresent"><i class="fas fa-play"></i><span>Көрсету</span></button>
+        </div>
+    </header>
+    <div class="bb-tools" id="bbTools"></div>
+    <div class="bb-insp" id="bbInsp" hidden></div>
+    <main class="bb-main">
+        <aside class="bb-slides" id="bbSlidesPane">
+            <div class="bb-slides-list" id="bbSlides"></div>
+            <div class="bb-slides-bar">
+                <button type="button" class="bb-ib" id="sAdd" title="Слайд қосу"><i class="fas fa-plus"></i></button>
+                <button type="button" class="bb-ib" id="sDup" title="Көшіру"><i class="fas fa-clone"></i></button>
+                <button type="button" class="bb-ib" id="sUp" title="Жоғары"><i class="fas fa-arrow-up"></i></button>
+                <button type="button" class="bb-ib" id="sDown" title="Төмен"><i class="fas fa-arrow-down"></i></button>
+                <button type="button" class="bb-ib bb-danger" id="sDel" title="Жою"><i class="fas fa-trash"></i></button>
+            </div>
+        </aside>
+        <section class="bb-work" id="bbWork">
+            <div class="bb-stage-wrap" id="bbWrap">
+                <div class="bb-stage" id="bbStage">
+                    <div class="bb-layer" id="bbObjs"></div>
+                    <canvas class="bb-ink" id="bbInk" width="1280" height="720"></canvas>
+                    <div class="bb-laser" id="bbLaser"></div>
+                </div>
+            </div>
+            <div class="bb-present-bar" id="bbPBar"></div>
+        </section>
+        <aside class="bb-panel" id="bbPanel">
+            <div class="bb-pm-head"><b>Интерактив</b><button type="button" class="bb-ib" id="bbPanelClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button></div>
+            <div class="bb-panel-head"><input type="search" id="bbSearch" placeholder="Құрал іздеу..." aria-label="Құрал іздеу"></div>
+            <div class="bb-cats" id="bbCats"></div>
+            <div class="bb-wlist" id="bbList"></div>
+        </aside>
+    </main>
+</div>
+<div id="bbOverlay"></div>
+<div id="bbToast" class="bb-toast"></div>
+<script src="/script/voice-engine.js?v=11"></script>
+<script src="/experimental/BilimBoard/qr.js?v=1"></script>
+<script src="/script/live-config.js?v=1"></script>
+<script src="/script/live-db.js?v=1"></script>
+<script src="/script/account.js?v=8"></script>
+<script src="/experimental/BilimBoard/core.js?v=18"></script>
+<script src="/experimental/BilimBoard/icons.js?v=2"></script>
+<script src="/experimental/BilimBoard/cloud.js?v=2"></script>
+<script src="/experimental/BilimBoard/w-lesson.js?v=8"></script>
+<script src="/experimental/BilimBoard/w-class.js?v=2"></script>
+<script src="/experimental/BilimBoard/w-time.js?v=2"></script>
+<script src="/experimental/BilimBoard/w-math.js?v=2"></script>
+<script src="/experimental/BilimBoard/w-games.js?v=3"></script>
+<script src="/experimental/BilimBoard/w-live.js?v=1"></script>
+<script src="/experimental/BilimBoard/w-more.js?v=2"></script>
+<script src="/experimental/BilimBoard/boot.js?v=1"></script>
+</body>
+</html>

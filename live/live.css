@@ -1,0 +1,64 @@
+:root{--ink:#1f1b3d;--sun:#ffd93d;--pink:#ff6b9d;--sky:#4cc9f0;--lime:#7ed957;--grape:#9b5de5;--orange:#ff9f1c;--paper:#fffdf6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#ffeab0,#ffd1e8 60%,#d9ccff)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+.lv-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lv-bg i{position:absolute;width:90px;height:90px;border-radius:50%;opacity:.35;border:4px solid var(--ink);animation:lvf 14s ease-in-out infinite}
+.lv-bg i:nth-child(1){left:-20px;top:12%;background:var(--sky)}
+.lv-bg i:nth-child(2){right:-30px;top:30%;background:var(--sun);width:120px;height:120px;animation-delay:-4s}
+.lv-bg i:nth-child(3){left:12%;bottom:6%;background:var(--pink);width:60px;height:60px;animation-delay:-8s}
+.lv-bg i:nth-child(4){right:14%;bottom:14%;background:var(--lime);animation-delay:-2s}
+.lv-bg i:nth-child(5){left:46%;top:4%;background:var(--grape);width:50px;height:50px;animation-delay:-6s}
+@keyframes lvf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(12deg)}}
+.lv-top{position:relative;display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff;border-bottom:4px solid var(--ink);box-shadow:0 4px 0 rgba(31,27,61,.2)}
+.lv-top img{width:38px;height:38px}
+.lv-top b{font-size:20px;font-weight:900;flex:1}
+.lv-conn{width:14px;height:14px;border-radius:50%;background:var(--lime);border:3px solid var(--ink)}
+.lv-conn.off{background:var(--pink);animation:lvp 1s infinite}
+@keyframes lvp{50%{opacity:.35}}
+.lv-app{position:relative;flex:1;width:100%;max-width:560px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.lv-card{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:22px 20px;display:flex;flex-direction:column;gap:14px;animation:lvin .3s ease-out}
+@keyframes lvin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.lv-h{margin:0;font-size:26px;font-weight:900;line-height:1.15}
+.lv-sub{margin:0;font-weight:700;opacity:.75}
+.lv-in{width:100%;padding:14px 16px;border:4px solid var(--ink);border-radius:16px;font:800 20px "Nunito",sans-serif;color:var(--ink);background:var(--paper);outline:none}
+.lv-in:focus{box-shadow:0 0 0 4px var(--sun)}
+.lv-code{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:30px}
+textarea.lv-in{min-height:130px;resize:vertical;font-size:18px}
+.lv-btn{appearance:none;border:4px solid var(--ink);border-radius:18px;padding:14px 18px;font:900 20px "Nunito",sans-serif;color:var(--ink);background:var(--sun);cursor:pointer;box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.lv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.lv-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.lv-btn:disabled{opacity:.5;cursor:default;transform:none}
+.lv-btn.go{background:var(--lime)}
+.lv-err{margin:0;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:#ffd1e1;font-weight:800}
+.lv-chips{display:flex;flex-wrap:wrap;gap:8px;max-height:240px;overflow:auto;padding:4px}
+.lv-chip{appearance:none;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;font:800 16px "Nunito",sans-serif;color:var(--ink);background:#fff;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.lv-chip.on{background:var(--sky)}
+.lv-wait{align-items:center;text-align:center;padding:36px 20px}
+.lv-dots{display:flex;gap:10px}
+.lv-dots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);animation:lvb 1.2s ease-in-out infinite}
+.lv-dots i:nth-child(2){background:var(--pink);animation-delay:.2s}
+.lv-dots i:nth-child(3){background:var(--sky);animation-delay:.4s}
+@keyframes lvb{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.lv-who{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-weight:900}
+.lv-q{margin:0;font-size:26px;font-weight:900;line-height:1.2}
+.lv-opts{display:flex;flex-direction:column;gap:12px}
+.lv-opt{--c:var(--sky);display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 16px;border:4px solid var(--ink);border-radius:18px;background:color-mix(in srgb,var(--c) 40%,#fff);font:900 20px "Nunito",sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.lv-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.lv-opt:disabled{cursor:default}
+.lv-opt b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.lv-opt.sel{background:var(--c);transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.lv-opt.ok{background:var(--lime)}
+.lv-opt.bad{background:#ffb3b3}
+.lv-opt.dim{opacity:.55}
+.lv-bar{position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:999px;height:16px;background:#fff}
+.lv-bar i{position:absolute;inset:0 auto 0 0;background:var(--pink);transition:width .25s linear}
+.lv-res{display:flex;flex-direction:column;gap:8px}
+.lv-row{position:relative;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;padding:8px 12px;font-weight:900;display:flex;justify-content:space-between;gap:10px}
+.lv-row i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--c,var(--sky)) 55%,#fff);z-index:0;transition:width .4s}
+.lv-row span{position:relative;z-index:1}
+.lv-row.me{box-shadow:0 0 0 3px var(--sun)}
+.lv-big{font-size:64px;line-height:1;text-align:center}
+.lv-pts{align-self:center;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--sun);font-weight:900;font-size:20px}
+.lv-ok{align-self:center;display:flex;align-items:center;gap:8px;padding:8px 16px;border:3px solid var(--ink);border-radius:999px;background:#d9f5c4;font-weight:900}
+@media (max-width:420px){.lv-h,.lv-q{font-size:22px}.lv-opt{font-size:18px}}

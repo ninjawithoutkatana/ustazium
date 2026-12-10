@@ -2,8 +2,8 @@
 .tr-field{display:flex;flex-direction:column;gap:4px;margin:8px 0}
 .tr-step{display:flex;align-items:stretch;gap:8px}
 .tr-step-b{flex:none;width:52px;border:3px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font:900 26px 'Nunito',sans-serif;line-height:1;cursor:pointer;box-shadow:var(--pop-sm);padding:0}
-.tr-step-b:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shade, #1f1b3d)}
-.tr-step-b:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shade, #1f1b3d)}
+.tr-step-b:hover{transform:scale(var(--hs,1.04));box-shadow:4px 4px 0 var(--shade, #1f1b3d)}
+.tr-step-b:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:1px 1px 0 var(--shade, #1f1b3d)}
 .tr-num{flex:1;min-width:0;margin:0;text-align:center;font-size:20px;font-weight:900;-moz-appearance:textfield}
 .tr-num::-webkit-outer-spin-button, .tr-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .tr-seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
@@ -26,7 +26,7 @@
 .tr-badge{flex:none;min-width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900}
 .tr-members{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:56px}
 .tr-chip{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:14px;background:#fff6d6;padding:7px 10px;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .12s,box-shadow .12s}
-.tr-chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--shade, #1f1b3d)}
+.tr-chip:hover{transform:scale(var(--hs,1.04));box-shadow:3px 3px 0 var(--shade, #1f1b3d)}
 .tr-chip.sel{background:var(--sky);box-shadow:3px 3px 0 var(--shade, #1f1b3d)}
 .tr-chip.drag{opacity:.4}
 .tr-chip.over{outline:3px dashed var(--ink)}

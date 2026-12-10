@@ -1,4 +1,4 @@
-:root{--ink:#1f1b3d;--cream:#fff4d6;--sun:#ffd93d;--sky:#4cc9f0;--bubblegum:#ff6b9d;--lime:#7ed957;--bounce:cubic-bezier(.34, 1.56, .64, 1)}
+:root{--ink:#1f1b3d;--cream:#fff4d6;--sun:#ffd93d;--sky:#4cc9f0;--bubblegum:#ff6b9d;--lime:#7ed957;--bounce:cubic-bezier(.22, 1, .36, 1)}
 body, input{font-family:"Nunito", "Segoe UI", system-ui, sans-serif;color:var(--ink)}
 main{background-color:var(--cream);background-image:radial-gradient(circle at 20px 20px, rgba(31, 27, 61, .09) 2px, transparent 2.5px), radial-gradient(circle at 60px 60px, rgba(255, 107, 157, .16) 3px, transparent 3.5px);background-size:80px 80px}
 .main-box{border:4px solid var(--ink);border-radius:36px;box-shadow:10px 10px 0 var(--shade, #1f1b3d)}
@@ -6,8 +6,8 @@ main{background-color:var(--cream);background-image:radial-gradient(circle at 20
 .sign-return, .toggle-login{font-weight:800}
 .sign-return:hover, .toggle-login:hover{color:var(--bubblegum)}
 .sign-confirm{background:var(--sun);color:var(--ink);font-weight:900;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--shade, #1f1b3d);transition:transform .2s var(--bounce), box-shadow .2s, background-color .2s}
-.sign-confirm:hover{background:var(--lime);transform:rotate(-1deg);box-shadow:6px 7px 0 var(--shade, #1f1b3d)}
-.sign-confirm:active{transform:translate(4px, 4px);box-shadow:0 0 0 var(--shade, #1f1b3d)}
+.sign-confirm:hover{background:var(--lime);transform:scale(var(--hs,1.04));box-shadow:6px 7px 0 var(--shade, #1f1b3d)}
+.sign-confirm:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:0 0 0 var(--shade, #1f1b3d)}
 .sign-error{background:#ffe3ec;border:3px dashed var(--bubblegum);border-radius:14px;padding:8px 12px;color:var(--ink);font-weight:700}
 .input-form{height:50px}
 .input-field{box-sizing:border-box;background:#fff1b8;border:0;border-bottom:4px solid var(--ink);border-radius:14px 14px 0 0;padding:20px 12px 2px;font-family:"Nunito","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:.95rem;color:var(--ink);transition:background-color .2s, border-color .2s, box-shadow .2s}
@@ -36,3 +36,5 @@ html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .inpu
 #signUpForm .sign-error{margin-bottom:.7rem}
 }
 html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .input-field:focus+label{color:var(--sun)}
+
+.sign-header-begin{font-weight:900;font-size:clamp(1.7rem,3.4vw,2.2rem);line-height:1.15;color:#1f1b3d}

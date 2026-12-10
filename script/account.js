@@ -26,7 +26,7 @@
     if (!document.querySelector('link[href*="account.css"]')) {
         const l = el('link');
         l.rel = 'stylesheet';
-        l.href = '/stylesheet/account.css?v=17';
+        l.href = '/stylesheet/account.css?v=17z';
         document.head.appendChild(l);
     }
 

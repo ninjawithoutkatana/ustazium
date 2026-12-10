@@ -9,8 +9,7 @@
 
 	var root = document.documentElement;
 
-	var theme = get("ustazium-theme", null) ||
-		(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+	var theme = get("ustazium-theme", null) || "light";
 	root.setAttribute("data-theme", theme);
 
 	var UI = "/visual/icon/ui/ui_", IC = "/visual/icon/icon_";
@@ -340,7 +339,7 @@
 		var dock = document.querySelector(".ustazium-dock");
 		if (dock) foot.appendChild(dock);
 		var verEl = document.querySelector(".dev-footer_version");
-		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.2 (build#1226)";
+		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.3 (build#1226)";
 		var code = "", expAt = 0, logged = false, who = "";
 		var info = document.createElement("div"); info.className = "u-burger-info";
 		var row = document.createElement("button"); row.type = "button"; row.className = "u-burger-who"; row.setAttribute("aria-expanded", "false");
@@ -398,5 +397,15 @@
 		panel.addEventListener("click", function (e) { if (e.target.closest(".u-burger-link")) set(false); });
 		document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("is-open")) { set(false); btn.focus(); } });
 	}
+	var HS = 'button,a,summary,[role="button"],.card,[class*="card"],[class*="banner"],[class*="tile"],[class*="btn"],[class*="button"],[class*="chip"],[class*="hub-tab"],[class*="gk-go"],[class*="tr-seg"],.sec-hero,.gr-lesson,.dev-card';
+	document.addEventListener("pointerover", function (e) {
+		for (var n = e.target, i = 0; n && n.nodeType === 1 && n !== document.body && i < 4; n = n.parentElement, i++) {
+			if (!n.matches(HS)) continue;
+			var w = n.offsetWidth, h = n.offsetHeight;
+			if (!w) continue;
+			var big = w > 260 && h > 90;
+			n.style.setProperty("--hs", (1 + Math.min(big ? 0.02 : 0.04, (big ? 10 : 8) / w)).toFixed(4));
+		}
+	}, { passive: true });
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

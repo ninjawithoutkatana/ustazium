@@ -12,11 +12,11 @@
 .gg-count{font-size:13px;font-weight:800;opacity:.7}
 .gg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .gg-chip{all:unset;padding:5px 13px;font-size:13px;font-weight:900;cursor:pointer;background:#fff;border:2px solid #1f1b3d;border-radius:999px;transition:transform .15s,background .15s}
-.gg-chip:hover{background:#ffd93d;transform:translateY(-2px)}
+.gg-chip:hover{background:#ffd93d;transform:scale(var(--hs,1.04))}
 .gg-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .gg-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;font-size:15px;font-weight:900;cursor:pointer;color:#1f1b3d;background:#ffd93d;border:3px solid #1f1b3d;border-radius:16px;box-shadow:4px 4px 0 #1f1b3d;transition:transform .15s,box-shadow .15s}
-.gg-btn:hover{transform:translate(-2px,-2px)}
-.gg-btn:active{transform:translate(3px,3px);box-shadow:none}
+.gg-btn:hover{transform:scale(var(--hs,1.04))}
+.gg-btn:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:none}
 .gg-btn.alt{background:#fff;padding:8px 14px;font-size:13px}
 .gg-btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 #1f1b3d}
 .gg-wait{font-size:14px;font-weight:800}

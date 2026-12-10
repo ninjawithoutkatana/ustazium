@@ -6,7 +6,7 @@
 	var d = document, root = d.documentElement, t0 = Date.now(), done = false;
 	var theme = null;
 	try { theme = localStorage.getItem("ustazium-theme"); } catch (e) {}
-	if (!theme) theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	if (!theme) theme = "light";
 	var dark = theme === "dark";
 
 	var ink = dark ? "#6e63a8" : "#1f1b3d";

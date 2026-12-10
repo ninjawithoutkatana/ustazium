@@ -97,4 +97,4 @@ body.qz-student .ustazium-dock, body.qz-student .ustazium-modal-back{display:non
 .qz-box > .hint:last-child{margin-top:auto;padding-top:12px}
 .qz-box .status:empty{display:none}
 .qz-box .actions > button, .qz-box .actions > label.qz-file{height:46px !important;min-height:46px;padding-top:0 !important;padding-bottom:0 !important;line-height:1;transform:none;position:relative;top:0 !important}
-.qz-box .actions > button:hover, .qz-box .actions > label.qz-file:hover{transform:none}
+.qz-box .actions > button:hover, .qz-box .actions > label.qz-file:hover{transform:scale(var(--hs,1.04))}

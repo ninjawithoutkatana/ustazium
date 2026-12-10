@@ -31,7 +31,7 @@ html body .author-roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padd
 html body .author-roles li{padding:4px 12px;font-size:14px;font-weight:800;color:#1f1b3d;background:#fff3b0;border:2px solid #1f1b3d;border-radius:12px}
 html body .author-links{display:flex;gap:12px;margin-bottom:16px}
 html body .author-links a{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0;font-size:22px;color:#1f1b3d;background:#ffd93d;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;transition:transform .2s, box-shadow .2s}
-html body .author-links a:hover{color:#1f1b3d;transform:rotate(-5deg) translateY(-2px);box-shadow:4px 6px 0 #1f1b3d}
+html body .author-links a:hover{color:#1f1b3d;transform:scale(var(--hs,1.04));box-shadow:4px 6px 0 #1f1b3d}
 html body .author-manifest .about_description{margin:0;padding:14px 18px;font-size:16px;font-weight:700;background:#f3ecff;border:3px solid #1f1b3d;border-left-width:3px;border-radius:18px;box-shadow:none}
 html[data-theme="dark"] body .about_preview{background:#3a2a5a;border-color:#6e63a8;box-shadow:6px 6px 0 #6e63a8}
 html[data-theme="dark"] body .about_quote{background:#4a3d1a !important;border-color:#6e63a8 !important;box-shadow:5px 5px 0 #6e63a8}

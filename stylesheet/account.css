@@ -12,8 +12,8 @@ textarea.ua-input{resize:vertical;min-height:70px}
 .ua-error{margin:0;padding:8px 12px;background:#ffe3ec;border:3px dashed #ff6b9d;border-radius:12px;font-weight:800;font-size:14px;color:#1f1b3d}
 .ua-error[hidden]{display:none}
 .ua-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;font:inherit;font-weight:900;font-size:15px;color:#1f1b3d;background:#fff;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;cursor:pointer;transition:transform .15s}
-.ua-btn:hover{transform:translate(-1px,-1px)}
-.ua-btn:active{transform:translate(3px,3px);box-shadow:none}
+.ua-btn:hover{transform:scale(var(--hs,1.04))}
+.ua-btn:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:none}
 .ua-btn.primary{background:#ffd93d}
 .ua-btn.ok{background:#7ed957}
 .ua-btn.danger{background:#ff8a8a}
@@ -23,8 +23,8 @@ textarea.ua-input{resize:vertical;min-height:70px}
 .ua-picker-label{font-weight:900;font-size:14px}
 .ua-picker .ua-select{width:auto;min-width:160px;height:44px;padding:6px 10px;border-radius:14px}
 .ua-picker .ua-picker-link{display:inline-flex;align-items:center;height:44px;padding:0 16px;box-sizing:border-box;font-weight:900;font-size:15px;color:#1f1b3d;text-decoration:none;background:#ffd93d;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;transition:transform .15s}
-.ua-picker .ua-picker-link:hover{transform:translate(-1px,-1px)}
-.ua-picker .ua-picker-link:active{transform:translate(3px,3px);box-shadow:none}
+.ua-picker .ua-picker-link:hover{transform:scale(var(--hs,1.04))}
+.ua-picker .ua-picker-link:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:none}
 .ua-badge{display:inline-block;padding:2px 10px;border:2px solid #1f1b3d;border-radius:999px;font-weight:900;font-size:12px;color:#1f1b3d;background:#fff}
 .ua-badge.wait{background:#ffd93d}
 .ua-badge.ok{background:#7ed957}
@@ -117,7 +117,7 @@ html[data-theme="dark"] .share-art i{border-color:#1f1b3d;box-shadow:4px 4px 0 #
 .ua-gate-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ua-gate-btn{display:block;padding:12px 14px;text-align:center;font-size:15px;font-weight:900;text-decoration:none;color:#1f1b3d;background:#fff;border:2.5px solid #1f1b3d;border-radius:12px;transition:background .15s,transform .15s}
 .ua-gate-btn.main{color:#fff;background:#1f1b3d}
-.ua-gate-btn:hover{background:#ffd93d;color:#1f1b3d;transform:translateY(-1px)}
+.ua-gate-btn:hover{background:#ffd93d;color:#1f1b3d;transform:scale(var(--hs,1.04))}
 .ua-gate-later{all:unset;display:block;margin:14px auto 0;font-size:13.5px;font-weight:700;color:#6a658f;cursor:pointer;text-align:center}
 .ua-gate-later:hover{color:#1f1b3d;text-decoration:underline}
 @keyframes ua-gate-in{from{opacity:0}}
@@ -298,6 +298,3 @@ html[data-theme="dark"] .ua-acc-opt{background:#2a2450;color:#f3efff;border-colo
 html[data-theme="dark"] .ua-acc-opt.is-on{background:#4b2fb0;box-shadow:2px 2px 0 #0d0a24}
 @media (max-width:560px){.ua-gen-line{grid-template-columns:1fr}.ua-gen-code{font-size:20px;letter-spacing:3px}}
 
-.ua-reflect{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
-.ua-reflect>div{flex:1 1 200px;display:flex;flex-direction:column}
-.ua-reflect>div span{font-weight:700;opacity:.7;font-size:14px}

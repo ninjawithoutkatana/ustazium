@@ -728,3 +728,5 @@ var qrcodegen = new function() {
     BitBuffer.prototype.constructor = BitBuffer;
 
 };
+
+window.qrcodegen = qrcodegen;

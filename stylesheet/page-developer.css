@@ -4,7 +4,7 @@ html body .dev-hero_title{margin:0 0 10px;font-size:clamp(30px, 5vw, 46px);line-
 .dev-hero_text{margin:0;max-width:60ch;font-size:17px;line-height:1.55;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(31, 27, 61, .35)}
 .dev-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:22px;margin-bottom:12px}
 .dev-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:26px 24px 24px;color:#1f1b3d;border:var(--line, 3px solid #1f1b3d);border-radius:26px;box-shadow:var(--pop, 5px 5px 0 #1f1b3d);transition:transform .25s, box-shadow .25s}
-.dev-card:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:8px 10px 0 #1f1b3d}
+.dev-card:hover{transform:scale(var(--hs,1.02));box-shadow:8px 10px 0 #1f1b3d}
 .dev-card--home{background:#ffd1e1}
 .dev-card--map{background:#b9ecf2}
 .dev-card--support{background:#ffe08a}
@@ -12,8 +12,8 @@ html body .dev-hero_title{margin:0 0 10px;font-size:clamp(30px, 5vw, 46px);line-
 .dev-card_title{margin:0;font-size:22px;font-weight:900;color:#1f1b3d}
 .dev-card_text{flex:1;margin:0 0 8px;font-size:15px;line-height:1.5;font-weight:700;color:#1f1b3d}
 .dev-card_btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;font-family:inherit;font-weight:900;font-size:14px;text-decoration:none;cursor:pointer;color:#1f1b3d;background:#fff;border:3px solid #1f1b3d;border-radius:14px;box-shadow:3px 3px 0 #1f1b3d;transition:transform .2s, box-shadow .2s, background-color .2s}
-.dev-card_btn:hover{background:var(--sun, #ffd93d);transform:rotate(-1.5deg);box-shadow:5px 5px 0 #1f1b3d}
-.dev-card_btn:active{transform:translate(3px, 3px);box-shadow:none}
+.dev-card_btn:hover{background:var(--sun, #ffd93d);transform:scale(var(--hs,1.02));box-shadow:5px 5px 0 #1f1b3d}
+.dev-card_btn:active{transform:scale(calc(2 - var(--hs,1.04)));box-shadow:none}
 html[data-theme="dark"] body .dev-card--home{background:#5a2a4a !important}
 html[data-theme="dark"] body .dev-card--map{background:#1f4a56 !important}
 html[data-theme="dark"] body .dev-card--support{background:#5a4a1c !important}

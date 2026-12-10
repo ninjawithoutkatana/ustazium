@@ -1,5 +1,13 @@
+## v9.4.3 (build#1226)
+- Access screen redesigned like the sign-in page: one card with the code form and an illustration (light and dark theme); the (i) button no longer blocks «Кіру».
+- Sign-in and sign-up headings match the access screen.
+- One hover animation for buttons, banners, cards and icons on all pages; wide elements are no longer clipped and the «Тазалау» text is sharp.
+- Light theme is the default; dark only when chosen.
+- Home banner picture is straight; the «Сайт әлі жасалу үстінде» notice is more compact.
+- New test tool «Ustazium BilimBoard» (interactive whiteboard lesson builder, 73 widgets with own SVG icons, categorized tools menu, copy/paste, centering and snap guides), opened from the new «Тест алаңы» section at the bottom of the admin page.
+- «Ustazium BilimBoard»: lessons and classes are linked to the account; new «Live сабақ» tool where students join from a phone by code or QR and answer polls, open questions and timed quizzes with a leaderboard.
+
 ## v9.4.2 (build#1226)
-- Access screen: the illustration now fills its panel and the form is more spacious.
 - The support, agreement and privacy policy pages open without a Pass or login.
 
 ## v9.4.1 (build#1226)

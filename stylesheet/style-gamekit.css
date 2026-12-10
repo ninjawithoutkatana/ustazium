@@ -13,8 +13,8 @@
 .gk-input:focus{outline:none;box-shadow:0 0 0 3px var(--sky)}
 .gk-fields{display:grid;grid-template-columns:1fr;gap:0}
 .gk-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font:900 15px 'Nunito',sans-serif;cursor:pointer;box-shadow:var(--pop-sm);margin:0;transition:transform .12s,box-shadow .12s}
-.gk-btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shade, #1f1b3d)}
-.gk-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shade, #1f1b3d)}
+.gk-btn:hover:not(:disabled){transform:scale(var(--hs,1.04));box-shadow:4px 4px 0 var(--shade, #1f1b3d)}
+.gk-btn:active:not(:disabled){transform:scale(calc(2 - var(--hs,1.04)));box-shadow:1px 1px 0 var(--shade, #1f1b3d)}
 .gk-btn:disabled{opacity:.5;cursor:not-allowed}
 .gk-btn.primary{background:var(--sun)}
 .gk-btn.danger{background:var(--bubblegum);color:#1f1b3d}
@@ -22,7 +22,7 @@
 .gk-btn.hidden, .hidden{display:none !important}
 .gk-go{display:block;width:100%;padding:14px;border:3px solid var(--ink);border-radius:18px;background:var(--lime);color:var(--ink);font:900 18px 'Nunito',sans-serif;cursor:pointer;box-shadow:var(--pop);margin:0}
 .gk-go:disabled{opacity:.5;cursor:not-allowed}
-.gk-go:hover:not(:disabled){transform:translate(-1px,-1px)}
+.gk-go:hover:not(:disabled){transform:scale(var(--hs,1.04))}
 .gk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .gk-hint{margin:6px 0;font-size:13px;font-weight:700;opacity:.8;line-height:1.4}
 .gk-status{margin-top:8px;font-weight:800;font-size:14px}

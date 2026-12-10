@@ -536,6 +536,16 @@
         load();
     };
 
+    const testCard = () => {
+        const c = card('Тест алаңы', null, 'sky', 'flask');
+        c.classList.add('ua-test');
+        c.append(el('p', 'ua-note ua-note--plain', 'Әзірге сынақтағы құралдар осында орналасады.'));
+        const row = el('div', 'ua-item-actions');
+        row.append(btn('Ustazium BilimBoard', 'primary', () => { location.href = '/experimental/BilimBoard/index.html'; }));
+        c.append(row);
+        root.append(c);
+    };
+
     if (!A.loggedIn()) {
         guest();
         return;
@@ -549,18 +559,10 @@
     materialsCard();
     let adminShown = false;
     let dangerEl = null;
-    const reflectionCard = () => {
-        const c = el('section', 'ua-card ua-reflect');
-        const t = el('div');
-        t.append(el('b', '', 'Кері байланыс'), el('span', '', 'Жүректен шыққан ой... жауаптары'));
-        const msg = el('span', 'ua-empty');
-        c.append(t, btn('Жауаптарды тазалау', 'danger small', () => confirmBox('Кері байланыстың барлық жауаптары жойылады.', async () => {
-            try { await A.api('/admin/reflection/clear', 'POST', {}); msg.textContent = 'Тазаланды'; } catch (e) { msg.textContent = 'Қате болды'; }
-        })), msg);
-        root.append(c);
-    };
-    const showAdmin = () => { if (!adminShown) { adminShown = true; adminHero(); adminCard(); accountsCard(); codesCard(); reflectionCard(); if (dangerEl) root.append(dangerEl); } };
+    const showAdmin = () => { if (!adminShown) { adminShown = true; adminHero(); adminCard(); accountsCard(); codesCard(); if (dangerEl) root.append(dangerEl); testCard(); } };
+    const moveTest = () => { const t = root.querySelector('.ua-test'); if (t) root.append(t); };
     if (A.isAdmin()) showAdmin();
     A.refresh().then(u => { if (u && u.admin) showAdmin(); });
     dangerEl = dangerCard();
+    moveTest();
 })();

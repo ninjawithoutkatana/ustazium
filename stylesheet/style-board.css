@@ -17,7 +17,7 @@
 .bd-board{display:grid;gap:6px;grid-auto-rows:auto}
 .bd-head{background:var(--grape);color:#fff;border:var(--line);border-radius:14px;padding:6px;text-align:center;font-weight:900;font-size:clamp(12px,1.4vw,18px);display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .bd-cell{border:var(--line);border-radius:14px;background:var(--sky);color:var(--ink);font:900 clamp(18px,2.6vw,32px) 'Nunito',sans-serif;padding:0;height:clamp(40px,calc((100vh - 520px) / var(--rows)),96px);cursor:pointer;box-shadow:var(--pop-sm);margin:0;transition:transform .12s}
-.bd-cell:hover:not(:disabled){transform:translate(-1px,-1px);background:var(--sun)}
+.bd-cell:hover:not(:disabled){transform:scale(var(--hs,1.04));background:var(--sun)}
 .bd-cell.gone{background:transparent;box-shadow:none;border-style:dashed;opacity:.35;cursor:default;color:transparent}
 .bd-scores{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .bd-score{flex:1 1 140px;background:var(--paper);border:var(--line);border-radius:16px;box-shadow:var(--pop-sm);padding:4px 8px;text-align:center}
