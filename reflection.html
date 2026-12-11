@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#ffd93d">
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/reflection.css?v=8">
+    <title>Жүректен шыққан ой — кері байланыс</title>
+</head>
+
+<body class="rf">
+    <main class="rf-wrap">
+
+        <section class="rf-hero">
+            <a class="rf-brand" href="/index.html"><img src="/visual/icon/icon_ustazium.svg" alt="Ustazium"><b>Ustazium</b></a>
+            <p class="rf-kicker">«Адал ұрпақ тәрбиесі – ұлттық құндылықтан басталады!»</p>
+            <h1>«Жүректен шыққан ой...»</h1>
+            <p>Бүгінгі семинар сізге не сыйлады?</p>
+        </section>
+
+        <form class="rf-form" id="rfForm" autocomplete="off" novalidate>
+            <div class="rf-card c1">
+                <label class="rf-label" for="rfIdea"><span class="rf-ico"><i class="fas fa-lightbulb"></i></span><span><b>Жаңа идея</b><span>Қандай тың ой түйдіңіз?</span></span></label>
+                <textarea id="rfIdea" name="idea" maxlength="400"></textarea>
+            </div>
+            <div class="rf-card c2">
+                <label class="rf-label" for="rfStep"><span class="rf-ico"><i class="fas fa-shoe-prints"></i></span><span><b>Жаңа қадам</b><span>Тәжірибеңізге нені енгізесіз?</span></span></label>
+                <textarea id="rfStep" name="step" maxlength="400"></textarea>
+            </div>
+            <div class="rf-card c3">
+                <label class="rf-label" for="rfView"><span class="rf-ico"><i class="fas fa-eye"></i></span><span><b>Жаңа көзқарас</b><span>Ұлттық құндылық туралы ойыңыз өзгерді ме?</span></span></label>
+                <textarea id="rfView" name="view" maxlength="400"></textarea>
+            </div>
+            <div class="rf-card c4">
+                <label class="rf-label" for="rfWish"><span class="rf-ico"><i class="fas fa-comment-dots"></i></span><span><b>Тілек пен ұсыныс</b><span>Ұйымдастырушыларға айтар ойыңыз.</span></span></label>
+                <textarea id="rfWish" name="wish" maxlength="400"></textarea>
+            </div>
+            <input class="rf-name" id="rfName" name="name" maxlength="40" placeholder="Атыңыз (міндетті емес)" aria-label="Атыңыз">
+            <input class="rf-hp" id="rfSite" name="site" tabindex="-1" aria-hidden="true">
+            <p class="rf-err" id="rfErr" role="alert"></p>
+            <button class="rf-btn" id="rfSend" type="submit"><i class="fas fa-paper-plane"></i> Жіберу</button>
+        </form>
+
+        <section class="rf-thanks" id="rfThanks" hidden>
+            <h2>Рақмет!</h2>
+            <p>Ойыңыз қабылданды.</p>
+            <div class="rf-row">
+                <button class="rf-btn rf-btn--pink" id="rfAgain" type="button">Тағы жазу</button>
+            </div>
+        </section>
+    </main>
+    <script src="/script/reflection.js?v=2"></script>
+</body>
+
+</html>

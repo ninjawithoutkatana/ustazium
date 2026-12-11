@@ -10,44 +10,74 @@ const btn = (t, cls, fn) => h("button", { type: "button", class: "bw-btn " + (cl
 const ic = (n) => h("i", "fas fa-" + n);
 
 BB.css(`
-.tv-head{display:flex;gap:14px;align-items:stretch;flex:none}
-.tv-code{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 18px;background:#1f1b3d;color:#fff;border-radius:16px;min-width:0}
-.tv-code small{font-weight:800;font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
-.tv-code b{font-size:clamp(30px,5.4cqw,54px);letter-spacing:.14em;line-height:1;color:#ffd93d;font-weight:900}
-.tv-qr{flex:none;width:96px;height:96px;background:#fff;border:3px solid #1f1b3d;border-radius:12px;padding:3px}
+.tv-body{padding:16px 18px!important;gap:14px!important;container-type:inline-size;overflow:hidden}
+.tv-head{display:flex;gap:14px;align-items:stretch;flex:none;flex-wrap:wrap}
+.tv-code{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 22px;background:linear-gradient(135deg,#2b2560,#1f1b3d);color:#fff;border-radius:18px;border:3px solid #1f1b3d;box-shadow:0 4px 0 rgba(31,27,61,.35);min-width:0}
+.tv-code small{font-weight:800;font-size:12px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
+.tv-code b{font-size:clamp(34px,6cqw,60px);letter-spacing:.16em;line-height:1;color:#ffd93d;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tv-qr{flex:none;width:104px;height:104px;background:#fff;border:3px solid #1f1b3d;border-radius:16px;padding:5px;box-shadow:0 4px 0 rgba(31,27,61,.35)}
 .tv-qr svg{width:100%;height:100%;display:block}
-.tv-side{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0;flex:1}
-.tv-url{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tv-pl{display:flex;flex-wrap:wrap;gap:6px;max-height:50px;overflow:hidden}
-.tv-pl span{padding:1px 10px;border:2px solid #1f1b3d;border-radius:999px;background:#fff;font-weight:800;font-size:13px}
-.tv-pl .n{background:#ffd93d}
-.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
-.tv-tabs{display:flex;gap:6px;flex:none}
-.tv-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:3px solid #1f1b3d;border-radius:999px;background:#fff;font-weight:900;font-size:15px;cursor:pointer;color:#1f1b3d}
-.tv-tab.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}
-.tv-form{display:flex;flex-direction:column;gap:8px}
-.tv-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:800}
-.tv-row .bw-in{width:auto;min-width:0}
-.tv-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;flex:1;padding:10px}
-.tv-start h3{margin:0;font-size:26px;font-weight:900}
-.tv-start p{margin:0;font-weight:700;opacity:.75;max-width:420px}
-.tv-q{margin:0;font-size:24px;font-weight:900;line-height:1.2}
+.tv-side{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:200px;flex:1}
+.tv-url{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:17px;color:#1f1b3d}
+.tv-url i{color:#ff6b9d}
+.tv-pl{display:flex;flex-wrap:wrap;gap:6px;max-height:56px;overflow:hidden;align-items:center}
+.tv-pl span{padding:2px 11px;border:2px solid #1f1b3d;border-radius:999px;background:#fff;font-weight:800;font-size:14px}
+.tv-pl .n{background:#ffd93d;display:inline-flex;gap:6px;align-items:center}
+.tv-pl .none{border-style:dashed;background:transparent;opacity:.6}
+.tv-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:2px 4px 6px 2px}
+.tv-tabs{display:flex;gap:4px;flex:none;padding:4px;background:#f1ecff;border:3px solid #1f1b3d;border-radius:16px;align-self:flex-start}
+.tv-tab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:0;border-radius:11px;background:transparent;font-weight:900;font-size:16px;cursor:pointer;color:#1f1b3d;font-family:inherit;transition:background .15s}
+.tv-tab:hover{background:#e0d6ff}
+.tv-tab.on{background:#ff6b9d;color:#fff;box-shadow:0 3px 0 #1f1b3d}
+.tv-form{display:flex;flex-direction:column;gap:12px}
+.tv-in{border:3px solid #1f1b3d;border-radius:14px;padding:10px 14px;font-weight:800;font-size:19px;background:#fff;color:#1f1b3d;font-family:inherit;outline:none;width:100%;box-sizing:border-box}
+.tv-in:focus{box-shadow:0 0 0 4px #ffd93d}
+.tv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.tv-o{display:flex;align-items:center;gap:8px;padding:6px 8px;border:3px solid #1f1b3d;border-radius:14px;background:#fff}
+.tv-o .l{flex:none;width:34px;height:34px;border-radius:10px;border:3px solid #1f1b3d;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:default;color:#1f1b3d;font-family:inherit;padding:0}
+.tv-o.q .l{cursor:pointer}
+.tv-o.q .l:hover{transform:scale(1.08)}
+.tv-o.cor{box-shadow:0 0 0 4px #7ed957}
+.tv-o input{flex:1;min-width:0;border:0;outline:none;font-weight:800;font-size:17px;background:transparent;color:#1f1b3d;font-family:inherit}
+.tv-o .x{flex:none;border:0;background:transparent;cursor:pointer;color:#1f1b3d;opacity:.45;font-size:15px;padding:4px}
+.tv-o .x:hover{opacity:1;color:#e5254d}
+.tv-add{align-self:flex-start}
+.tv-hint{font-weight:800;font-size:14px;opacity:.7;display:flex;align-items:center;gap:6px}
+.tv-secs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:800}
+.tv-sec{padding:3px 12px;border:3px solid #1f1b3d;border-radius:999px;background:#fff;font-weight:900;font-size:15px;cursor:pointer;color:#1f1b3d;font-family:inherit}
+.tv-sec.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}
+.tv-go{align-self:flex-start;font-size:20px!important;padding:10px 26px!important;border-radius:16px!important}
+.tv-start .tv-go{align-self:center}
+.tv-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;flex:1;padding:10px}
+.tv-start .ico{width:92px;height:92px;border-radius:28px;background:linear-gradient(135deg,#ff6b9d,#ffd93d);border:3px solid #1f1b3d;box-shadow:0 6px 0 rgba(31,27,61,.35);display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;transform:rotate(-6deg)}
+.tv-start h3{margin:0;font-size:30px;font-weight:900;color:#1f1b3d}
+.tv-start p{margin:0;font-weight:700;opacity:.7;max-width:460px;font-size:17px}
+.tv-steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tv-steps span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:3px solid #1f1b3d;border-radius:999px;font-weight:900;font-size:15px;background:#fff}
+.tv-steps b{width:24px;height:24px;border-radius:50%;background:#4cc9f0;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #1f1b3d}
+.tv-steps span:nth-child(2) b{background:#ffd93d}.tv-steps span:nth-child(3) b{background:#7ed957}
+.tv-q{margin:0;font-size:28px;font-weight:900;line-height:1.2;color:#1f1b3d}
 .tv-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tv-badge{padding:2px 12px;border:3px solid #1f1b3d;border-radius:999px;font-weight:900;font-size:14px;background:#7ed957}
+.tv-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 14px;border:3px solid #1f1b3d;border-radius:999px;font-weight:900;font-size:14px;background:#7ed957;color:#1f1b3d}
 .tv-badge.off{background:#ffb3b3}
-.tv-bar{position:relative;height:14px;border:3px solid #1f1b3d;border-radius:999px;background:#fff;overflow:hidden;flex:none}
-.tv-bar i{position:absolute;inset:0 auto 0 0;background:#ff6b9d}
-.tv-res{display:flex;flex-direction:column;gap:8px}
-.tv-line{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:3px solid #1f1b3d;border-radius:14px;overflow:hidden;background:#fff;font-weight:900;font-size:18px}
-.tv-line i{position:absolute;inset:0 auto 0 0;z-index:0;transition:width .35s}
+.tv-badge.w{background:#fff}
+.tv-bar{position:relative;height:16px;border:3px solid #1f1b3d;border-radius:999px;background:#fff;overflow:hidden;flex:none}
+.tv-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffd93d,#ff6b9d)}
+.tv-res{display:flex;flex-direction:column;gap:10px}
+.tv-line{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:3px solid #1f1b3d;border-radius:16px;overflow:hidden;background:#fff;font-weight:900;font-size:19px;color:#1f1b3d}
+.tv-line i{position:absolute;inset:0 auto 0 0;z-index:0;transition:width .4s;opacity:.85}
 .tv-line span{position:relative;z-index:1}
-.tv-line.ok{box-shadow:0 0 0 3px #7ed957}
-.tv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.tv-card{padding:10px 12px;border:3px solid #1f1b3d;border-radius:14px;box-shadow:0 3px 0 #1f1b3d;font-weight:800;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
-.tv-card small{display:block;font-weight:900;opacity:.6;font-size:12px;margin-bottom:2px}
-.tv-board{display:flex;flex-direction:column;gap:6px}
-.tv-board .tv-line:first-child{background:#fff3b0}
-.tv-empty{opacity:.6;font-weight:800;text-align:center;padding:14px}
+.tv-line.ok{box-shadow:0 0 0 4px #7ed957}
+.tv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tv-card{padding:12px 14px;border:3px solid #1f1b3d;border-radius:16px;box-shadow:0 4px 0 rgba(31,27,61,.35);font-weight:800;font-size:18px;line-height:1.25;overflow-wrap:anywhere;color:#1f1b3d}
+.tv-card small{display:block;font-weight:900;opacity:.6;font-size:12px;margin-bottom:3px}
+.tv-board{display:flex;flex-direction:column;gap:8px}
+.tv-board h4{margin:4px 0 0;font-size:17px;font-weight:900;display:flex;gap:8px;align-items:center;color:#1f1b3d}
+.tv-board h4 i{color:#ffb400}
+.tv-board .tv-line:nth-child(2){background:#fff3b0}
+.tv-empty{opacity:.6;font-weight:800;text-align:center;padding:24px;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:18px}
+.tv-empty i{font-size:30px}
 `);
 
 reg("live", {
@@ -57,9 +87,9 @@ reg("live", {
     render(c) {
         const d = c.d, U = UL();
         const body = BB.box(c, "Live сабақ", "#ff6b9d");
-        body.style.cssText = "display:flex;flex-direction:column;gap:12px;container-type:inline-size";
+        body.classList.add("tv-body");
         if (!U || !U.configured()) {
-            body.append(h("div", "tv-start", h("h3", "", "Live әлі қосылмаған"), h("p", "", "script/live-config.js файлына Firebase деректерін жазыңыз.")));
+            body.append(h("div", "tv-start", h("div", "ico", ic("plug-circle-xmark")), h("h3", "", "Live әлі қосылмаған"), h("p", "", "script/live-config.js файлына Firebase деректерін жазыңыз.")));
             return;
         }
         const head = h("div", "tv-head"), main = h("div", "tv-main");
@@ -101,9 +131,9 @@ reg("live", {
                 h("div", "tv-code", h("small", "", "Сабақ коды"), h("b", "", code())),
                 h("div", "tv-qr", qrSvg(link())),
                 h("div", "tv-side",
-                    h("div", "tv-url", location.host + "/live"),
-                    h("div", "tv-pl", h("span", "n", ic("user"), " " + pl.length), pl.slice(-12).map((p) => h("span", "", p.n))),
-                    h("div", "bw-row", btn("Аяқтау", "sm", end), h("span", { class: "tv-badge" + (online ? "" : " off") }, online ? "Қосылған" : "Байланыс жоқ"))));
+                    h("div", "tv-url", ic("mobile-screen"), location.host + "/live"),
+                    h("div", "tv-pl", h("span", "n", ic("user-group"), String(pl.length)), pl.length ? pl.slice(-10).map((p) => h("span", "", p.n)) : h("span", "none", "Оқушылар қосылуда...")),
+                    h("div", "tv-ctl", btn("Аяқтау", "sm", end), h("span", { class: "tv-badge" + (online ? "" : " off") }, ic(online ? "wifi" : "triangle-exclamation"), online ? "Қосылған" : "Байланыс жоқ"))));
         };
 
         const startSession = async () => {
@@ -116,7 +146,9 @@ reg("live", {
         };
 
         const startScreen = () => {
-            if (!startEl) startEl = h("div", "tv-start", h("h3", "", "Сыныппен бірге Live сабақ"), h("p", "", "Оқушылар телефоннан кодты енгізіп қосылады. Сауалнама, ашық сұрақ немесе quiz өткізіңіз."), btn("Live бастау", "g", startSession));
+            if (!startEl) startEl = h("div", "tv-start", h("div", "ico", ic("wifi")), h("h3", "", "Сыныппен бірге Live сабақ"), h("p", "", "Оқушылар телефоннан қосылып, сауалнамаға, ашық сұраққа және quiz-ге жауап береді."),
+                h("div", "tv-steps", h("span", "", h("b", "", "1"), "Код пен QR"), h("span", "", h("b", "", "2"), "Телефоннан қосылу"), h("span", "", h("b", "", "3"), "Жауап беру")),
+                btn([ic("play"), "Live бастау"], "g tv-go", startSession));
             return startEl;
         };
 
@@ -163,28 +195,39 @@ reg("live", {
         const formView = () => {
             if (formEl) return formEl;
             const tabs = h("div", "tv-tabs");
-            const q = h("input", { class: "bw-in", placeholder: "Сұрақ", value: d.q });
-            const opts = h("textarea", { class: "bw-in", rows: 5, placeholder: "Нұсқалар (әр жолға біреу)" });
-            opts.value = d.opts;
-            const cor = h("select", { class: "bw-in" });
-            const secs = h("input", { class: "bw-in", type: "number", min: 5, max: 300, value: d.secs, style: "width:80px" });
-            const optRow = h("div", "tv-row"), quizRow = h("div", "tv-row", h("span", "", "Дұрыс жауап:"), cor, h("span", "", "Уақыт (сек):"), secs);
-            const fillCor = () => { const n = Math.max(2, lines(opts.value).slice(0, 6).length); cor.replaceChildren(...Array.from({ length: n }, (_, i) => h("option", { value: i }, LET(i)))); cor.value = Math.min(d.correct, n - 1); };
+            const q = h("input", { class: "tv-in", placeholder: "Сұрақты жазыңыз...", value: d.q });
+            const grid = h("div", "tv-opts");
+            const add = btn([ic("plus"), "Нұсқа"], "sm tv-add", () => { const l = lines(d.opts); if (l.length < 6) { l.push(""); setOpts(l, true); } });
+            const hint = h("div", "tv-hint", ic("circle-info"), "Дұрыс жауапты әріпті басып белгілеңіз");
+            const secs = h("div", "tv-secs", h("span", "", "Уақыт:"), [10, 20, 30, 60].map((n) => h("button", { type: "button", class: "tv-sec", "data-s": n, onclick: () => { d.secs = n; c.save(); sync(); } }, n + " с")));
+            const raw = () => Array.from(grid.querySelectorAll("input")).map((i) => i.value);
+            const setOpts = (arr, focus) => { d.opts = arr.join("\n"); c.save(); paintOpts(arr, focus); };
+            const paintOpts = (arr, focus) => {
+                const quiz = d.mode === "quiz";
+                if (d.correct >= arr.length) d.correct = 0;
+                grid.replaceChildren(...arr.map((v, i) => {
+                    const l = h("button", { type: "button", class: "l", style: "background:" + COL[i % COL.length], title: quiz ? "Дұрыс жауап" : "" }, quiz && d.correct === i ? ic("check") : LET(i));
+                    const inp = h("input", { placeholder: "Нұсқа " + LET(i), value: v, maxlength: "80" });
+                    inp.addEventListener("input", () => { d.opts = raw().join("\n"); c.save(); });
+                    const row = h("div", "tv-o" + (quiz ? " q" : "") + (quiz && d.correct === i ? " cor" : ""), l, inp, arr.length > 2 ? h("button", { type: "button", class: "x", title: "Өшіру", onclick: () => { const r = raw(); r.splice(i, 1); if (d.correct >= i && d.correct > 0) d.correct--; setOpts(r); } }, ic("xmark")) : null);
+                    if (quiz) l.addEventListener("click", () => { d.correct = i; c.save(); paintOpts(raw()); });
+                    return row;
+                }));
+                add.hidden = arr.length >= 6;
+                if (focus) { const all = grid.querySelectorAll("input"); all[all.length - 1].focus(); }
+            };
             const sync = () => {
                 tabs.querySelectorAll(".tv-tab").forEach((b) => b.classList.toggle("on", b.dataset.m === d.mode));
-                opts.hidden = d.mode === "open";
-                quizRow.hidden = d.mode !== "quiz";
-                fillCor();
+                const open = d.mode === "open", quiz = d.mode === "quiz";
+                grid.hidden = open; add.hidden = open || lines(d.opts).length >= 6; hint.hidden = !quiz; secs.hidden = !quiz;
+                secs.querySelectorAll(".tv-sec").forEach((b) => b.classList.toggle("on", Number(b.dataset.s) === Number(d.secs)));
+                if (!open) { let l = String(d.opts || "").split("\n"); while (l.length < 2) l.push(""); paintOpts(l.slice(0, 6)); }
             };
-            [["poll", "chart-column", "Сауалнама"], ["open", "comment-dots", "Ашық сұрақ"], ["quiz", "circle-question", "Quiz"]].forEach(([m, i, t]) => {
-                const b = h("button", { type: "button", class: "tv-tab", "data-m": m, onclick: () => { d.mode = m; c.save(); sync(); } }, ic(i), t);
-                tabs.append(b);
+            [["poll", "chart-column", "Сауалнама"], ["open", "comment-dots", "Ашық сұрақ"], ["quiz", "trophy", "Quiz"]].forEach(([m, i, t]) => {
+                tabs.append(h("button", { type: "button", class: "tv-tab", "data-m": m, onclick: () => { d.mode = m; c.save(); sync(); } }, ic(i), t));
             });
             q.addEventListener("input", () => { d.q = q.value; c.save(); });
-            opts.addEventListener("input", () => { d.opts = opts.value; c.save(); fillCor(); });
-            cor.addEventListener("change", () => { d.correct = Number(cor.value); c.save(); });
-            secs.addEventListener("input", () => { d.secs = Number(secs.value) || 20; c.save(); });
-            formEl = h("div", "tv-form", tabs, q, opts, quizRow, h("div", "tv-row", btn("Іске қосу", "g", launch)));
+            formEl = h("div", "tv-form", tabs, q, grid, add, hint, secs, btn([ic("play"), "Іске қосу"], "g tv-go", launch));
             sync();
             return formEl;
         };
@@ -202,21 +245,21 @@ reg("live", {
             const open = a.status === "open";
             const ans = Object.entries((tree.ans && tree.ans[a.id]) || {});
             const pl = players().length;
-            const top = h("div", "tv-top", h("span", { class: "tv-badge" + (open ? "" : " off") }, open ? "Жауап қабылдануда" : "Жабық"), h("span", "tv-badge", { style: "background:#fff" }, ic("check-double"), " " + ans.length + " / " + pl));
+            const top = h("div", "tv-top", h("span", { class: "tv-badge" + (open ? "" : " off") }, open ? "Жауап қабылдануда" : "Жабық"), h("span", "tv-badge w", ic("check-double"), ans.length + " / " + pl));
             const parts = [top, h("h2", "tv-q", a.q)];
             barEl = null;
             if (open && a.type === "quiz") { const bi = h("i"); barEl = bi; parts.push(h("div", "tv-bar", bi)); }
             if (a.type === "open") {
                 const cards = ans.sort((x, y) => (x[1].t || 0) - (y[1].t || 0)).map(([uid, x], i) => h("div", { class: "tv-card", style: "background:color-mix(in srgb," + COL[i % COL.length] + " 35%,#fff)" }, h("small", "", nameOf(uid)), String(x.v)));
-                parts.push(cards.length ? h("div", "tv-cards", cards) : h("div", "tv-empty", "Жауаптар күтілуде..."));
+                parts.push(cards.length ? h("div", "tv-cards", cards) : h("div", "tv-empty", ic("hourglass-half"), "Жауаптар күтілуде..."));
             } else if (a.type === "poll") parts.push(bars(a, false));
-            else if (open) parts.push(h("div", "tv-empty", "Оқушылар жауап беруде..."));
+            else if (open) parts.push(h("div", "tv-empty", ic("hourglass-half"), "Оқушылар жауап беруде..."));
             else {
                 parts.push(bars(a, true));
                 const sc = Object.values(d.scores).sort((x, y) => y.p - x.p).slice(0, 5);
-                if (sc.length) parts.push(h("div", "tv-board", sc.map((s, i) => h("div", "tv-line", h("span", "", (i + 1) + ". " + s.n), h("span", "", s.p)))));
+                if (sc.length) parts.push(h("div", "tv-board", h("h4", "", ic("trophy"), "Рейтинг"), sc.map((s, i) => h("div", "tv-line", h("span", "", (i + 1) + ". " + s.n), h("span", "", s.p + " ұпай")))));
             }
-            parts.push(h("div", "bw-row", open ? btn("Жабу", "g", close) : null, btn("Жаңа сұрақ", open ? "sm" : "g", () => { newq = true; paint(); })));
+            parts.push(h("div", "bw-row", open ? btn([ic("lock"), "Жабу"], "g", close) : null, btn([ic("plus"), "Жаңа сұрақ"], open ? "sm" : "g", () => { newq = true; paint(); })));
             return h("div", "tv-form", parts);
         };
 
