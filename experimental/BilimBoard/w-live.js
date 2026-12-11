@@ -10,7 +10,8 @@ const btn = (t, cls, fn) => h("button", { type: "button", class: "bw-btn " + (cl
 const ic = (n) => h("i", "fas fa-" + n);
 
 BB.css(`
-.tv-body{padding:16px 18px!important;gap:14px!important;container-type:inline-size;overflow:hidden}
+.tv-body [hidden]{display:none!important}
+.tv-body{padding:14px 18px!important;gap:10px!important;container-type:inline-size;overflow:hidden}
 .tv-head{display:flex;gap:14px;align-items:stretch;flex:none;flex-wrap:wrap}
 .tv-code{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 22px;background:linear-gradient(135deg,#2b2560,#1f1b3d);color:#fff;border-radius:18px;border:3px solid #1f1b3d;box-shadow:0 4px 0 rgba(31,27,61,.35);min-width:0}
 .tv-code small{font-weight:800;font-size:12px;opacity:.7;letter-spacing:.08em;text-transform:uppercase}
@@ -25,19 +26,19 @@ BB.css(`
 .tv-pl .n{background:#ffd93d;display:inline-flex;gap:6px;align-items:center}
 .tv-pl .none{border-style:dashed;background:transparent;opacity:.6}
 .tv-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:2px 4px 6px 2px}
-.tv-tasks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:4px 10px 16px 6px;margin:0 -6px}
+.tv-tasks{display:flex;gap:8px;padding-bottom:4px;flex-wrap:wrap;align-items:center}
 .tv-task{min-width:40px;height:40px;padding:0 12px;border:3px solid #1f1b3d;border-radius:12px;background:#fff;font-weight:900;font-size:17px;cursor:pointer;color:#1f1b3d;font-family:inherit;display:inline-flex;gap:6px;align-items:center;justify-content:center}
 .tv-task.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}
 .tv-task.ran:not(.on){background:#dff5d2}
 .tv-task.add{background:#4cc9f0;color:#fff}
 .tv-task.del{margin-left:auto;background:transparent;border-color:transparent;opacity:.55}
 .tv-task.del:hover{opacity:1;color:#e5254d}
-.tv-tabs{display:flex;gap:4px;flex:none;padding:4px;background:#f1ecff;border:3px solid #1f1b3d;border-radius:16px;align-self:flex-start}
+.tv-tabs{display:flex;gap:4px;flex:none;padding:4px 4px 7px;background:#f1ecff;border:3px solid #1f1b3d;border-radius:16px;align-self:flex-start}
 .tv-tab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:0;border-radius:11px;background:transparent;font-weight:900;font-size:16px;cursor:pointer;color:#1f1b3d;font-family:inherit;transition:background .15s}
 .tv-tab:hover{background:#e0d6ff}
 .tv-tab.on{background:#ff6b9d;color:#fff;box-shadow:0 3px 0 #1f1b3d}
-.tv-form{display:flex;flex-direction:column;gap:12px}
+.tv-form{display:flex;flex-direction:column;gap:10px}
 .tv-in{border:3px solid #1f1b3d;border-radius:14px;padding:10px 14px;font-weight:800;font-size:19px;background:#fff;color:#1f1b3d;font-family:inherit;outline:none;width:100%;box-sizing:border-box}
 .tv-in:focus{box-shadow:0 0 0 4px #ffd93d}
 .tv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
@@ -54,7 +55,7 @@ BB.css(`
 .tv-secs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:800}
 .tv-sec{padding:3px 12px;border:3px solid #1f1b3d;border-radius:999px;background:#fff;font-weight:900;font-size:15px;cursor:pointer;color:#1f1b3d;font-family:inherit}
 .tv-sec.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}
-.tv-go{align-self:flex-start;font-size:20px!important;padding:10px 26px!important;border-radius:16px!important}
+.tv-go{align-self:flex-start;margin-bottom:6px;font-size:20px!important;padding:10px 26px!important;border-radius:16px!important}
 .tv-start .tv-go{align-self:center}
 .tv-start{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;flex:1;padding:10px}
 .tv-start .ico{width:92px;height:92px;border-radius:28px;background:linear-gradient(135deg,#ff6b9d,#ffd93d);border:3px solid #1f1b3d;box-shadow:0 6px 0 rgba(31,27,61,.35);display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;transform:rotate(-6deg)}
@@ -88,7 +89,7 @@ BB.css(`
 `);
 
 reg("live", {
-    name: "Live сабақ", cat: "class", icon: "wifi", w: 780, h: 560, min: [520, 380],
+    name: "Live сабақ", cat: "class", icon: "wifi", w: 780, h: 660, min: [520, 420],
     data: () => ({ code: "", tasks: [], sel: 0, scores: {}, cur: null }),
     fields: [{ k: "cls", label: "Сынып (оқушы тізімі)", type: "cls", def: "" }],
     render(c) {
