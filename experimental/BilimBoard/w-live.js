@@ -26,6 +26,13 @@ BB.css(`
 .tv-pl .none{border-style:dashed;background:transparent;opacity:.6}
 .tv-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:2px 4px 6px 2px}
+.tv-tasks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tv-task{min-width:40px;height:40px;padding:0 12px;border:3px solid #1f1b3d;border-radius:12px;background:#fff;font-weight:900;font-size:17px;cursor:pointer;color:#1f1b3d;font-family:inherit;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.tv-task.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}
+.tv-task.ran:not(.on){background:#dff5d2}
+.tv-task.add{background:#4cc9f0;color:#fff}
+.tv-task.del{margin-left:auto;background:transparent;border-color:transparent;opacity:.55}
+.tv-task.del:hover{opacity:1;color:#e5254d}
 .tv-tabs{display:flex;gap:4px;flex:none;padding:4px;background:#f1ecff;border:3px solid #1f1b3d;border-radius:16px;align-self:flex-start}
 .tv-tab{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:0;border-radius:11px;background:transparent;font-weight:900;font-size:16px;cursor:pointer;color:#1f1b3d;font-family:inherit;transition:background .15s}
 .tv-tab:hover{background:#e0d6ff}
@@ -82,7 +89,7 @@ BB.css(`
 
 reg("live", {
     name: "Live сабақ", cat: "class", icon: "wifi", w: 780, h: 560, min: [520, 380],
-    data: () => ({ code: "", mode: "poll", q: "", opts: "Иә\nЖоқ", correct: 0, secs: 20, scores: {}, cur: null }),
+    data: () => ({ code: "", tasks: [], sel: 0, scores: {}, cur: null }),
     fields: [{ k: "cls", label: "Сынып (оқушы тізімі)", type: "cls", def: "" }],
     render(c) {
         const d = c.d, U = UL();
@@ -100,6 +107,13 @@ reg("live", {
         const code = () => d.code;
         const stopAll = () => { dead = true; if (w) w.stop(); w = null; };
         c.onClean(stopAll);
+        const newTask = () => ({ id: rid(), mode: "poll", q: "", opts: "Иә\nЖоқ", correct: 0, secs: 20, ran: false });
+        if (!Array.isArray(d.tasks) || !d.tasks.length) {
+            const t = newTask();
+            if (d.q !== undefined) { t.mode = d.mode || "poll"; t.q = d.q || ""; t.opts = d.opts || t.opts; t.correct = d.correct || 0; t.secs = d.secs || 20; }
+            d.tasks = [t]; d.sel = 0; ["mode", "q", "opts", "correct", "secs"].forEach((k) => { delete d[k]; });
+        }
+        const T = () => d.tasks[Math.max(0, Math.min(d.tasks.length - 1, d.sel || 0))];
         const players = () => Object.entries((tree && tree.players) || {}).map(([uid, p]) => ({ uid, n: p.n || "?", t: p.t || 0 })).sort((a, b) => a.t - b.t);
         const nameOf = (uid) => { const p = tree && tree.players && tree.players[uid]; return p ? p.n : "?"; };
         const act = () => { const a = tree && tree.act; return a && d.cur && a.id === d.cur.id ? a : null; };
@@ -153,13 +167,14 @@ reg("live", {
         };
 
         const launch = async () => {
-            const m = d.mode, q = d.q.trim();
-            const opts = lines(d.opts).slice(0, 6);
+            const t = T(), m = t.mode, q = t.q.trim();
+            const opts = lines(t.opts).slice(0, 6);
             if (!q) { BB.toast("Сұрақты жазыңыз"); return; }
             if (m !== "open" && opts.length < 2) { BB.toast("Кемінде 2 нұсқа керек"); return; }
             const id = rid();
-            const cor = Math.max(0, Math.min(opts.length - 1, Number(d.correct) || 0));
-            d.cur = { id, type: m, q, opts: m === "open" ? null : opts, correct: cor, secs: m === "quiz" ? Math.max(5, Math.min(300, Number(d.secs) || 20)) : null };
+            const cor = Math.max(0, Math.min(opts.length - 1, Number(t.correct) || 0));
+            d.cur = { id, type: m, q, opts: m === "open" ? null : opts, correct: cor, secs: m === "quiz" ? Math.max(5, Math.min(300, Number(t.secs) || 20)) : null };
+            t.ran = true;
             c.save();
             newq = false; closing = false;
             const a = { id, type: m, q, status: "open", t0: U.SV };
@@ -192,42 +207,48 @@ reg("live", {
             } catch (e) { closing = false; BB.toast("Жабылмады"); }
         };
 
+        const pick = (i) => { d.sel = i; c.save(); formEl = null; newq = false; paint(); };
+        const strip = () => h("div", "tv-tasks", d.tasks.map((x, i) => h("button", { type: "button", class: "tv-task" + (i === d.sel ? " on" : "") + (x.ran ? " ran" : ""), title: x.q || "Тапсырма " + (i + 1), onclick: () => pick(i) }, x.ran ? ic("check") : null, String(i + 1))),
+            h("button", { type: "button", class: "tv-task add", title: "Тапсырма қосу", onclick: () => { if (d.tasks.length >= 30) return; d.tasks.push(newTask()); pick(d.tasks.length - 1); } }, ic("plus")),
+            d.tasks.length > 1 ? h("button", { type: "button", class: "tv-task del", title: "Тапсырманы өшіру", onclick: () => { d.tasks.splice(d.sel, 1); pick(Math.max(0, d.sel - 1)); } }, ic("trash")) : null);
+
         const formView = () => {
             if (formEl) return formEl;
+            const t = T();
             const tabs = h("div", "tv-tabs");
-            const q = h("input", { class: "tv-in", placeholder: "Сұрақты жазыңыз...", value: d.q });
+            const q = h("input", { class: "tv-in", placeholder: "Сұрақты жазыңыз...", value: t.q });
             const grid = h("div", "tv-opts");
-            const add = btn([ic("plus"), "Нұсқа"], "sm tv-add", () => { const l = lines(d.opts); if (l.length < 6) { l.push(""); setOpts(l, true); } });
+            const add = btn([ic("plus"), "Нұсқа"], "sm tv-add", () => { const l = lines(t.opts); if (l.length < 6) { l.push(""); setOpts(l, true); } });
             const hint = h("div", "tv-hint", ic("circle-info"), "Дұрыс жауапты әріпті басып белгілеңіз");
-            const secs = h("div", "tv-secs", h("span", "", "Уақыт:"), [10, 20, 30, 60].map((n) => h("button", { type: "button", class: "tv-sec", "data-s": n, onclick: () => { d.secs = n; c.save(); sync(); } }, n + " с")));
+            const secs = h("div", "tv-secs", h("span", "", "Уақыт:"), [10, 20, 30, 60].map((n) => h("button", { type: "button", class: "tv-sec", "data-s": n, onclick: () => { t.secs = n; c.save(); sync(); } }, n + " с")));
             const raw = () => Array.from(grid.querySelectorAll("input")).map((i) => i.value);
-            const setOpts = (arr, focus) => { d.opts = arr.join("\n"); c.save(); paintOpts(arr, focus); };
+            const setOpts = (arr, focus) => { t.opts = arr.join("\n"); c.save(); paintOpts(arr, focus); };
             const paintOpts = (arr, focus) => {
-                const quiz = d.mode === "quiz";
-                if (d.correct >= arr.length) d.correct = 0;
+                const quiz = t.mode === "quiz";
+                if (t.correct >= arr.length) t.correct = 0;
                 grid.replaceChildren(...arr.map((v, i) => {
-                    const l = h("button", { type: "button", class: "l", style: "background:" + COL[i % COL.length], title: quiz ? "Дұрыс жауап" : "" }, quiz && d.correct === i ? ic("check") : LET(i));
+                    const l = h("button", { type: "button", class: "l", style: "background:" + COL[i % COL.length], title: quiz ? "Дұрыс жауап" : "" }, quiz && t.correct === i ? ic("check") : LET(i));
                     const inp = h("input", { placeholder: "Нұсқа " + LET(i), value: v, maxlength: "80" });
-                    inp.addEventListener("input", () => { d.opts = raw().join("\n"); c.save(); });
-                    const row = h("div", "tv-o" + (quiz ? " q" : "") + (quiz && d.correct === i ? " cor" : ""), l, inp, arr.length > 2 ? h("button", { type: "button", class: "x", title: "Өшіру", onclick: () => { const r = raw(); r.splice(i, 1); if (d.correct >= i && d.correct > 0) d.correct--; setOpts(r); } }, ic("xmark")) : null);
-                    if (quiz) l.addEventListener("click", () => { d.correct = i; c.save(); paintOpts(raw()); });
+                    inp.addEventListener("input", () => { t.opts = raw().join("\n"); c.save(); });
+                    const row = h("div", "tv-o" + (quiz ? " q" : "") + (quiz && t.correct === i ? " cor" : ""), l, inp, arr.length > 2 ? h("button", { type: "button", class: "x", title: "Өшіру", onclick: () => { const r = raw(); r.splice(i, 1); if (t.correct >= i && t.correct > 0) t.correct--; setOpts(r); } }, ic("xmark")) : null);
+                    if (quiz) l.addEventListener("click", () => { t.correct = i; c.save(); paintOpts(raw()); });
                     return row;
                 }));
                 add.hidden = arr.length >= 6;
                 if (focus) { const all = grid.querySelectorAll("input"); all[all.length - 1].focus(); }
             };
             const sync = () => {
-                tabs.querySelectorAll(".tv-tab").forEach((b) => b.classList.toggle("on", b.dataset.m === d.mode));
-                const open = d.mode === "open", quiz = d.mode === "quiz";
-                grid.hidden = open; add.hidden = open || lines(d.opts).length >= 6; hint.hidden = !quiz; secs.hidden = !quiz;
-                secs.querySelectorAll(".tv-sec").forEach((b) => b.classList.toggle("on", Number(b.dataset.s) === Number(d.secs)));
-                if (!open) { let l = String(d.opts || "").split("\n"); while (l.length < 2) l.push(""); paintOpts(l.slice(0, 6)); }
+                tabs.querySelectorAll(".tv-tab").forEach((b) => b.classList.toggle("on", b.dataset.m === t.mode));
+                const open = t.mode === "open", quiz = t.mode === "quiz";
+                grid.hidden = open; add.hidden = open || lines(t.opts).length >= 6; hint.hidden = !quiz; secs.hidden = !quiz;
+                secs.querySelectorAll(".tv-sec").forEach((b) => b.classList.toggle("on", Number(b.dataset.s) === Number(t.secs)));
+                if (!open) { let l = String(t.opts || "").split("\n"); while (l.length < 2) l.push(""); paintOpts(l.slice(0, 6)); }
             };
-            [["poll", "chart-column", "Сауалнама"], ["open", "comment-dots", "Ашық сұрақ"], ["quiz", "trophy", "Quiz"]].forEach(([m, i, t]) => {
-                tabs.append(h("button", { type: "button", class: "tv-tab", "data-m": m, onclick: () => { d.mode = m; c.save(); sync(); } }, ic(i), t));
+            [["poll", "chart-column", "Сауалнама"], ["open", "comment-dots", "Ашық сұрақ"], ["quiz", "trophy", "Quiz"]].forEach(([m, i, tt]) => {
+                tabs.append(h("button", { type: "button", class: "tv-tab", "data-m": m, onclick: () => { t.mode = m; c.save(); sync(); } }, ic(i), tt));
             });
-            q.addEventListener("input", () => { d.q = q.value; c.save(); });
-            formEl = h("div", "tv-form", tabs, q, grid, add, hint, secs, btn([ic("play"), "Іске қосу"], "g tv-go", launch));
+            q.addEventListener("input", () => { t.q = q.value; c.save(); });
+            formEl = h("div", "tv-form", strip(), tabs, q, grid, add, hint, secs, btn([ic("play"), "Іске қосу"], "g tv-go", launch));
             sync();
             return formEl;
         };
@@ -259,7 +280,7 @@ reg("live", {
                 const sc = Object.values(d.scores).sort((x, y) => y.p - x.p).slice(0, 5);
                 if (sc.length) parts.push(h("div", "tv-board", h("h4", "", ic("trophy"), "Рейтинг"), sc.map((s, i) => h("div", "tv-line", h("span", "", (i + 1) + ". " + s.n), h("span", "", s.p + " ұпай")))));
             }
-            parts.push(h("div", "bw-row", open ? btn([ic("lock"), "Жабу"], "g", close) : null, btn([ic("plus"), "Жаңа сұрақ"], open ? "sm" : "g", () => { newq = true; paint(); })));
+            parts.push(h("div", "bw-row", open ? btn([ic("lock"), "Жабу"], "g", close) : null, btn([ic(d.sel < d.tasks.length - 1 ? "forward" : "plus"), d.sel < d.tasks.length - 1 ? "Келесі тапсырма" : "Жаңа тапсырма"], open ? "sm" : "g", () => { if (d.sel < d.tasks.length - 1) d.sel++; else d.tasks.push(newTask()), d.sel = d.tasks.length - 1; c.save(); formEl = null; newq = true; paint(); })));
             return h("div", "tv-form", parts);
         };
 
