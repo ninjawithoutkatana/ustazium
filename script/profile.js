@@ -286,7 +286,7 @@
                 tabs[n].pane.hidden = !on;
             });
         };
-        [['hourglass-half', 'Модерация', 'wait', 'rose'], ['users', 'Аккаунттар', 'users', 'sky'], ['key', 'Pass-тар', 'codes', 'sun']].forEach(x => {
+        [['hourglass-half', 'Модерация', 'wait', 'rose'], ['users', 'Аккаунттар', 'users', 'sky'], ['key', 'Pass-тар', 'codes', 'sun'], ['comment-dots', 'Рефлексия', 'refl', 'rose']].forEach(x => {
             const st = stat(x[0], x[1], '…', x[3]);
             st.classList.add('ua-stat--tab');
             st.setAttribute('role', 'tab');
@@ -300,7 +300,7 @@
             grid.append(st);
             work.append(pane);
         });
-        adminPanes = { wait: tabs.wait.pane, users: tabs.users.pane, codes: tabs.codes.pane };
+        adminPanes = { wait: tabs.wait.pane, users: tabs.users.pane, codes: tabs.codes.pane, refl: tabs.refl.pane };
         h.append(top, grid, work);
         root.append(h);
         showTab('users');
@@ -433,6 +433,31 @@
         load();
     };
 
+    const reflCard = () => {
+        const c = adminPanes.refl;
+        const info = el('p', 'ua-empty', '');
+        const row = el('div', 'ua-item-actions');
+        const link = el('a', 'ua-btn', 'Нәтиже беті');
+        link.href = '/reflection-result.html';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        const clear = btn('Барлығын өшіру', 'danger', () => confirmBox('Рефлексияның барлық жауаптары жойылады.', async () => {
+            try { await A.api('/admin/reflection/clear', 'POST', {}); } catch { }
+            load();
+        }));
+        row.append(link, clear);
+        c.append(info, row);
+        async function load() {
+            try {
+                const r = await A.api('/reflection?since=' + Date.now());
+                setTile('refl', String(r.total));
+                info.textContent = r.total ? 'Жауап саны: ' + r.total : 'Жауаптар жоқ';
+                clear.disabled = !r.total;
+            } catch { info.textContent = 'Жүктелмеді'; }
+        }
+        load();
+    };
+
     const codesCard = () => {
         const c = adminPanes.codes;
         const gen = el('div', 'ua-gen');
@@ -559,7 +584,7 @@
     materialsCard();
     let adminShown = false;
     let dangerEl = null;
-    const showAdmin = () => { if (!adminShown) { adminShown = true; adminHero(); adminCard(); accountsCard(); codesCard(); if (dangerEl) root.append(dangerEl); testCard(); } };
+    const showAdmin = () => { if (!adminShown) { adminShown = true; adminHero(); adminCard(); accountsCard(); codesCard(); reflCard(); if (dangerEl) root.append(dangerEl); testCard(); } };
     const moveTest = () => { const t = root.querySelector('.ua-test'); if (t) root.append(t); };
     if (A.isAdmin()) showAdmin();
     A.refresh().then(u => { if (u && u.admin) showAdmin(); });
