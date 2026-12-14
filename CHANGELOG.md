@@ -8,6 +8,8 @@
 - «Live сабақ» tool: students join from a phone by code or QR and answer polls, open questions and timed quizzes with a leaderboard; several tasks can be prepared in advance.
 - The «Рефлексия» tool and the «Тест алаңы» section of the admin page are removed.
 - Page addresses show without the .html ending.
+- The clock and temperature are removed from the header.
+- Header redesigned: menu button, logo and name on the left, quick links in the center, a «Кіру» / account button in the right corner (light and dark theme).
 - Side menu redesigned: grouped links with section captions, flat rows with colored icons and a highlighted current page (light and dark theme).
 - «Ustazium BilimBoard»: the «Интерактив» panel shows expandable categories.
 
