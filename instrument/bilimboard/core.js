@@ -159,7 +159,7 @@ let classes = [];
 let hist = [], hi = -1, commitT = 0, saveT = 0;
 const inst = {};
 let penColor = "#e5254d", penSize = 6;
-let wsearch = "", wcat = "all";
+let wsearch = "", wcat = "lesson";
 const stage = () => $("#bbStage");
 const objsEl = () => $("#bbObjs");
 const ink = () => $("#bbInk");
@@ -896,13 +896,8 @@ const toggleMenu = (on) => {
     if (v) { const s = $("#bbSearch"); if (s && innerWidth > 900) s.focus({ preventScroll: true }); }
 };
 const renderPanel = () => {
-    const cats = $("#bbCats"), list = $("#bbList");
-    cats.innerHTML = "";
+    const list = $("#bbList");
     const q = wsearch.trim().toLowerCase();
-    const chip = (key, name, svg, n) => cats.append(h("button", { type: "button", class: "bb-cat" + (!q && key === wcat ? " on" : ""), onclick: () => { wcat = key; wsearch = ""; $("#bbSearch").value = ""; renderPanel(); list.scrollTop = 0; } },
-        svg ? h("span", { class: "bb-svgi bb-cat-i", html: svg }) : "", h("span", "", name), h("em", "", n)));
-    chip("all", "Барлығы", "", Object.keys(W).length);
-    CATS.forEach((c) => chip(c[0], c[1], (BB.CATSVG && BB.CATSVG[c[0]]) || "", Object.values(W).filter((d) => d.cat === c[0]).length));
     list.innerHTML = "";
     const card = (d) => {
         const it = h("button", { type: "button", class: "bb-w", draggable: true, title: d.name, "data-type": d.type, style: "--c:" + (CAT_COLOR[d.cat] || "#4cc9f0"), onclick: () => { addObj(d.type); toggleMenu(false); } }, h("span", "bb-wi", BB.tico(d.type)), h("span", "bb-wn", d.name));
@@ -911,11 +906,20 @@ const renderPanel = () => {
         return it;
     };
     const all = Object.values(W);
-    const sec = (c, items) => list.append(h("section", "bb-sec", h("div", "bb-sec-h", h("i", { style: "--c:" + CAT_COLOR[c[0]] }), h("span", "", c[1]), h("em", "", items.length)), h("div", "bb-sec-g", items.map(card))));
     if (q) {
         const m = all.filter((d) => d.name.toLowerCase().includes(q) || d.type.includes(q));
-        if (m.length) list.append(h("div", "bb-sec-g", m.map(card)));
-    } else CATS.filter((c) => wcat === "all" || c[0] === wcat).forEach((c) => sec(c, all.filter((d) => d.cat === c[0])));
+        if (m.length) list.append(h("div", "bb-sec-g bb-sec-flat", m.map(card)));
+    } else CATS.forEach((c) => {
+        const items = all.filter((d) => d.cat === c[0]);
+        if (!items.length) return;
+        const open = wcat === c[0];
+        const svg = (BB.CATSVG && BB.CATSVG[c[0]]) || "";
+        const head = h("button", { type: "button", class: "bb-nav" + (open ? " open" : ""), "aria-expanded": String(open), style: "--c:" + CAT_COLOR[c[0]], onclick: () => { wcat = open ? "" : c[0]; renderPanel(); list.scrollTop = 0; } },
+            h("span", { class: "bb-svgi bb-nav-i", html: svg }), h("span", "bb-nav-n", c[1]), h("em", "", items.length), h("i", "fas fa-chevron-down bb-nav-c"));
+        const sec = h("section", "bb-sec" + (open ? " open" : ""), head);
+        if (open) sec.append(h("div", "bb-sec-g", items.map(card)));
+        list.append(sec);
+    });
     if (!list.children.length) list.append(h("div", "bb-empty", "Табылмады"));
 };
 

@@ -53,6 +53,7 @@
 .hub-card-tag.tag-game{background:var(--sun);color:#1f1b3d}
 .hub-card-tag.tag-grade{background:var(--lime);color:#1f1b3d}
 .hub-card-tag.tag-time{background:var(--bubblegum);color:#1f1b3d}
+.hub-card-tag.tag-board{background:#4cc9f0;color:#1f1b3d}
 .hub-card-desc{margin:0;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .hub-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 18px 0;padding:12px 0 16px;border-top:2px dashed var(--ink);font-size:13px;font-weight:700}
 .hub-card-count b{font-weight:900}

@@ -419,3 +419,22 @@ html body :is(.card,.hub-card,.gl-card,.dev-card,.sec-card,.sec-hero,.gr-lesson,
 
 @property --hs{syntax:"<number>";inherits:false;initial-value:1.04}
 html body .button_red{text-shadow:none !important}
+
+.u-burger-menu{width:min(300px,84vw);border-right-width:3px;border-radius:0 24px 24px 0;box-shadow:6px 0 0 var(--shade,#1f1b3d)}
+.u-burger-list{gap:2px;padding:12px 10px 10px}
+.u-burger-link{gap:12px;padding:6px 10px 6px 6px;background:transparent;border:0;border-radius:14px;box-shadow:none;font-size:.95rem;font-weight:800}
+.u-burger-menu.is-open .u-burger-link:hover{transform:none;box-shadow:none;background:color-mix(in srgb,var(--c) 28%,transparent)}
+.u-burger-menu.is-open .u-burger-link:active{transform:scale(.98);box-shadow:none}
+.u-burger-ico{width:36px;height:36px;border:0;border-radius:11px;background:color-mix(in srgb,var(--c) 55%,#fff)}
+.u-burger-ico img{width:22px;height:22px}
+.u-burger-link.is-current{background:color-mix(in srgb,var(--c) 38%,#fff);color:var(--ink,#1f1b3d);text-shadow:none;box-shadow:inset 4px 0 0 var(--ink,#1f1b3d)}
+.u-burger-menu.is-open .u-burger-link.is-current:hover{background:color-mix(in srgb,var(--c) 46%,#fff)}
+.u-burger-sep{height:0;margin:8px 8px;border-top:2px solid rgba(31,27,61,.15)}
+.u-burger-cap{margin:6px 12px 4px;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:rgba(31,27,61,.5)}
+html[data-theme="dark"] .u-burger-link{background:transparent;border:0 !important;color:#fff4d6}
+html[data-theme="dark"] .u-burger-menu.is-open .u-burger-link:hover{background:rgba(255,255,255,.08);border:0 !important}
+html[data-theme="dark"] .u-burger-ico{border:0 !important;background:color-mix(in srgb,var(--c) 70%,#15122e)}
+html[data-theme="dark"] .u-burger-link.is-current{background:rgba(255,159,196,.2);color:#fff;box-shadow:inset 4px 0 0 #ff9fc4}
+html[data-theme="dark"] .u-burger-sep{border-top-color:rgba(255,244,214,.18)}
+html[data-theme="dark"] .u-burger-cap{color:rgba(255,244,214,.5)}
+@media (max-height:760px){.u-burger-link{padding:4px 8px 4px 5px;font-size:.9rem}.u-burger-ico{width:32px;height:32px}.u-burger-sep{margin:5px 8px}}

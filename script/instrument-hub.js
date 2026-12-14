@@ -1,8 +1,36 @@
 const tagClass = item => {
     const l = item.categoryLabel || '';
-    return 'tag-' + (l.startsWith('ЖИ') ? 'ai' : l.startsWith('Бағалау') ? 'grade' : l.startsWith('Уақыт') ? 'time' : 'game');
+    return 'tag-' + (l.startsWith('ЖИ') ? 'ai' : l.startsWith('Бағалау') ? 'grade' : l.startsWith('Уақыт') ? 'time' : l.startsWith('Интерактив') ? 'board' : 'game');
 };
     const INSTRUMENTS = [
+        {
+            id: 'bilimboard',
+            appId: 'app26_',
+            category: 'board',
+            categoryLabel: 'Интерактивті тақта',
+            badgeType: 'board',
+            title: 'Ustazium BilimBoard',
+            icon: '<img src="/visual/icon/icon_bilimboard.svg" width="34" height="34" alt="icon">',
+            subtitle: 'Интерактивті тақтада слайдтармен сабақ құрастыру құралы.',
+            description: 'Слайдтар, фигуралар, сурет, қалам мен мәтін, 67 интерактив құрал, сыныптар, Live сабақ және бұлтқа сақтау бір тақтада.',
+            actions: [
+                { label: 'Қолдану', slug: 'bilimboard', url: '/instrument/bilimboard.html', primary: true }
+            ]
+        },
+        {
+            id: 'classroom',
+            appId: 'app15_',
+            category: 'board',
+            categoryLabel: 'Интерактивті тақта',
+            badgeType: 'board',
+            title: 'Ustazium Classroom',
+            icon: '<img src="/visual/icon/icon_classroom.svg" width="34" height="34" alt="icon">',
+            subtitle: 'Сынып тақтасына арналған виджеттер жиынтығы.',
+            description: 'Таймер, секундомер, кездейсоқ таңдау, ойын сүйектері, QR код және басқа виджеттер бір экранда.',
+            actions: [
+                { label: 'Қолдану', slug: 'classroom', url: '/instrument/classroom.html', primary: true }
+            ]
+        },
         {
             id: 'scorekeeper',
             appId: 'app3_',
@@ -266,19 +294,6 @@ const tagClass = item => {
             description: 'Сұрақ пен жауапты енгізсеңіз, сөзжұмбақ торы автоматты түрде құрылады.',
             actions: [
                 { label: 'Қолдану', slug: 'crossword', url: '/instrument/crossword.html', primary: true }
-            ]
-        },{
-            id: 'classroom',
-            appId: 'app15_',
-            category: 'game',
-            categoryLabel: 'Сабақ және ойын',
-            badgeType: 'game',
-            title: 'Ustazium Classroom',
-            icon: '<img src="/visual/icon/icon_classroom.svg" width="34" height="34" alt="icon">',
-            subtitle: 'Сынып тақтасына арналған виджеттер жиынтығы.',
-            description: 'Таймер, секундомер, кездейсоқ таңдау, ойын сүйектері, QR код және басқа виджеттер бір экранда.',
-            actions: [
-                { label: 'Қолдану', slug: 'classroom', url: '/instrument/classroom.html', primary: true }
             ]
         },
         {

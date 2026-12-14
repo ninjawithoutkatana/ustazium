@@ -11,6 +11,10 @@ const ic = (n) => h("i", "fas fa-" + n);
 
 BB.css(`
 .tv-body [hidden]{display:none!important}
+.tv-body .bw-btn:hover,.tv-body .bw-btn:active{transform:none}
+.tv-body .bw-btn.g:hover{background:#6bc84a}
+.tv-body .bw-btn:not(.g):hover{background:#ffd93d}
+.tv-body .bw-btn{flex:none}
 .tv-body{padding:14px 18px!important;gap:10px!important;container-type:inline-size;overflow:hidden}
 .tv-head{display:flex;gap:14px;align-items:stretch;flex:none;flex-wrap:wrap}
 .tv-code{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 22px;background:linear-gradient(135deg,#2b2560,#1f1b3d);color:#fff;border-radius:18px;border:3px solid #1f1b3d;box-shadow:0 4px 0 rgba(31,27,61,.35);min-width:0}
@@ -26,7 +30,7 @@ BB.css(`
 .tv-pl .n{background:#ffd93d;display:inline-flex;gap:6px;align-items:center}
 .tv-pl .none{border-style:dashed;background:transparent;opacity:.6}
 .tv-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:4px 10px 16px 6px;margin:0 -6px}
+.tv-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto;padding:4px 12px 16px 12px;margin:0 -12px}
 .tv-tasks{display:flex;gap:8px;padding-bottom:4px;flex-wrap:wrap;align-items:center}
 .tv-task{min-width:40px;height:40px;padding:0 12px;border:3px solid #1f1b3d;border-radius:12px;background:#fff;font-weight:900;font-size:17px;cursor:pointer;color:#1f1b3d;font-family:inherit;display:inline-flex;gap:6px;align-items:center;justify-content:center}
 .tv-task.on{background:#ffd93d;box-shadow:0 3px 0 #1f1b3d}

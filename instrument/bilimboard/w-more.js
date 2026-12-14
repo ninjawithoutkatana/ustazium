@@ -71,60 +71,6 @@ reg("countdown", {
     }
 });
 
-reg("coin", {
-    name: "Тиын", cat: "game", icon: "coins", w: 340, h: 430,
-    data: () => ({ a: 0, b: 0, side: 0 }),
-    render(c) {
-        const d = c.d;
-        const coin = h("div", { style: "width:170px;height:170px;border-radius:50%;background:#ffd93d;border:6px solid #1f1b3d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;box-shadow:4px 4px 0 #1f1b3d;transition:transform .07s" });
-        const stat = h("div", "bw-big", { style: "font-size:18px" });
-        const show = () => { coin.textContent = d.side ? "Сан" : "Елтаңба"; stat.textContent = "Елтаңба: " + d.a + "   Сан: " + d.b; };
-        let busy = false;
-        const flip = () => {
-            if (busy) return;
-            busy = true;
-            let k = 0;
-            const tick = () => {
-                k++;
-                coin.style.transform = k % 2 ? "scaleX(.12)" : "scaleX(1)";
-                coin.textContent = BB.rnd(0, 1) ? "Сан" : "Елтаңба";
-                if (k > 11) { coin.style.transform = "scaleX(1)"; d.side = BB.rnd(0, 1); if (d.side) d.b++; else d.a++; show(); c.save(); busy = false; BB.beep(600, 0.08); return; }
-                c.timeout(tick, 70);
-            };
-            tick();
-        };
-        BB.box(c, null, null, h("div", "bw-center", { style: "flex:1" }, coin), stat, h("div", "bw-row", { style: "justify-content:center" }, btn(":coins: Лақтыру", "g", flip), btn("Нөлдеу", "sm", () => { d.a = 0; d.b = 0; show(); c.save(); })));
-        show();
-    }
-});
-
-reg("spinner", {
-    name: "Көрсеткі", cat: "game", icon: "compass", w: 460, h: 540,
-    fields: [{ k: "n", label: "Бөлік саны", type: "num", min: 2, max: 12, def: 6 }],
-    render(c) {
-        const d = c.d, n = Math.max(2, Math.min(12, d.n || 6)), w = 360 / n;
-        const svg = s("svg", { viewBox: "0 0 300 300", style: "width:100%;flex:1;min-height:0" });
-        const g = s("g", { style: "transform-origin:150px 150px;transform:rotate(0deg)" });
-        for (let i = 0; i < n; i++) {
-            const a0 = (i * w - 90) * Math.PI / 180, a1 = ((i + 1) * w - 90) * Math.PI / 180, am = (a0 + a1) / 2;
-            g.append(s("path", { d: "M150 150 L" + (150 + 140 * Math.cos(a0)) + " " + (150 + 140 * Math.sin(a0)) + " A140 140 0 0 1 " + (150 + 140 * Math.cos(a1)) + " " + (150 + 140 * Math.sin(a1)) + " Z", fill: COL[i % COL.length], stroke: "#1f1b3d", "stroke-width": 4 }));
-            g.append(s("text", { x: 150 + 95 * Math.cos(am), y: 150 + 95 * Math.sin(am) + 9, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#1f1b3d" }, i + 1));
-        }
-        svg.append(g, s("polygon", { points: "150,18 136,-6 164,-6", fill: "#1f1b3d", transform: "translate(0,22)" }), s("circle", { cx: 150, cy: 150, r: 12, fill: "#1f1b3d" }));
-        const res = h("div", "bw-big", { style: "font-size:30px;min-height:34px" });
-        let ang = 0, busy = false;
-        const go = () => {
-            if (busy) return;
-            busy = true; res.textContent = "";
-            ang += 360 * 4 + BB.rnd(0, 359);
-            g.style.transition = "transform 3.4s cubic-bezier(.12,.7,.2,1)";
-            g.style.transform = "rotate(" + ang + "deg)";
-            c.timeout(() => { const i = Math.floor(((360 - ang % 360) % 360) / w); res.textContent = "Нәтиже: " + (i + 1); busy = false; BB.beep(660, 0.12); }, 3500);
-        };
-        BB.box(c, null, null, svg, res, h("div", "bw-row", { style: "justify-content:center" }, btn(":arrows-rotate: Айналдыру", "g", go)));
-    }
-});
-
 const ALPHA = { kk: "АӘБВГҒДЕЖЗИЙКҚЛМНҢОӨПРСТУҰҮФХҺЦЧШЫІЭЮЯ".split(""), en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), ru: "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ".split("") };
 reg("letterpick", {
     name: "Әріп таңдау", cat: "game", icon: "spell-check", w: 360, h: 360,
@@ -176,26 +122,6 @@ reg("anagram", {
             btn(":shuffle: Араластыру", "sm", () => { cur = ""; shown = false; draw(); }),
             btn("Келесі ▷", "y", () => { d.i = (d.i + 1) % Math.max(1, ws.length); cur = ""; shown = false; c.save(); draw(); })));
         draw();
-    }
-});
-
-reg("tictactoe", {
-    name: "Крестики-нолики", cat: "game", icon: "table-cells-large", w: 420, h: 520,
-    data: () => ({ b: Array(9).fill(""), t: "X" }),
-    render(c) {
-        const d = c.d;
-        const L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-        const info = h("div", "bw-big", { style: "font-size:26px;min-height:30px" });
-        const grid = h("div", { style: "flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;min-height:0" });
-        const win = () => L.find((l) => d.b[l[0]] && d.b[l[0]] === d.b[l[1]] && d.b[l[0]] === d.b[l[2]]);
-        const cells = d.b.map((v, i) => { const e = h("button", { type: "button", style: "border:4px solid #1f1b3d;border-radius:14px;background:#fff;font-size:64px;font-weight:900;cursor:pointer;color:#1f1b3d", onclick: () => { if (d.b[i] || win()) return; d.b[i] = d.t; d.t = d.t === "X" ? "O" : "X"; c.save(); paint(); BB.beep(d.b[i] === "X" ? 500 : 400, 0.06); } }); grid.append(e); return e; });
-        const paint = () => {
-            const w = win();
-            cells.forEach((e, i) => { e.textContent = d.b[i]; e.style.color = d.b[i] === "X" ? "#e5254d" : "#2b7de9"; e.style.background = w && w.includes(i) ? "#c9f2b8" : "#fff"; });
-            info.textContent = w ? d.b[w[0]] + " жеңді!" : d.b.every((x) => x) ? "Тең" : "Жүріс: " + d.t;
-        };
-        BB.box(c, null, null, info, grid, h("div", "bw-row", { style: "justify-content:center" }, btn(":arrows-rotate: Қайта", "y", () => { d.b = Array(9).fill(""); d.t = "X"; c.save(); c.refresh(); })));
-        paint();
     }
 });
 

@@ -4,8 +4,12 @@
 - One hover animation for buttons, banners, cards and icons on all pages; wide elements are no longer clipped and the «Тазалау» text is sharp.
 - Light theme is the default; dark only when chosen.
 - Home banner picture is straight; the «Сайт әлі жасалу үстінде» notice is more compact.
-- New test tool «Ustazium BilimBoard» (interactive whiteboard lesson builder, 73 widgets with own SVG icons, categorized tools menu, copy/paste, centering and snap guides), opened from the new «Тест алаңы» section at the bottom of the admin page.
-- «Ustazium BilimBoard»: lessons and classes are linked to the account; new «Live сабақ» tool where students join from a phone by code or QR and answer polls, open questions and timed quizzes with a leaderboard.
+- New tool «Ustazium BilimBoard» in «Digital Instruments» under the new «Интерактивті тақта» category, listed before «Ustazium Classroom» (interactive whiteboard lesson builder with slides, 67 widgets with own SVG icons, categorized tools menu, copy/paste, centering and snap guides, classes and lessons linked to the account, a rating dialog).
+- «Live сабақ» tool: students join from a phone by code or QR and answer polls, open questions and timed quizzes with a leaderboard; several tasks can be prepared in advance.
+- The «Рефлексия» tool and the «Тест алаңы» section of the admin page are removed.
+- Page addresses show without the .html ending.
+- Side menu redesigned: grouped links with section captions, flat rows with colored icons and a highlighted current page (light and dark theme).
+- «Ustazium BilimBoard»: the «Интерактив» panel shows expandable categories.
 
 ## v9.4.2 (build#1226)
 - The support, agreement and privacy policy pages open without a Pass or login.

@@ -194,38 +194,6 @@ reg("curtain", {
     }
 });
 
-reg("spotlight", {
-    name: "Прожектор", cat: "lesson", icon: "lightbulb", w: 1280, h: 720, fluid: true, full: true, through: true, min: [300, 200],
-    data: () => ({ x: 640, y: 360, r: 150, dim: 85 }),
-    fields: [{ k: "r", label: "Радиус", type: "num", min: 30, max: 600, def: 150 }, { k: "dim", label: "Күңгірттік %", type: "num", min: 10, max: 100, def: 85 }],
-    render(c) {
-        const d = c.d;
-        const lay = h("div", { style: "position:absolute;inset:0;pointer-events:none;border-radius:6px" });
-        const hd = h("div", { "data-nodrag": true, style: "position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffd93d;border:3px solid #1f1b3d;pointer-events:auto;cursor:move;display:flex;align-items:center;justify-content:center;font-size:20px", text: "✥" });
-        const paint = () => {
-            lay.style.background = "radial-gradient(circle at " + d.x + "px " + d.y + "px, transparent " + d.r + "px, rgba(0,0,0," + d.dim / 100 + ") " + (d.r + 3) + "px)";
-            hd.style.left = d.x + "px";
-            hd.style.top = d.y + "px";
-        };
-        paint();
-        hd.addEventListener("pointerdown", (e) => {
-            e.preventDefault();
-            const k = c.el.getBoundingClientRect().width / c.el.offsetWidth;
-            const sx = e.clientX, sy = e.clientY, ox = d.x, oy = d.y;
-            const mv = (ev) => { d.x = Math.round(ox + (ev.clientX - sx) / k); d.y = Math.round(oy + (ev.clientY - sy) / k); paint(); };
-            const up = () => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); c.save(); };
-            document.addEventListener("pointermove", mv);
-            document.addEventListener("pointerup", up);
-        });
-        c.el.style.pointerEvents = "none";
-        c.el.append(lay, hd);
-    },
-    bar(c, bar) {
-        BB.barBtn(bar, "minus", "Кішірейту", () => { c.d.r = Math.max(30, c.d.r - 20); c.save(); c.refresh(); });
-        BB.barBtn(bar, "plus", "Үлкейту", () => { c.d.r = Math.min(600, c.d.r + 20); c.save(); c.refresh(); });
-    }
-});
-
 reg("tts", {
     name: "Мәтінді оқу", cat: "lesson", icon: "volume-high", w: 440, h: 340,
     data: () => ({ text: "Hello! Welcome to our lesson.", lang: "en", rate: 1 }),

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ustazium BilimBoard — интерактивті тақтада сабақ құрастыру құралы: слайдтар, интерактив виджеттер, Live сабақ.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ustazium">
+    <meta property="og:title" content="Ustazium BilimBoard — интерактивті тақта">
+    <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
+    <meta property="og:url" content="https://ustazium.kz/instrument/bilimboard.html">
+    <meta name="theme-color" content="#7b3fd1">
+    <script src="/script/gate.js?v=28"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_bilimboard.svg">
+    <link rel="stylesheet" href="/instrument/bilimboard/bilimboard.css?v=21">
+    <title>Ustazium BilimBoard — интерактивті тақта</title>
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <script src="/script/cleanurl.js?v=1"></script>
+</head>
+<body>
+<div id="bbApp">
+    <header class="bb-top">
+        <a class="bb-ib bb-back" href="/fragment/instrument.html" title="Digital Instruments" aria-label="Digital Instruments"><i class="fas fa-arrow-left"></i></a>
+        <button type="button" class="bb-brand" id="bbAboutBtn" aria-haspopup="dialog" title="Қолданба туралы"><img class="bb-logo" src="/visual/icon/icon_bilimboard.svg" alt=""><b>BilimBoard</b></button>
+        <input id="bbName" class="bb-name" type="text" maxlength="60" value="Жаңа сабақ" aria-label="Сабақ атауы">
+        <span id="bbSaved" class="bb-saved"></span>
+        <div class="bb-top-actions">
+            <button type="button" class="bb-ib" id="bbUndo" title="Болдырмау (Ctrl+Z)"><i class="fas fa-rotate-left"></i></button>
+            <button type="button" class="bb-ib" id="bbRedo" title="Қайталау (Ctrl+Y)"><i class="fas fa-rotate-right"></i></button>
+            <button type="button" class="bb-tb" id="bbLib"><i class="fas fa-folder-open"></i><span>Сабақтар</span></button>
+            <button type="button" class="bb-tb" id="bbCls"><i class="fas fa-users"></i><span>Сыныптар</span></button>
+            <button type="button" class="bb-tb bb-go" id="bbPresent"><i class="fas fa-play"></i><span>Көрсету</span></button>
+        </div>
+    </header>
+    <div class="bb-tools" id="bbTools"></div>
+    <div class="bb-insp" id="bbInsp" hidden></div>
+    <main class="bb-main">
+        <aside class="bb-slides" id="bbSlidesPane">
+            <div class="bb-slides-list" id="bbSlides"></div>
+            <div class="bb-slides-bar">
+                <button type="button" class="bb-ib" id="sAdd" title="Слайд қосу"><i class="fas fa-plus"></i></button>
+                <button type="button" class="bb-ib" id="sDup" title="Көшіру"><i class="fas fa-clone"></i></button>
+                <button type="button" class="bb-ib" id="sUp" title="Жоғары"><i class="fas fa-arrow-up"></i></button>
+                <button type="button" class="bb-ib" id="sDown" title="Төмен"><i class="fas fa-arrow-down"></i></button>
+                <button type="button" class="bb-ib bb-danger" id="sDel" title="Жою"><i class="fas fa-trash"></i></button>
+            </div>
+        </aside>
+        <section class="bb-work" id="bbWork">
+            <div class="bb-stage-wrap" id="bbWrap">
+                <div class="bb-stage" id="bbStage">
+                    <div class="bb-layer" id="bbObjs"></div>
+                    <canvas class="bb-ink" id="bbInk" width="1280" height="720"></canvas>
+                    <div class="bb-laser" id="bbLaser"></div>
+                </div>
+            </div>
+            <div class="bb-present-bar" id="bbPBar"></div>
+        </section>
+        <aside class="bb-panel" id="bbPanel">
+            <div class="bb-pm-head"><b>Интерактив</b><button type="button" class="bb-ib" id="bbPanelClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button></div>
+            <div class="bb-panel-head"><input type="search" id="bbSearch" placeholder="Құрал іздеу..." aria-label="Құрал іздеу"></div>
+            <div class="bb-wlist" id="bbList"></div>
+        </aside>
+    </main>
+</div>
+<div id="bbAbout" class="bb-about-back" hidden>
+    <div class="bb-about" role="dialog" aria-modal="true" aria-labelledby="bbAboutTitle">
+        <div class="bb-about-art">
+            <img class="bb-about-logo" src="/visual/icon/icon_ustazium.svg" alt="Ustazium" width="40" height="40">
+            <svg viewBox="0 0 170 110" aria-hidden="true">
+                <g class="ga"><rect x="14" y="16" width="112" height="72" rx="12" fill="#fffdf6" stroke="#1f1b3d" stroke-width="3" transform="rotate(-5 70 52)"/><rect x="24" y="26" width="30" height="52" rx="5" fill="#f1ecff" stroke="#1f1b3d" stroke-width="2.5" transform="rotate(-5 70 52)"/><rect x="60" y="28" width="52" height="24" rx="6" fill="#ffd93d" stroke="#1f1b3d" stroke-width="2.5" transform="rotate(-5 70 52)"/><rect x="60" y="58" width="24" height="20" rx="5" fill="#4cc9f0" stroke="#1f1b3d" stroke-width="2.5" transform="rotate(-5 70 52)"/><rect x="88" y="58" width="24" height="20" rx="5" fill="#ff6b9d" stroke="#1f1b3d" stroke-width="2.5" transform="rotate(-5 70 52)"/></g>
+                <g class="gb"><circle cx="140" cy="34" r="15" fill="#7ed957" stroke="#1f1b3d" stroke-width="3"/><path d="M134 34l5 5 9-10" stroke="#1f1b3d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <g class="gc"><path d="M118 84l22-22 8 8-22 22-12 4z" fill="#ffd93d" stroke="#1f1b3d" stroke-width="3" stroke-linejoin="round"/></g>
+            </svg>
+        </div>
+        <div class="bb-about-main">
+            <button type="button" class="bb-about-x" id="bbAboutClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button>
+            <h2 id="bbAboutTitle">Ustazium BilimBoard</h2>
+            <div class="bb-about-rate">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app26_">
+                    <form class="stars">
+                        <input type="radio" id="app26_5" name="app26_" value="5"><label for="app26_5">★</label>
+                        <input type="radio" id="app26_4" name="app26_" value="4"><label for="app26_4">★</label>
+                        <input type="radio" id="app26_3" name="app26_" value="3"><label for="app26_3">★</label>
+                        <input type="radio" id="app26_2" name="app26_" value="2"><label for="app26_2">★</label>
+                        <input type="radio" id="app26_1" name="app26_" value="1"><label for="app26_1">★</label>
+                    </form>
+                    <div class="summary"><i class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <p class="bb-about-id">APPLICATION?UstaziumBilimBoard/v1.0(#ustazium9.4.3)/ID:app26_</p>
+        </div>
+    </div>
+</div>
+<div id="bbOverlay"></div>
+<div id="bbToast" class="bb-toast"></div>
+<script src="/script/voice-engine.js?v=11"></script>
+<script src="/instrument/bilimboard/qr.js?v=1"></script>
+<script src="/script/live-config.js?v=1"></script>
+<script src="/script/live-db.js?v=1"></script>
+<script src="/script/account.js?v=8"></script>
+<script src="/instrument/bilimboard/core.js?v=20"></script>
+<script src="/instrument/bilimboard/icons.js?v=3"></script>
+<script src="/instrument/bilimboard/cloud.js?v=2"></script>
+<script src="/instrument/bilimboard/w-lesson.js?v=9"></script>
+<script src="/instrument/bilimboard/w-class.js?v=2"></script>
+<script src="/instrument/bilimboard/w-time.js?v=3"></script>
+<script src="/instrument/bilimboard/w-math.js?v=2"></script>
+<script src="/instrument/bilimboard/w-games.js?v=3"></script>
+<script src="/instrument/bilimboard/w-live.js?v=8"></script>
+<script src="/instrument/bilimboard/w-more.js?v=3"></script>
+<script src="/instrument/bilimboard/boot.js?v=1"></script>
+<script src="/script/rating.js"></script>
+<script>
+(function () {
+    var m = document.getElementById("bbAbout");
+    var open = function () { m.hidden = false; };
+    var close = function () { m.hidden = true; };
+    document.getElementById("bbAboutBtn").addEventListener("click", open);
+    document.getElementById("bbAboutClose").addEventListener("click", close);
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
+})();
+</script>
+</body>
+</html>

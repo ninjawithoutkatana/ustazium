@@ -23,6 +23,7 @@
 		{ s: "wordsearch", t: "Филворд", i: "wordsearch", k: "филворд сөз іздеу поиск слов wordsearch word search ойын әріп" },
 		{ s: "million", t: "Миллион баспалдағы", i: "million", k: "миллион викторина ойын подсказки викторина million кім миллионер" },
 		{ s: "board", t: "Сұрақ тақтасы", i: "board", k: "jeopardy свояк игра сетка тақта board ойын команда" },
+		{ s: "bilimboard", t: "Ustazium BilimBoard — интерактивті тақта", i: "bilimboard", k: "bilimboard білімборд интерактивті тақта слайд сабақ live whiteboard" },
 		{ s: "classroom", t: "Интерактивті сынып тақтасы", i: "classroom", k: "класс доска тақта classroom урок сабақ" },
 		{ s: "oiqor", t: "OiQor — жасанды интеллект чаты", i: "oiqor", k: "чат ии ai жи" },
 		{ s: "worksheet", t: "Жұмыс парағы генераторы", i: "worksheet", k: "рабочий лист worksheet тапсырма парақ печать" },
@@ -305,17 +306,18 @@
 })();
 (function () {
 	var LINKS = [
-		["Басты бет", "/index.html", "home"],
-		["Бөлімдер", "/fragment/content.html", "sections"],
-		["Digital Instruments", "/fragment/instrument.html", "tools"],
-		["Ресурстар", "/fragment/resource.html", "resources"],
-		["Қосымшалар", "/fragment/platform.html", "platforms"],
-		["Интерактив ойындар", "/fragment/interactive.html", "interactive"],
-		["Ustazium Lessons", "/fragment/lessons.html", "lessons"],
-		["Материалдар", "/fragment/material.html", "materials"],
-		["Жоба туралы", "/fragment/about.html", "about"],
-		["Қолдау қызметі", "/component/support.html", "support"]
+		["Басты бет", "/index.html", "home", 0],
+		["Бөлімдер", "/fragment/content.html", "sections", 0],
+		["Digital Instruments", "/fragment/instrument.html", "tools", 1, "Құралдар"],
+		["Ресурстар", "/fragment/resource.html", "resources", 1],
+		["Қосымшалар", "/fragment/platform.html", "platforms", 1],
+		["Интерактив ойындар", "/fragment/interactive.html", "interactive", 1],
+		["Ustazium Lessons", "/fragment/lessons.html", "lessons", 1],
+		["Материалдар", "/fragment/material.html", "materials", 1],
+		["Жоба туралы", "/fragment/about.html", "about", 2, "Ustazium"],
+		["Қолдау қызметі", "/component/support.html", "support", 2]
 	];
+	var COLORS = ["#ffd93d", "#ff9fc4", "#a9e6ff", "#a8ee86", "#d9ccff"];
 	function start() {
 		var nav = document.querySelector(".page_navigate");
 		var logo = nav && nav.querySelector(".page_navigate_logotype");
@@ -332,7 +334,10 @@
 		var veil = document.createElement("div"); veil.className = "u-burger-veil";
 		var cur = LINKS.filter(function (l) { return l[1] === path; })[0] || LINKS.filter(function (l) { return l[1] !== "/index.html" && path.indexOf(l[1].replace(/\.html$/, "")) === 0; })[0];
 		panel.innerHTML = '<div class="u-burger-head" role="img" aria-label="Ustazium"><img src="/visual/icon/icon_ustazium.svg" alt="" width="40" height="40"><span aria-hidden="true">stazium</span><button type="button" class="u-burger-close" aria-label="Жабу">&times;</button></div><nav class="u-burger-list">' + LINKS.map(function (l, i) {
-			return '<a class="u-burger-link' + (cur === l ? " is-current" : "") + '" href="' + l[1] + '"' + (cur === l ? ' aria-current="page"' : "") + ' tabindex="-1" style="--i:' + i + '"><i class="u-burger-ico"><img src="/visual/icon/page/icon_' + l[2] + '.svg" alt="" width="26" height="26"></i><span>' + l[0] + "</span></a>";
+			var sep = "";
+			if (i && l[3] !== LINKS[i - 1][3]) sep = '<div class="u-burger-sep" role="separator"></div>' + (l[4] ? '<p class="u-burger-cap">' + l[4] + "</p>" : "");
+			else if (l[4]) sep = '<p class="u-burger-cap">' + l[4] + "</p>";
+			return sep + '<a class="u-burger-link' + (cur === l ? " is-current" : "") + '" href="' + l[1] + '"' + (cur === l ? ' aria-current="page"' : "") + ' tabindex="-1" style="--i:' + i + ";--c:" + COLORS[i % COLORS.length] + '"><i class="u-burger-ico"><img src="/visual/icon/page/icon_' + l[2] + '.svg" alt="" width="26" height="26"></i><span>' + l[0] + "</span></a>";
 		}).join("") + "</nav>";
 		document.body.append(veil, panel);
 		var foot = document.createElement("div"); foot.className = "u-burger-foot";
