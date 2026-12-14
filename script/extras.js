@@ -328,15 +328,7 @@
 		btn.type = "button"; btn.className = "u-burger"; btn.setAttribute("aria-label", "Мәзір"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "u-burger-menu");
 		btn.innerHTML = "<span></span><span></span><span></span>";
 		nav.insertBefore(brand, item); brand.append(btn, item);
-		var word = document.createElement("a"); word.className = "u-wordmark"; word.href = "/index.html"; word.setAttribute("aria-label", "Ustazium"); word.textContent = "Ustazium"; brand.appendChild(word);
-		var hp = location.pathname.replace(/\/+$/, "") || "/index.html";
-		var hnav = document.createElement("nav"); hnav.className = "u-hnav"; hnav.setAttribute("aria-label", "Негізгі сілтемелер");
-		[["Бөлімдер", "/fragment/content.html"], ["Digital Instruments", "/fragment/instrument.html"], ["Жоба туралы", "/fragment/about.html"]].forEach(function (l) {
-			var a = document.createElement("a"); a.href = l[1]; a.textContent = l[0];
-			if (hp === l[1] || (hp.indexOf("/instrument/") === 0 && l[1] === "/fragment/instrument.html")) { a.className = "is-current"; a.setAttribute("aria-current", "page"); }
-			hnav.appendChild(a);
-		});
-		brand.after(hnav);
+		var word = document.createElement("a"); word.className = "u-wordmark"; word.href = "/index.html";  word.textContent = "stazium"; word.setAttribute("aria-hidden", "true"); brand.appendChild(word);
 		var acc = document.createElement("a"); acc.className = "u-account"; acc.href = "/fragment/profile.html";
 		acc.innerHTML = '<i class="u-account-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></i><span class="u-account-name"></span>';
 		nav.appendChild(acc);
