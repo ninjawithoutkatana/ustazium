@@ -510,3 +510,11 @@ html body .u-burger-menu .u-burger-link{flex-direction:row;align-items:center;ju
 html body .u-burger-menu .u-burger-ico,html body .u-burger-menu .u-burger-ico img{width:26px;height:26px;flex:none}
 .u-burger-list{gap:6px;padding:12px 10px 10px}
 @media (max-height:700px){html body .u-burger-menu .u-burger-link{min-height:46px;padding:4px 7px}}
+html body .u-burger-menu .u-burger-link.is-current,html body .u-burger-menu .u-burger-link.is-current:hover,html body .u-burger-menu .u-burger-link.is-current:active{background:var(--ink,#1f1b3d);color:#fff;border-color:var(--ink,#1f1b3d)}
+html[data-theme="dark"] body .u-burger-menu .u-burger-link.is-current,html[data-theme="dark"] body .u-burger-menu .u-burger-link.is-current:hover,html[data-theme="dark"] body .u-burger-menu .u-burger-link.is-current:active{background:#ff9fc4;color:#1f1b3d;border-color:#ff9fc4 !important}
+html[data-theme="dark"] body .u-burger-menu .u-burger-link:hover,html[data-theme="dark"] body .u-burger-menu .u-burger-link:active{color:#fff4d6}
+html[data-theme="dark"] body .u-burger-menu .u-burger-link.is-current:hover *,html[data-theme="dark"] body .u-burger-menu .u-burger-link.is-current *{color:#1f1b3d}
+html body .u-burger-menu.is-open .u-burger-link:hover{background:color-mix(in srgb,var(--c) 62%,#fff) !important;border-color:var(--ink,#1f1b3d) !important;color:var(--ink,#1f1b3d) !important}
+html body .u-burger-menu.is-open .u-burger-link.is-current,html body .u-burger-menu.is-open .u-burger-link.is-current:hover{background:var(--ink,#1f1b3d) !important;border-color:var(--ink,#1f1b3d) !important;color:#fff !important}
+html[data-theme="dark"] body .u-burger-menu.is-open .u-burger-link:hover{background:color-mix(in srgb,var(--c) 34%,#1a1640) !important;border-color:#8f86d9 !important;color:#fff4d6 !important}
+html[data-theme="dark"] body .u-burger-menu.is-open .u-burger-link.is-current,html[data-theme="dark"] body .u-burger-menu.is-open .u-burger-link.is-current:hover{background:#ff9fc4 !important;border-color:#ff9fc4 !important;color:#1f1b3d !important}
