@@ -2,6 +2,7 @@
 
 - New «Lessons» banner in the same style as other sections; «Lessons» now described as general lessons.
 - Site map rewritten: all pages and tools, clear names, tidy layout.
+- Side menu: new tile design, item animations removed.
 - Unified application ID labels in all tools.
 - Mobile fixes: «OiQor» suggestions and bottom buttons, «Ustazium Classroom» widgets fit the screen, «Жұмыс парағы» layout, tool info lists.
 - Optimization: images, previews and icons are re-compressed, the site is about half the size (23 MB → 12 MB) with the same look.
