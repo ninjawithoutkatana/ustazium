@@ -225,3 +225,5 @@
 	.ws-demo{display:none !important}
 	.ws-ed:hover, .ws-ed:focus{background:none}
 }
+.ws-types>*{min-width:0}
+@media (max-width:420px){.ws-types{grid-template-columns:1fr}}

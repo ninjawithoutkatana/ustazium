@@ -146,3 +146,4 @@
 @media (max-width:860px){.hub-grid{grid-template-columns:repeat(2,1fr);gap:10px}.hub-hero{padding:14px 16px}}
 @media (max-width:480px){.hub-grid{grid-template-columns:1fr}}
 @media (max-width:480px){.hub-stats li{min-width:0;flex:1;padding:4px 8px}}
+ul.hub-modal-list{list-style:disc}ol.hub-modal-list{list-style:decimal}.hub-modal-list li::marker{color:#7b3fd1;font-weight:900}

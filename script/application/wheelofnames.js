@@ -125,9 +125,7 @@ function stopRotateWheel() {
             winnerSound.currentTime = 0;
             winnerSound.play();
             if (window.UstaziumFX) UstaziumFX.confetti(90);
-        } catch (e) {
-            console.log("Winner sound error:", e);
-        }
+        } catch (e) { }
     }
 }
 

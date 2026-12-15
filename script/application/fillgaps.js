@@ -333,7 +333,7 @@ function syncCoverImageUI(imageSrc) {
         if (preview) preview.style.display = "flex";
         if (removeBtn) removeBtn.style.display = "inline-flex";
     } else {
-        if (previewImg) previewImg.src = "";
+        if (previewImg) previewImg.removeAttribute('src');
         if (preview) preview.style.display = "none";
         if (removeBtn) removeBtn.style.display = "none";
     }

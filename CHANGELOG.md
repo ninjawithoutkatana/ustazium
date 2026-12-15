@@ -1,3 +1,13 @@
+## v9.4.4 (build#1226)
+
+- New «Lessons» banner in the same style as other sections; «Lessons» now described as general lessons.
+- Site map rewritten: all pages and tools, clear names, tidy layout.
+- Unified application ID labels in all tools.
+- Mobile fixes: «OiQor» suggestions and bottom buttons, «Ustazium Classroom» widgets fit the screen, «Жұмыс парағы» layout, tool info lists.
+- Optimization: images, previews and icons are re-compressed, the site is about half the size (23 MB → 12 MB) with the same look.
+- Fixed empty image placeholders on the material, specification and several game pages.
+- Tool versions: «Бос орындарды толтыру» v1.3, «Топқа сұрыптау» v1.2, «Сурет генераторы» v3.1, «Жұптастыру» v2.3, «Өрісті ашу» v1.2, «Тест құрастыру» v1.9.
+
 ## v9.4.3 (build#1226)
 - New tool «Ustazium BilimBoard» in «Digital Instruments» under the new «Интерактивті тақта» category, listed before «Ustazium Classroom»: an interactive whiteboard lesson builder with slides, 67 widgets, classes and lessons linked to the account, and a rating dialog.
 - «Live сабақ»: students join from a phone by code or QR and answer polls, open questions and timed quizzes with a leaderboard.

@@ -5,7 +5,8 @@ body{font-family:"Nunito", sans-serif;background:rgba(200, 200, 200, 0.9);font-w
 .navigationmenu-link:hover{transition:all .5s;color:blue}
 .title{justify-items:center}
 .application-name{font-size:25px;margin-bottom:0}
-.application-version{font-size:8px;margin-top:0.5em}
+.application-version{display:inline-block;max-width:100%;margin:.6em 0 0;padding:4px 12px;font-size:11px;line-height:1.3;font-weight:800;color:#1f1b3d;background:#ffd93d;border:2px solid #1f1b3d;border-radius:14px;overflow-wrap:anywhere}
+.application-version a{color:inherit;text-decoration:underline}
 .logotype{display:flex;align-items:center;justify-items:center}
 .logotype-icon{width:40px;height:auto}
 .logotype-title{color:white;background-color:black;font-size:14px;font-weight:300;padding:2px;border:2px solid black;border-radius:10px;text-align:center}

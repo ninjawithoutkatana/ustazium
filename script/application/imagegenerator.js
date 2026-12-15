@@ -160,7 +160,7 @@ function closeImageLightbox() {
     const modalImg = document.getElementById("lightboxImg");
     if (!modal) return;
     modal.classList.add("hidden");
-    if (modalImg) modalImg.src = "";
+    if (modalImg) modalImg.removeAttribute('src');
 }
 
 function initLightboxEvents() {

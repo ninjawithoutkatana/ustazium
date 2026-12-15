@@ -174,3 +174,4 @@ html, body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 	#csAbout .cs-about-art svg{max-width:190px;margin-top:0}
 }
 .cs-bg-fade{opacity:1;transition:opacity .65s ease}
+@media (max-width:700px){#classroomBoard .cs-widget{max-width:calc(100vw - 16px)}}

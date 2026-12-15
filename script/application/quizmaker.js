@@ -56,7 +56,7 @@
             wrap.classList.remove('hidden');
             removeBtn.classList.remove('hidden');
         } else {
-            img.src = '';
+            img.removeAttribute('src');
             wrap.classList.add('hidden');
             removeBtn.classList.add('hidden');
             $('questionImageInput').value = '';
@@ -436,7 +436,7 @@
             modalImg.src = q.image;
             modalImg.classList.remove('hidden');
         } else {
-            modalImg.src = '';
+            modalImg.removeAttribute('src');
             modalImg.classList.add('hidden');
         }
 
@@ -606,7 +606,7 @@
             playImg.src = q.image;
             playImg.classList.remove('hidden');
         } else {
-            playImg.src = '';
+            playImg.removeAttribute('src');
             playImg.classList.add('hidden');
         }
 

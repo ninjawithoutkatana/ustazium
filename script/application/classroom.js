@@ -430,6 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const offset = (widgetCounter % 6) * 26;
 
         let startX = initialPos?.x ?? Math.max(16, Math.min(vw - wNum - 16, (vw / 2) - (wNum / 2) + offset));
+        if (vw < 700) startX = Math.max(8, Math.min(startX, vw - Math.min(wNum, vw - 16) - 8));
         let startY = initialPos?.y ?? Math.max(58, Math.min(vh - 280, 75 + offset));
 
         widgetEl.style.left = `${startX}px`;
@@ -2573,6 +2574,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!w) return;
             const maxL = Math.max(0, window.innerWidth - 120), maxT = Math.max(0, window.innerHeight - 80);
             w.style.left = `${Math.max(0, Math.min(maxL, item.left))}px`;
+            if (window.innerWidth < 700) w.style.left = `${Math.max(8, Math.min(item.left, window.innerWidth - Math.min(item.width || 320, window.innerWidth - 16) - 8))}px`;
             w.style.top = `${Math.max(0, Math.min(maxT, item.top))}px`;
             if (item.width) w.style.width = `${item.width}px`;
             if (item.height) w.style.height = `${item.height}px`;

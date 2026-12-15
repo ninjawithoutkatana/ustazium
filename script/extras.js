@@ -51,7 +51,7 @@
 		{ t: "Ресурстар", u: "/fragment/resource.html", n: "resources", k: "ресурсы презентации" },
 		{ t: "Қосымшалар (платформалар)", u: "/fragment/platform.html", n: "platforms", k: "платформы canva kahoot quizizz" },
 		{ t: "Интерактив ойындар", u: "/fragment/interactive.html", n: "interactive", k: "игры interactive" },
-		{ t: "Ustazium Lessons — ағылшын тілі сабақтары", u: "/fragment/lessons.html", n: "lessons", k: "сабақ грамматика lessons grammar урок" },
+		{ t: "Ustazium Lessons — сабақтар", u: "/fragment/lessons.html", n: "lessons", k: "сабақ lessons урок видеосабақ" },
 		{ t: "Материалдар", u: "/fragment/material.html", n: "materials", k: "учебники материалы" },
 		{ t: "Жоба туралы", u: "/fragment/about.html", n: "about", k: "о проекте about" },
 		{ t: "Қолдау қызметі", u: "/component/support.html", n: "support", k: "поддержка support связь" }
@@ -360,7 +360,7 @@
 		var dock = document.querySelector(".ustazium-dock");
 		if (dock) foot.appendChild(dock);
 		var verEl = document.querySelector(".dev-footer_version");
-		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.3 (build#1226)";
+		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.4 (build#1226)";
 		var code = "", expAt = 0, logged = false, who = "";
 		var info = document.createElement("div"); info.className = "u-burger-info";
 		var row = document.createElement("button"); row.type = "button"; row.className = "u-burger-who"; row.setAttribute("aria-expanded", "false");
