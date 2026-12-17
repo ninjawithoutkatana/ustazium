@@ -2,6 +2,7 @@
 
 - New «Lessons» banner in the same style as other sections; «Lessons» now described as general lessons.
 - Site map rewritten: all pages and tools, clear names, tidy layout.
+- Home page: «Бастау» button for guests; signed-in users get «Бөлімдерге өту» and «Жеке кабинет».
 - Side menu: new tile design, item animations removed.
 - Unified application ID labels in all tools.
 - Mobile fixes: «OiQor» suggestions and bottom buttons, «Ustazium Classroom» widgets fit the screen, «Жұмыс парағы» layout, tool info lists.

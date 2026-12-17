@@ -430,3 +430,17 @@
 	}, { passive: true });
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+(function () {
+	function paint() {
+		var form = document.querySelector(".home_welcome_tocontent_container");
+		if (!form) return;
+		var on = false;
+		try { var u = JSON.parse(localStorage.getItem("ustazium-user")); on = !!(localStorage.getItem("ustazium-token") && u && (u.name || u.email)); } catch (e) {}
+		form.classList.toggle("is-auth", on);
+		form.innerHTML = on
+			? '<button class="home_welcome_tocontent_button" formaction="/fragment/content.html"><i class="fa-solid fa-school"></i> Бөлімдерге өту</button><button class="home_welcome_tocontent_button" formaction="/fragment/profile.html"><i class="fa-solid fa-user"></i> Жеке кабинет</button>'
+			: '<button class="home_welcome_tocontent_button home_welcome_start" formaction="/sign.html"><span>Бастау</span> <i class="fa-solid fa-arrow-right"></i></button>';
+	}
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint); else paint();
+	window.addEventListener("ustazium:auth", paint);
+})();
