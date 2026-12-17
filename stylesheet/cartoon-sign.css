@@ -38,3 +38,21 @@ html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .inpu
 html[data-theme="dark"] .input-field.active+label, html[data-theme="dark"] .input-field:focus+label{color:var(--sun)}
 
 .sign-header-begin{font-weight:900;font-size:clamp(1.7rem,3.4vw,2.2rem);line-height:1.15;color:#1f1b3d}
+
+.main-box{overflow:hidden}
+.main-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;z-index:2;pointer-events:none;background:repeating-linear-gradient(180deg,#ff6b9d 0 28px,#ffd93d 28px 56px,#7ed957 56px 84px,#4cc9f0 84px 112px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y}
+.sign-logo{align-items:flex-end}
+.sign-logo-icon{width:50px;height:50px;margin-right:-1px}
+html[data-theme="dark"] .sign-logo-icon{filter:brightness(3.2) saturate(.55)}
+.sign-logo-text{display:flex;align-items:center;gap:10px;margin:0;padding-bottom:6px;font-size:1.75rem;font-weight:900;line-height:1;letter-spacing:0;color:var(--ink,#1f1b3d)}
+html[data-theme="dark"] .sign-logo-text{color:#fff}
+.sign-logo-text em{font-style:normal;font-size:.7rem;font-weight:900;letter-spacing:.05em;color:#1f1b3d;background:#ffd93d;border:2px solid #1f1b3d;border-radius:999px;padding:3px 10px 2px}
+.input-form.has-key .sign-key{position:absolute;right:9px;top:6px;width:34px;height:34px;padding:6px;box-sizing:border-box;z-index:1;color:#1f1b3d;background:#ffd93d;border:2.5px solid #1f1b3d;border-radius:11px;box-shadow:2px 2px 0 #1f1b3d;transform:rotate(-8deg);pointer-events:none}
+html[data-theme="dark"] .input-form.has-key .sign-key{border-color:#0d0a24;box-shadow:2px 2px 0 #0d0a24}
+.input-form.has-key .input-field{padding-right:56px}
+@media (min-width:861px){
+.main-box{height:700px}
+#signUpForm .input-form{margin-bottom:.8rem}
+#signUpForm .sign-confirm{margin-bottom:.8rem}
+#signUpForm .sign-rules{margin-top:.2rem}
+}

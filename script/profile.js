@@ -55,10 +55,10 @@
         const av = el('div', 'ua-hero-av'); av.append(el('i', 'fas fa-user-clock'));
         const info = el('div', 'ua-hero-info');
         if (code) { const top = el('div', 'ua-hero-meta'); top.append(el('span', 'ua-code', code)); info.append(top); }
-        info.append(el('div', 'ua-hero-name', code ? 'Ustazium Pass арқылы кірдіңіз' : 'Жүйеге кірмедіңіз'));
+        info.append(el('div', 'ua-hero-name', code ? 'Ustazium Access арқылы кірдіңіз' : 'Жүйеге кірмедіңіз'));
         if (exp) {
             const low = el('div', 'ua-hero-meta');
-            low.append(el('span', 'ua-badge wait', 'Қалды: ' + leftText(exp)), el('span', 'ua-hero-mail', 'Pass мерзімі: ' + fmtDT(exp) + ' дейін'));
+            low.append(el('span', 'ua-badge wait', 'Қалды: ' + leftText(exp)), el('span', 'ua-hero-mail', 'Access мерзімі: ' + fmtDT(exp) + ' дейін'));
             info.append(low);
         }
         hero.append(av, info);
@@ -79,7 +79,7 @@
             perks.append(p);
         });
         c.append(perks);
-        if (code) c.append(el('p', 'ua-note', 'Тіркелгенде аккаунт осы Ustazium Pass-қа жалғанады және Pass мерзімі біткенде автоматты түрде жойылады.'));
+        if (code) c.append(el('p', 'ua-note', 'Тіркелгенде аккаунт осы Ustazium Access-қа жалғанады және Access мерзімі біткенде автоматты түрде жойылады.'));
         const row = el('div', 'ua-item-actions');
         const b = el('a', 'ua-btn primary', 'Тіркелу');
         b.href = '/sign.html?next=/fragment/profile.html#signup';
@@ -98,7 +98,7 @@
         const name = el('div', 'ua-hero-name', u.name);
         const meta = el('div', 'ua-hero-meta');
         if (u.admin) meta.append(el('span', 'ua-badge ok', 'Админ'));
-        if (u.code) meta.append(el('span', 'ua-badge wait', 'Pass'));
+        if (u.code) meta.append(el('span', 'ua-badge wait', 'Access'));
         const since = el('div', 'ua-hero-mail');
         const months = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
         const showSince = usr => {
@@ -116,7 +116,7 @@
     const codeInfoCard = () => {
         const u = A.user();
         if (!u || !u.code || !u.codeExp) return;
-        const c = card('Ustazium Pass', null, 'sun', 'key');
+        const c = card('Ustazium Access', null, 'sun', 'key');
         const row = el('div', 'ua-code-row');
         row.append(el('span', 'ua-code', u.code), el('span', 'ua-badge ' + (u.codeExp > Date.now() ? 'ok' : 'off'), u.codeExp > Date.now() ? 'Белсенді' : 'Мерзімі өткен'));
         c.append(row);
@@ -126,7 +126,7 @@
         c.append(bar);
         const grid = el('div', 'ua-kv');
         [['Мерзімі', fmtDT(u.codeExp)], ['Қалды', leftText(u.codeExp)]].forEach(x => { const d = el('div'); d.append(el('span', '', x[0]), el('b', '', x[1])); grid.append(d); });
-        c.append(grid, el('p', 'ua-note', 'Бұл аккаунт Ustazium Pass-қа жалғанған. Pass мерзімі біткен соң аккаунт пен оның деректері автоматты түрде жойылады.'));
+        c.append(grid, el('p', 'ua-note', 'Бұл аккаунт Ustazium Access-қа жалғанған. Access мерзімі біткен соң аккаунт пен оның деректері автоматты түрде жойылады.'));
         root.append(c);
     };
 
@@ -272,7 +272,7 @@
         const top = el('div', 'ua-admin-top');
         const ic = el('span', 'ua-ico'); ic.append(el('i', 'fas fa-crown'));
         const t = el('div');
-        t.append(el('b', '', 'Әкімші панелі'), el('span', '', 'Модерация, аккаунттар және Pass-тар'));
+        t.append(el('b', '', 'Әкімші панелі'), el('span', '', 'Модерация, аккаунттар және Access-тар'));
         top.append(ic, t);
         const grid = el('div', 'ua-stats');
         grid.setAttribute('role', 'tablist');
@@ -286,7 +286,7 @@
                 tabs[n].pane.hidden = !on;
             });
         };
-        [['hourglass-half', 'Модерация', 'wait', 'rose'], ['users', 'Аккаунттар', 'users', 'sky'], ['key', 'Pass-тар', 'codes', 'sun']].forEach(x => {
+        [['hourglass-half', 'Модерация', 'wait', 'rose'], ['users', 'Аккаунттар', 'users', 'sky'], ['key', 'Access-тар', 'codes', 'sun']].forEach(x => {
             const st = stat(x[0], x[1], '…', x[3]);
             st.classList.add('ua-stat--tab');
             st.setAttribute('role', 'tab');
@@ -376,11 +376,11 @@
     const accountsCard = () => {
         const c = adminPanes.users;
         const find = el('input', 'ua-input');
-        find.placeholder = 'Аты, пошта немесе Pass бойынша іздеу';
+        find.placeholder = 'Аты, пошта немесе Access бойынша іздеу';
         find.maxLength = 60;
         find.setAttribute('aria-label', 'Аккаунт іздеу');
         let mode = 'all';
-        const bar = chips([['all', 'Барлығы'], ['pass', 'Pass-пен'], ['login', 'Логинмен'], ['soon', 'Мерзімі жақын']], v => { mode = v; draw(); });
+        const bar = chips([['all', 'Барлығы'], ['pass', 'Access-пен'], ['login', 'Логинмен'], ['soon', 'Мерзімі жақын']], v => { mode = v; draw(); });
         const accTitle = el('div', 'ua-count');
         const accList = el('div', 'ua-list ua-scroll');
         c.append(find, bar, accTitle, accList);
@@ -403,7 +403,7 @@
                 const t = el('div', 'ua-item-title', x.name || x.email);
                 if (x.admin) t.append(el('span', 'ua-badge', 'Әкімші'));
                 if (x.code) t.append(el('span', 'ua-badge wait', x.code));
-                main.append(t, el('div', 'ua-item-sub', x.email + (x.created ? ' · ' + dayFmt(x.created) : '') + (x.codeExp ? ' · Pass ' + dayFmt(x.codeExp) + ' дейін' : '')));
+                main.append(t, el('div', 'ua-item-sub', x.email + (x.created ? ' · ' + dayFmt(x.created) : '') + (x.codeExp ? ' · Access ' + dayFmt(x.codeExp) + ' дейін' : '')));
                 it.append(av, main);
                 if (!x.admin && x.email !== me) {
                     const acts = el('div', 'ua-item-actions');
@@ -472,7 +472,7 @@
         });
         acc.append(head, panel);
         const copy = code => { try { navigator.clipboard.writeText(code); } catch (e) { } };
-        const make = btn('Pass жасау', 'primary', async () => {
+        const make = btn('Access жасау', 'primary', async () => {
             try {
                 const r = await A.api('/admin/codes', 'POST', { label: label.value, minutes: minVal });
                 label.value = '';
@@ -512,13 +512,13 @@
                 const acts = el('div', 'ua-item-actions');
                 acts.append(
                     btn('Көшіру', 'small', () => copy(k.code)),
-                    btn('Жою', 'danger small', () => confirmBox('Pass ' + k.code + ' жойылады. Оған тіркелген аккаунт деректерімен бірге жойылады.', async () => { try { await A.api('/admin/codes/delete', 'POST', { code: k.code }); } catch (e) { } load(); reloadUsers(); }))
+                    btn('Жою', 'danger small', () => confirmBox('Access ' + k.code + ' жойылады. Оған тіркелген аккаунт деректерімен бірге жойылады.', async () => { try { await A.api('/admin/codes/delete', 'POST', { code: k.code }); } catch (e) { } load(); reloadUsers(); }))
                 );
                 side.append(acts);
                 it.append(left, side);
                 return it;
             });
-            paged(list, nodes, 8, 'Pass жоқ.');
+            paged(list, nodes, 8, 'Access жоқ.');
         };
         async function load() {
             try {

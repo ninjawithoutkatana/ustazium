@@ -675,3 +675,13 @@ html body button.gt-sign.gt-sign.gt-sign:not(.lock):not(.lock):hover{transform:t
 html body button.gt-sign.gt-sign.gt-sign:not(.lock):not(.lock):active{transform:translate(-50%,-50%) scale(calc(2 - var(--hs,1.04))) !important}
 html body .container .sk-lesson-head button.sk-x.sk-x.sk-x:not(:disabled):not(:disabled):hover{transform:translateY(-50%) scale(var(--hs,1.04)) !important}
 html body .container .sk-lesson-head button.sk-x.sk-x.sk-x:not(:disabled):not(:disabled):active{transform:translateY(-50%) scale(calc(2 - var(--hs,1.04))) !important}
+.u-burger-menu .u-burger-link.is-locked{background:#e4e2ea;border-color:#8b88a0;box-shadow:4px 4px 0 #a9a6bb;color:#7c7990;cursor:not-allowed}
+.u-burger-menu .u-burger-link.is-locked .u-burger-ico{filter:grayscale(1);opacity:.55;background:#d2cfdc}
+.u-burger-menu.is-open .u-burger-link.is-locked:hover{transform:none;background:#e4e2ea;box-shadow:4px 4px 0 #a9a6bb}
+.u-lock-toast{position:fixed;left:50%;top:76px;z-index:2147483200;width:min(380px,calc(100vw - 32px));display:flex;align-items:center;gap:12px;padding:13px 16px;font:800 .9rem/1.35 Nunito,system-ui,sans-serif;color:#1f1b3d;background:#fff6c7;border:3px solid #1f1b3d;border-radius:18px;box-shadow:5px 5px 0 #1f1b3d;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-14px) scale(.96);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1),visibility 0s .35s}
+.u-lock-toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1),visibility 0s}
+.u-lock-toast i{flex:none;width:30px;height:30px;display:grid;place-items:center;font:900 1rem Georgia,serif;font-style:normal;background:#ff8fb8;border:2.5px solid #1f1b3d;border-radius:10px;transform:rotate(-6deg)}
+html[data-theme="dark"] .u-burger-menu .u-burger-link.is-locked{background:#2b2748;border-color:#4a4570;box-shadow:4px 4px 0 #15112b;color:#8e89b0}
+html[data-theme="dark"] .u-burger-menu .u-burger-link.is-locked .u-burger-ico{background:#3a3560}
+html[data-theme="dark"] .u-lock-toast{background:#3a3270;color:#fff4d6;border-color:#0d0a24;box-shadow:5px 5px 0 #0d0a24}
+@media (prefers-reduced-motion:reduce){.u-lock-toast{transition:none}}

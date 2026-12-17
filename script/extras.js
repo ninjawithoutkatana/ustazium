@@ -378,8 +378,8 @@
 		function fill() {
 			pop.textContent = "";
 			add("Пайдаланушы", logged ? who : "Жүйеге кірмедіңіз");
-			add("Кіру түрі", logged ? "Логин" : (code ? "Ustazium Pass" : "—"));
-			if (code) add("Pass", code);
+			add("Кіру түрі", logged ? "Логин" : (code ? "Ustazium Access" : "—"));
+			if (code) add("Access", code);
 			if (code && expAt) {
 				var x = new Date(expAt), left = expAt - Date.now();
 				add("Мерзімі", pad(x.getDate()) + "." + pad(x.getMonth() + 1) + "." + x.getFullYear() + " " + pad(x.getHours()) + ":" + pad(x.getMinutes()));
@@ -409,7 +409,33 @@
 		btn.addEventListener("click", function () { set(!panel.classList.contains("is-open")); });
 		veil.addEventListener("click", function () { set(false); });
 		panel.querySelector(".u-burger-close").addEventListener("click", function () { set(false); btn.focus(); });
-		panel.addEventListener("click", function (e) { if (e.target.closest(".u-burger-link")) set(false); });
+		function locked() {
+			try {
+				var t = localStorage.getItem("ustazium-token"), u = JSON.parse(localStorage.getItem("ustazium-user"));
+				if (t && u && JSON.parse(t) && !(u.codeExp && u.codeExp <= Date.now() && !u.admin)) return false;
+				if (sessionStorage.getItem("ustazium-gate") === "1") { var x = Number(sessionStorage.getItem("ustazium-code-exp")) || 0; if (!x || x > Date.now()) return false; }
+			} catch (e) {}
+			return true;
+		}
+		function gated(a) { var h = a.getAttribute("href"); return h.indexOf("/fragment/") === 0 && h !== "/fragment/about.html"; }
+		function paint() { var l = locked(); panel.querySelectorAll(".u-burger-link").forEach(function (a) { a.classList.toggle("is-locked", l && gated(a)); }); }
+		var toastEl = null, toastT = 0;
+		function toast() {
+			if (!toastEl) {
+				toastEl = document.createElement("div"); toastEl.className = "u-lock-toast"; toastEl.setAttribute("role", "status");
+				toastEl.innerHTML = '<i>!</i><span>Бұл бөлімді пайдалану үшін Ustazium Access кодын енгізіңіз немесе жүйеге кіріңіз.</span>';
+				document.body.appendChild(toastEl);
+			}
+			void toastEl.offsetWidth; toastEl.classList.add("is-on");
+			clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("is-on"); }, 3200);
+		}
+		paint();
+		btn.addEventListener("click", paint);
+		panel.addEventListener("click", function (e) {
+			var a = e.target.closest(".u-burger-link"); if (!a) return;
+			if (a.classList.contains("is-locked")) { e.preventDefault(); toast(); return; }
+			set(false);
+		});
 		document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("is-open")) { set(false); btn.focus(); } });
 	}
 	var HS = 'button,a,summary,[role="button"],.card,[class*="card"],[class*="banner"],[class*="tile"],[class*="btn"],[class*="button"],[class*="chip"],[class*="hub-tab"],[class*="gk-go"],[class*="tr-seg"],.sec-hero,.gr-lesson,.dev-card';

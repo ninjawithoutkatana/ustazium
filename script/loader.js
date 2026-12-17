@@ -69,7 +69,7 @@
 	d.addEventListener("click", function (e) {
 		if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 		var a = e.target.closest && e.target.closest("a[href]");
-		if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+		if (!a || a.target === "_blank" || a.hasAttribute("download") || a.classList.contains("is-locked")) return;
 		var u;
 		try { u = new URL(a.href, location.href); } catch (err) { return; }
 		if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
