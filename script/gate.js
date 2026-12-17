@@ -3,7 +3,7 @@
 	if (window.top !== window.self || window.__ustGate) return;
 	window.__ustGate = 1;
 	if (/\/sign\.html$/.test(location.pathname)) return;
-	if (/\/quizmaker\.html$/.test(location.pathname) && (/[?&]q=/.test(location.search) || /^#d=/.test(location.hash))) return;
+	if (/\/quizmaker(\.html)?\/?$/.test(location.pathname) && (/[?&]q=/.test(location.search) || /^#d=/.test(location.hash))) return;
 
 	var SS = null, LS = null;
 	try { SS = window.sessionStorage; LS = window.localStorage; } catch (e) {}
