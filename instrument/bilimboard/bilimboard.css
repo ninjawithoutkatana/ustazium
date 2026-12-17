@@ -341,3 +341,23 @@ a.bb-tb{text-decoration:none;color:inherit}.bb-tb[hidden]{display:none}
 @keyframes bb-nav-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 html[data-theme="dark"] .bb-nav{color:#fff}
 html[data-theme="dark"] .bb-nav.open{color:#1f1b3d}
+
+#bbAbout .bb-about{display:block;position:relative;padding-left:20px;background:#fff}
+#bbAbout .bb-about::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(180deg,#ff6b9d 0 28px,#ffd93d 28px 56px,#7ed957 56px 84px,#4cc9f0 84px 112px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y}
+#bbAbout .bb-about-art{display:none}
+#bbAbout .bb-about-main{padding:24px 28px 26px 22px;gap:18px}
+#bbAbout .bb-about .ab-head{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:6px 16px;padding-right:56px;padding-bottom:16px;border-bottom:2px dashed #cfc8e6}
+#bbAbout .bb-about .ab-ico{width:60px;height:60px;display:block}
+#bbAbout .bb-about .ab-tt{min-width:0}
+#bbAbout .bb-about h2{padding:0;font-size:clamp(1.4rem,4vw,2rem);font-weight:900;line-height:1.1}
+#bbAbout .bb-about .bb-about-id{margin:4px 0 0;padding:0;border:0;border-radius:0;background:none;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8px;font-weight:600;color:#8a85a8;overflow-wrap:anywhere}
+#bbAbout .bb-about .bb-about-rate{padding:0;background:none;border:0;border-radius:0;box-shadow:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px}
+#bbAbout .bb-about .bb-about-rate .block{display:flex;flex-direction:row;align-items:center;gap:.5em}
+#bbAbout .bb-about-x{top:16px;right:16px}
+@media (max-width:560px){#bbAbout .bb-about{padding-left:20px}#bbAbout .bb-about .ab-head{grid-template-columns:48px minmax(0,1fr)}#bbAbout .bb-about .ab-ico{width:48px;height:48px}}
+.bb-top .bb-back{box-sizing:border-box;width:40px;height:40px;padding:0;font-size:15px;border:3px solid #1f1b3d;border-radius:16px;background:#fffdf6;box-shadow:3px 3px 0 #1f1b3d}
+.bb-top .bb-brand{box-sizing:border-box;height:40px;padding:0 12px;gap:10px;background:#fffdf6;border:3px solid #1f1b3d;border-radius:16px;box-shadow:3px 3px 0 #1f1b3d;font-size:13px;font-weight:800;letter-spacing:.02em;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .2s}
+.bb-top .bb-brand:hover{background:#ffd93d;transform:scale(1.04);box-shadow:5px 6px 0 #1f1b3d}
+.bb-top .bb-brand b{font-size:13px;font-weight:800}
+.bb-top .bb-brand .bb-logo{width:24px;height:24px;filter:none}
+.bb-top .bb-back:hover{background:#ffd93d;transform:scale(1.04);box-shadow:5px 6px 0 #1f1b3d}

@@ -77,18 +77,12 @@
 	}
 
 	var soundOn = get("ustazium-sound", "1") === "1";
-	var audioCtx = null;
-	function tone(freq, start, dur) {
-		try {
-			audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-			var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-			o.type = "triangle"; o.frequency.value = freq;
-			g.gain.setValueAtTime(0.0001, audioCtx.currentTime + start);
-			g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + start + 0.02);
-			g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + start + dur);
-			o.connect(g); g.connect(audioCtx.destination);
-			o.start(audioCtx.currentTime + start); o.stop(audioCtx.currentTime + start + dur + 0.05);
-		} catch (e) {}
+	function sfx(n) {
+		if (window.UstaziumSFX) { window.UstaziumSFX.play(n); return; }
+		var sc = document.createElement("script");
+		sc.src = "/script/sfx.js";
+		sc.onload = function () { window.UstaziumSFX.play(n); };
+		document.head.appendChild(sc);
 	}
 	function confetti(n) {
 		if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -114,7 +108,7 @@
 	}
 	window.UstaziumFX = {
 		confetti: confetti,
-		sound: function () { if (soundOn) { tone(523, 0, .14); tone(659, .12, .14); tone(784, .24, .28); } },
+		sound: function () { if (soundOn) sfx("chime"); },
 		celebrate: function () { confetti(); window.UstaziumFX.sound(); }
 	};
 
@@ -443,4 +437,18 @@
 	}
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paint); else paint();
 	window.addEventListener("ustazium:auth", paint);
+})();
+
+(function () {
+	function put() {
+		var nav = document.querySelector(".header .navigation");
+		if (!nav || nav.querySelector(".tool-ico")) return;
+		var l = document.querySelector('link[rel="icon"]');
+		var t = nav.querySelector(".application-name");
+		if (!l || !t) return;
+		var a = document.createElement("span"); a.className = "tool-ico"; a.setAttribute("aria-hidden", "true");
+		var i = document.createElement("img"); i.src = l.getAttribute("href"); i.alt = ""; i.width = 48; i.height = 48;
+		a.appendChild(i); nav.appendChild(a);
+	}
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", put); else put();
 })();

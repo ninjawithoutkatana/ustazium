@@ -29,31 +29,15 @@
     const LAT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     const A = (() => {
-        let c = null;
-        const ctx = () => { c = c || new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); return c; };
-        const tone = (f0, f1, dur, type, vol, at) => {
-            if (!GK.sound.on) return;
-            try {
-                const x = ctx(), o = x.createOscillator(), g = x.createGain(), t = x.currentTime + (at || 0);
-                o.type = type || 'sine';
-                o.frequency.setValueAtTime(f0, t);
-                o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-                o.connect(g).connect(x.destination);
-                o.start(t);
-                o.stop(t + dur + 0.05);
-            } catch { }
-        };
+        const p = (n, o) => { if (GK.sound.on && window.UstaziumSFX) window.UstaziumSFX.play(n, o); };
         return {
-            pick: () => tone(520, 700, 0.07, 'triangle', 0.08),
-            found: () => [659, 880, 1175].forEach((f, i) => tone(f, f, 0.18, 'triangle', 0.12, i * 0.08)),
-            wrong: () => { tone(220, 120, 0.22, 'sawtooth', 0.07); },
-            hint: () => { tone(900, 1400, 0.12, 'sine', 0.08); tone(1400, 900, 0.12, 'sine', 0.06, 0.1); },
-            win: () => { [523, 659, 784, 1047].forEach((f, i) => { tone(f, f, 0.26, 'triangle', 0.14, i * 0.12); tone(f * 2, f * 2, 0.2, 'sine', 0.03, i * 0.12); }); [1319, 1568, 2093].forEach((f, i) => tone(f, f, 0.5, 'triangle', 0.1, 0.56 + i * 0.05)); },
-            lose: () => { tone(420, 90, 0.9, 'sawtooth', 0.07); },
-            tick: () => tone(880, 880, 0.05, 'square', 0.04)
+            pick: () => p('pick'),
+            found: () => p('right'),
+            wrong: () => p('wrong'),
+            hint: () => p('hint'),
+            win: () => p('win'),
+            lose: () => p('lose'),
+            tick: () => p('tick', { volume: 0.5 })
         };
     })();
 

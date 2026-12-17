@@ -70,22 +70,8 @@ BB.toast = (msg) => {
     toastT = setTimeout(() => t.classList.remove("on"), 2200);
 };
 
-let actx = null;
-BB.beep = (f, d, type) => {
-    try {
-        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = type || "sine";
-        o.frequency.value = f || 880;
-        g.gain.value = 0.15;
-        o.connect(g);
-        g.connect(actx.destination);
-        o.start();
-        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (d || 0.4));
-        o.stop(actx.currentTime + (d || 0.4));
-    } catch (e) {}
-};
-BB.alarm = () => { BB.beep(880, 0.25, "square"); setTimeout(() => BB.beep(880, 0.25, "square"), 300); setTimeout(() => BB.beep(1175, 0.5, "square"), 600); };
+BB.sfx = (n, o) => { try { if (window.UstaziumSFX) window.UstaziumSFX.play(n, o); } catch (e) {} };
+BB.alarm = () => BB.sfx("alarm");
 
 let spTok = 0, spVoices = [];
 const loadV = () => { try { spVoices = speechSynthesis.getVoices() || []; } catch (e) {} };

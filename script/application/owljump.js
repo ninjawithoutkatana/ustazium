@@ -30,58 +30,22 @@
             const HEART = '<svg viewBox="0 0 28 26" class="oj-heart"><path d="M14 24C4 16 1 11 1 7.5 1 4 3.7 1.5 7 1.5c2.7 0 5 1.6 7 4.2 2-2.6 4.3-4.2 7-4.2 3.3 0 6 2.5 6 6 0 3.5-3 8.5-13 16.5z" fill="#e0457b" stroke="#1f1b3d" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 
     const A = (() => {
-        let c = null, nb = null;
-        const ctx = () => { c = c || new (window.AudioContext || window.webkitAudioContext)(); if (c.state === 'suspended') c.resume(); return c; };
-        const sweep = (f0, f1, dur, type, vol, at) => {
-            if (!GK.sound.on) return;
-            try {
-                const x = ctx(), o = x.createOscillator(), g = x.createGain(), t = x.currentTime + (at || 0);
-                o.type = type || 'sine';
-                o.frequency.setValueAtTime(f0, t);
-                o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-                o.connect(g).connect(x.destination);
-                o.start(t);
-                o.stop(t + dur + 0.05);
-            } catch { }
-        };
-        const noise = (dur, freq, vol, at, q) => {
-            if (!GK.sound.on) return;
-            try {
-                const x = ctx(), t = x.currentTime + (at || 0);
-                if (!nb) { nb = x.createBuffer(1, x.sampleRate, x.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-                const s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain();
-                s.buffer = nb;
-                f.type = 'bandpass';
-                f.frequency.setValueAtTime(freq, t);
-                f.frequency.exponentialRampToValueAtTime(Math.max(120, freq / 3), t + dur);
-                f.Q.value = q || 0.8;
-                g.gain.setValueAtTime(0.0001, t);
-                g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.02);
-                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-                s.connect(f).connect(g).connect(x.destination);
-                s.start(t);
-                s.stop(t + dur + 0.05);
-            } catch { }
-        };
-        const bubbles = (n, at) => { for (let i = 0; i < n; i++) sweep(380 + Math.random() * 200, 900 + Math.random() * 500, 0.08, 'sine', 0.05, (at || 0) + i * 0.09 + Math.random() * 0.04); };
+        const p = (n, o) => { if (GK.sound.on && window.UstaziumSFX) window.UstaziumSFX.play(n, o); };
         return {
-            pick: () => sweep(520, 640, 0.06, 'triangle', 0.06),
-            jump: () => { sweep(260, 760, 0.22, 'sine', 0.16); sweep(600, 1500, 0.14, 'triangle', 0.04, 0.03); },
-            flap: () => [0, 0.14, 0.28, 0.42].forEach(t => noise(0.1, 2400, 0.05, t, 1.2)),
-            pass: () => { sweep(520, 1300, 0.25, 'triangle', 0.1); noise(0.35, 1800, 0.06); },
-            land: () => { sweep(240, 90, 0.14, 'sine', 0.2); noise(0.1, 900, 0.07); },
-            splash: () => { noise(0.45, 1800, 0.14, 0, 0.9); bubbles(3, 0.08); },
-            right: () => { [659, 880, 1175].forEach((f, i) => sweep(f, f, 0.2, 'triangle', 0.12, i * 0.09)); sweep(2093, 2093, 0.25, 'sine', 0.03, 0.26); },
-            wrong: () => { sweep(220, 110, 0.32, 'sawtooth', 0.08); sweep(165, 82, 0.4, 'square', 0.04, 0.12); },
-            hit: () => sweep(160, 55, 0.2, 'sine', 0.22),
-            win: () => { [523, 659, 784, 1047].forEach((f, i) => { sweep(f, f, 0.26, 'triangle', 0.14, i * 0.12); sweep(f * 2, f * 2, 0.2, 'sine', 0.03, i * 0.12); }); [1319, 1568, 2093].forEach((f, i) => sweep(f, f, 0.5, 'triangle', 0.1, 0.56 + i * 0.05)); },
-            lose: () => { sweep(520, 70, 1, 'sawtooth', 0.07); noise(0.6, 1500, 0.12, 0.1); bubbles(6, 0.5); },
-            crumble: () => { noise(0.5, 600, 0.16, 0, 0.7); sweep(320, 50, 0.5, 'sawtooth', 0.06); },
-            whoosh: () => noise(0.7, 400, 0.1, 0, 0.5),
-            tick: () => sweep(880, 880, 0.05, 'square', 0.04)
+            pick: () => p('pick'),
+            jump: () => p('oj-jump'),
+            flap: () => p('oj-flap', { volume: 0.6 }),
+            pass: () => p('oj-pass'),
+            land: () => p('oj-land'),
+            splash: () => p('oj-splash'),
+            right: () => p('right'),
+            wrong: () => p('wrong'),
+            hit: () => p('oj-hit'),
+            win: () => p('win'),
+            lose: () => p('lose'),
+            crumble: () => p('oj-crumble'),
+            whoosh: () => p('oj-whoosh', { volume: 0.7 }),
+            tick: () => p('tick', { volume: 0.5 })
         };
     })();
 

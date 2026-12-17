@@ -1,0 +1,5 @@
+pick, right, wrong, lose, hint, chime: Kenney «Interface Sounds» (kenney.nl), CC0 1.0
+win: «Fanfare» from BB Retail Therapy Sample Pack, CC0 1.0
+alarm: «alarm_01» from 30 CC0 SFX Loops, CC0 1.0
+tick, winner: original site files
+oj-*: 100 CC0 SFX, 75 CC0 Breaking/Falling/Hit SFX, Kenney Impact/Interface Sounds, Micro Pack Organic Wooshes, all CC0 1.0

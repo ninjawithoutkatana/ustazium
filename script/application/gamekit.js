@@ -46,31 +46,14 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
     };
 
-    let ctx = null;
     const sound = { on: true };
-    const tone = (freq, start, dur, type, vol) => {
-        if (!sound.on) return;
-        try {
-            ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-            if (ctx.state === 'suspended') ctx.resume();
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = type || 'sine';
-            o.frequency.value = freq;
-            const t = ctx.currentTime + start;
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-            o.connect(g).connect(ctx.destination);
-            o.start(t);
-            o.stop(t + dur + 0.05);
-        } catch { }
-    };
+    const play = (name, opt) => { if (sound.on && window.UstaziumSFX) window.UstaziumSFX.play(name, opt); };
     const sfx = {
-        pick: () => tone(520, 0, 0.09, 'triangle'),
-        right: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.22, 'triangle', 0.14)),
-        wrong: () => { tone(196, 0, 0.35, 'sawtooth', 0.1); tone(147, 0.22, 0.5, 'sawtooth', 0.1); },
-        tick: () => tone(880, 0, 0.05, 'square', 0.05),
-        end: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.13, 0.3, 'triangle', 0.14))
+        pick: () => play('pick'),
+        right: () => play('right'),
+        wrong: () => play('wrong'),
+        tick: () => play('tick', { volume: 0.5 }),
+        end: () => play('win')
     };
 
     const modal = (title, build, opts) => {

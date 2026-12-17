@@ -134,7 +134,7 @@ reg("namepicker", {
             let n = 0;
             const tick = () => {
                 n++;
-                if (n > 22) { out.textContent = win; out.style.color = "#e5254d"; if (d.remove) d.used.push(win); c.save(); upd(); busy = false; BB.beep(660, 0.25); return; }
+                if (n > 22) { out.textContent = win; out.style.color = "#e5254d"; if (d.remove) d.used.push(win); c.save(); upd(); busy = false; BB.sfx("chime"); return; }
                 out.textContent = names[BB.rnd(0, names.length - 1)];
                 c.timeout(tick, 50 + n * 9);
             };

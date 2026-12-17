@@ -89,7 +89,7 @@ reg("letterpick", {
                 k++;
                 const v = A[BB.rnd(0, A.length - 1)];
                 out.textContent = v;
-                if (k > 14) { d.hist.push(v); if (d.hist.length > 12) d.hist.shift(); hist.textContent = d.hist.join(" "); c.save(); busy = false; BB.beep(520, 0.1); return; }
+                if (k > 14) { d.hist.push(v); if (d.hist.length > 12) d.hist.shift(); hist.textContent = d.hist.join(" "); c.save(); busy = false; BB.sfx("pick"); return; }
                 c.timeout(tick, 40 + k * 8);
             };
             tick();
@@ -216,8 +216,8 @@ reg("matching", {
                 if (e.disabled) return;
                 if (side === 0) { if (sel) sel.e.style.background = "#fff"; sel = { x, e }; e.style.background = "#ffd93d"; return; }
                 if (!sel) return;
-                if (sel.x.i === x.i) { sel.e.style.background = e.style.background = "#7ed957"; sel.e.disabled = e.disabled = true; found++; sel = null; info.textContent = found + " / " + ps.length; BB.beep(660, 0.08); }
-                else { e.style.background = "#ff6b9d"; const o = e; c.timeout(() => { if (!o.disabled) o.style.background = "#fff"; }, 400); BB.beep(200, 0.1); }
+                if (sel.x.i === x.i) { sel.e.style.background = e.style.background = "#7ed957"; sel.e.disabled = e.disabled = true; found++; sel = null; info.textContent = found + " / " + ps.length; BB.sfx("right"); }
+                else { e.style.background = "#ff6b9d"; const o = e; c.timeout(() => { if (!o.disabled) o.style.background = "#fff"; }, 400); BB.sfx("wrong"); }
             });
             return e;
         };

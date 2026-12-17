@@ -227,3 +227,4 @@
 }
 .ws-types>*{min-width:0}
 @media (max-width:420px){.ws-types{grid-template-columns:1fr}}
+.ws-design,.ws-design em,.ws-design span{font-family:"Nunito",sans-serif}

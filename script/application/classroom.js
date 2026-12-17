@@ -198,23 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let highestZ = 100;
     let widgetCounter = 0;
 
-    let sharedAudioCtx = null;
-    async function getAudioContext() {
-        try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return null;
-            if (!sharedAudioCtx) {
-                sharedAudioCtx = new AudioCtx();
-            }
-            if (sharedAudioCtx.state === 'suspended') {
-                await sharedAudioCtx.resume();
-            }
-            return sharedAudioCtx;
-        } catch (e) {
-            return null;
-        }
-    }
-
     const STORAGE_KEY = 'ustazium_board_students_v1';
     const defaultStudents = [];
 
@@ -335,33 +318,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2600);
     }
 
-    async function playBeep(freq = 880, duration = 0.22, type = 'sine') {
-        const ctx = await getAudioContext();
-        if (!ctx) return;
-        try {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, ctx.currentTime);
-            gain.gain.setValueAtTime(0.16, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.onended = () => {
-                try {
-                    osc.disconnect();
-                    gain.disconnect();
-                } catch (err) {}
-            };
-            osc.start();
-            osc.stop(ctx.currentTime + duration);
-        } catch (e) {}
-    }
-
-    async function playChime() {
-        await playBeep(523.25, 0.2, 'sine');
-        setTimeout(() => playBeep(659.25, 0.2, 'sine'), 150);
-        setTimeout(() => playBeep(783.99, 0.45, 'sine'), 300);
+    function playSfx(name, opt) {
+        if (window.UstaziumSFX) window.UstaziumSFX.play(name, opt);
     }
 
     btnNativeFullscreen.addEventListener('click', () => {
@@ -702,14 +660,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         let ticks = 0;
                         const interval = setInterval(() => {
                             resultEl.textContent = allNames[Math.floor(Math.random() * allNames.length)];
-                            playBeep(440 + ticks * 25, 0.04);
+                            playSfx('tick', { volume: 0.5 });
                             ticks++;
                             if (ticks > 14) {
                                 clearInterval(interval);
                                 const winner = pool[Math.floor(Math.random() * pool.length)];
                                 resultEl.innerHTML = `<span class="text-amber-600"><i class="fas fa-trophy mr-1"></i>${esc(winner)}</span>`;
                                 pickedSet.add(winner);
-                                playChime();
+                                playSfx('chime');
                                 celebrate();
                                 pickBtn.disabled = false;
                             }
@@ -790,13 +748,13 @@ document.addEventListener('DOMContentLoaded', () => {
                                     : 'dice-count-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
                             });
                             renderDice(true);
-                            playBeep(520, 0.08);
+                            playSfx('pick');
                         });
                     });
 
                     el.querySelector('.dice-roll-btn').addEventListener('click', () => {
                         renderDice(true);
-                        playBeep(600, 0.1, 'triangle');
+                        playSfx('pick');
                     });
                 }
             });
@@ -887,7 +845,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             statusEl.className = 'sound-status text-rose-600 font-bold';
                             if (useRealMic && Date.now() - lastAlertTime > 3000) {
                                 lastAlertTime = Date.now();
-                                playBeep(380, 0.25, 'triangle');
+                                playSfx('wrong');
                             }
                         } else {
                             statusEl.textContent = 'Қалыпты деңгей';
@@ -1151,7 +1109,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             display.style.background = m.soft;
                             display.style.border = `1px solid ${m.line}`;
                             display.innerHTML = view(m);
-                            playBeep(660, 0.12);
+                            playSfx('pick');
                         });
                     });
                 }
@@ -1210,7 +1168,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             b.className = `tl-bulb w-16 h-16 rounded-full ${states[color].active} transition-all duration-200`;
                             label.textContent = states[color].text;
                             label.className = states[color].cls;
-                            playBeep(color === 'red' ? 330 : color === 'yellow' ? 440 : 587, 0.14);
+                            playSfx('pick', { rate: color === 'red' ? 0.8 : color === 'yellow' ? 1 : 1.3 });
                         });
                     });
                 }
@@ -1293,7 +1251,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 updateUI();
                                 if (remaining <= 0) {
                                     stopTimer();
-                                    playChime();
+                                    playSfx('chime');
                                     showToast('Таймер уақыты аяқталды!');
                             celebrate();
                                 }
@@ -1619,7 +1577,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             btn.addEventListener('click', () => {
                                 state.votes[parseInt(btn.dataset.opt, 10)]++;
                                 render();
-                                playBeep(700, 0.08);
+                                playSfx('right');
                             });
                         });
                         root.querySelector('.poll-edit').addEventListener('click', () => { state.edit = true; render(); });
@@ -1677,7 +1635,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                             </div>
                         `).join('');
-                        playChime();
+                        playSfx('chime');
                     };
 
                     el.querySelector('.gm-generate').addEventListener('click', generateGroups);
@@ -2475,9 +2433,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const stop = () => { clearInterval(timer); timer = null; };
                     const finish = () => { stop(); view.classList.add('hidden'); edit.classList.remove('hidden'); };
                     const next = (auto) => {
-                        if (auto) playChime();
+                        if (auto) playSfx('chime');
                         idx++;
-                        if (idx >= stages.length) { showToast('Сабақ жоспары аяқталды!'); celebrate(); playChime(); finish(); return; }
+                        if (idx >= stages.length) { showToast('Сабақ жоспары аяқталды!'); celebrate(); playSfx('chime'); finish(); return; }
                         left = stages[idx].sec; showToast(`Келесі кезең: ${stages[idx].name}`); draw();
                     };
                     el.querySelector('.lp-start').addEventListener('click', () => {

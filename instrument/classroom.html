@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
-    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=opt3">
+    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=opt6">
     <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=opt1">
     <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
     <script src="/script/cleanurl.js?v=1"></script>
@@ -71,11 +71,10 @@
 
         <div class="fixed top-3.5 left-3.5 z-[8500] flex items-center gap-2">
             <a href="/fragment/instrument.html" title="Артқа қайту" aria-label="Артқа қайту" class="cs-brand cs-brand-icon flex items-center px-3 py-1.5">
-                <img class="w-6 h-6 rounded-lg object-contain" src="/visual/icon/icon_ustazium.svg" alt="Ustazium"
-                     onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2256%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2222%22>U</text></svg>';">
+                <i class="fas fa-arrow-left"></i>
             </a>
             <button type="button" id="btnAbout" class="cs-brand flex items-center gap-2.5 px-3 py-1.5" aria-haspopup="dialog">
-                <span class="cs-brand-name">Ustazium Classroom</span><i class="fas fa-circle-info cs-info-ico"></i>
+                <img src="/visual/icon/icon_classroom.svg" alt="" width="24" height="24"><span class="cs-brand-name">Ustazium Classroom</span><i class="fas fa-circle-info cs-info-ico"></i>
             </button>
         </div>
 
@@ -230,7 +229,8 @@
             </div>
             <div class="cs-about-main">
                 <button type="button" class="cs-about-x" id="csAboutClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button>
-                <h2 id="csAboutTitle">Ustazium Classroom</h2>
+                <div class="ab-head"><img class="ab-ico" src="/visual/icon/icon_classroom.svg" alt="" width="60" height="60"><div class="ab-tt"><h2 id="csAboutTitle">Ustazium Classroom</h2>
+<p class="cs-about-id">APPLICATION?UstaziumClassroom/v1.8(#ustazium9.4.4)/ID:app19_</p></div></div>
                 <div class="cs-about-rate">
                     <p class="summary_title">Қолданбаны бағалаңыз</p>
                     <div class="block" data-id="app19_">
@@ -244,13 +244,14 @@
                         <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
                     </div>
                 </div>
-                <p class="cs-about-id">APPLICATION?UstaziumClassroom/v1.7(#ustazium9.4.4)/ID:app19_</p>
+                
             </div>
         </div>
     </div>
 
     <script src="/script/account.js?v=8"></script>
-    <script src="/script/application/classroom.js?v=5"></script>
+    <script src="/script/sfx.js"></script>
+    <script src="/script/application/classroom.js?v=6"></script>
     <script src="/script/rating.js"></script>
     <script>
         (function () {

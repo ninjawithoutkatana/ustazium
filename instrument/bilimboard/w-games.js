@@ -28,7 +28,7 @@ reg("dice", {
                 k++;
                 const vals = Array.from({ length: n }, () => BB.rnd(1, 6));
                 draw(vals);
-                if (k > 12) { d.vals = vals; c.save(); busy = false; BB.beep(520, 0.1); return; }
+                if (k > 12) { d.vals = vals; c.save(); busy = false; BB.sfx("pick"); return; }
                 c.timeout(tick, 40 + k * 12);
             };
             tick();
@@ -107,13 +107,13 @@ reg("wheel", {
                 const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
                 rot = start + (end - start) * e;
                 const seg = Math.floor(((((-rot - Math.PI / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI) * n);
-                if (seg !== lastTick) { lastTick = seg; if (k < 0.97) BB.beep(300 + (seg % 5) * 40, 0.04, "square"); }
+                if (seg !== lastTick) { lastTick = seg; if (k < 0.97) BB.sfx("tick", { volume: 0.5 }); }
                 draw();
                 if (k < 1) requestAnimationFrame(step);
                 else {
                     spin = false;
                     BB.t(res, "🎉 " + opts[win]);
-                    BB.beep(880, 0.4);
+                    BB.sfx("chime");
                     if (d.remove && opts.length > 1) { opts.splice(win, 1); d.opts = opts.join("\n"); c.save(); }
                 }
             };
@@ -143,7 +143,7 @@ reg("numgen", {
             const win = pool[BB.rnd(0, pool.length - 1)];
             busy = true;
             let k = 0;
-            const tick = () => { k++; if (k > 14) { out.textContent = win; d.hist.push(win); if (d.hist.length > 200) d.hist.shift(); hist.textContent = d.hist.slice(-12).join(", "); c.save(); busy = false; BB.beep(700, 0.15); return; } out.textContent = BB.rnd(lo, hi); c.timeout(tick, 40 + k * 10); };
+            const tick = () => { k++; if (k > 14) { out.textContent = win; d.hist.push(win); if (d.hist.length > 200) d.hist.shift(); hist.textContent = d.hist.slice(-12).join(", "); c.save(); busy = false; BB.sfx("right"); return; } out.textContent = BB.rnd(lo, hi); c.timeout(tick, 40 + k * 10); };
             tick();
         }), btn("Нөлдеу", "sm", () => { d.hist = []; c.save(); c.refresh(); })));
     }
@@ -173,7 +173,7 @@ reg("memory", {
                     moves++;
                     lock = true;
                     const [a, b] = open;
-                    if (a.k === b.k) { a.done = b.done = true; a.el.style.background = b.el.style.background = "#7ed957"; found++; open = []; lock = false; BB.beep(660, 0.12); if (found === pairs.length) { BB.alarm(); } }
+                    if (a.k === b.k) { a.done = b.done = true; a.el.style.background = b.el.style.background = "#7ed957"; found++; open = []; lock = false; BB.sfx("right"); if (found === pairs.length) { BB.alarm(); } }
                     else c.timeout(() => { [a, b].forEach((x) => { x.el.textContent = "?"; x.el.style.background = "#9b5de5"; x.el.style.color = "#fff"; }); open = []; lock = false; }, 900);
                 }
                 BB.t(info, "Қадам: " + moves + "   Табылды: " + found + "/" + pairs.length + (found === pairs.length ? "  🎉" : ""));
@@ -206,7 +206,7 @@ reg("bingo", {
             d.called.push(w);
             cur.textContent = w;
             cells[w].style.background = "#ffd93d";
-            BB.beep(600, 0.12);
+            BB.sfx("pick");
             c.save();
         }), btn("Қайта бастау", "sm", () => { d.called = []; c.save(); c.refresh(); })));
     }
@@ -247,7 +247,7 @@ reg("quiz", {
                 const b = h("button", { type: "button", class: "bw-btn", style: "font-size:22px;background:" + COL[k], onclick: () => {
                     if (done) return;
                     done = true;
-                    if (k === q.a) { score++; b.style.background = "#7ed957"; BB.beep(740, 0.2); } else { b.style.background = "#e5254d"; b.style.color = "#fff"; g.children[q.a].style.background = "#7ed957"; BB.beep(200, 0.3, "sawtooth"); }
+                    if (k === q.a) { score++; b.style.background = "#7ed957"; BB.sfx("right"); } else { b.style.background = "#e5254d"; b.style.color = "#fff"; g.children[q.a].style.background = "#7ed957"; BB.sfx("wrong"); }
                 } }, String.fromCharCode(65 + k) + ". " + t);
                 g.append(b);
             });
@@ -321,7 +321,7 @@ reg("sort", {
                         const right = Number(z.dataset.zone) === it.g;
                         el.style.background = right ? "#7ed957" : "#ff6b9d";
                         el.style.cursor = "default";
-                        if (right) { z.append(el); el.style.pointerEvents = "none"; ok++; BB.beep(700, 0.12); } else { bad++; BB.beep(200, 0.25, "sawtooth"); c.timeout(() => { el.style.background = "#fff"; }, 700); }
+                        if (right) { z.append(el); el.style.pointerEvents = "none"; ok++; BB.sfx("right"); } else { bad++; BB.sfx("wrong"); c.timeout(() => { el.style.background = "#fff"; }, 700); }
                         BB.t(score, "✓ " + ok + "   ✗ " + bad + (ok === items.length ? "  🎉" : ""));
                     }
                 };
@@ -375,7 +375,7 @@ reg("hangman", {
             else msg.textContent = c.d.hint ? "Көмек: " + c.d.hint : "";
             kb.querySelectorAll("button").forEach((b) => { b.disabled = won || wrong >= MAX || guessed.has(b.dataset.l); });
         };
-        letters.forEach((l) => kb.append(h("button", { type: "button", class: "bw-btn sm", "data-l": l, style: "padding:2px 8px;min-width:30px", onclick: () => { guessed.add(l); if (!word.includes(l)) { wrong++; BB.beep(220, 0.2, "sawtooth"); } else BB.beep(700, 0.1); paint(); } }, l)));
+        letters.forEach((l) => kb.append(h("button", { type: "button", class: "bw-btn sm", "data-l": l, style: "padding:2px 8px;min-width:30px", onclick: () => { guessed.add(l); if (!word.includes(l)) { wrong++; BB.sfx("wrong"); } else BB.sfx("right"); paint(); } }, l)));
         BB.box(c, "🤖 Роботты құтқар", "#4cc9f0", h("div", { style: "flex:1;display:flex;gap:10px;min-height:0" }, svg, h("div", { style: "flex:1.2;display:flex;flex-direction:column;justify-content:center;gap:10px" }, wd, msg)), kb);
         paint();
     }
