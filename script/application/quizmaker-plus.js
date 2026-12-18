@@ -253,8 +253,14 @@
             b2.addEventListener('click', () => { location.href = teacherLink(m.code, m.key); });
             const b3 = el('button', 'danger small', '×');
             b3.type = 'button';
-            b3.title = 'Тізімнен алып тастау';
-            b3.addEventListener('click', () => { const l = lsGet(K.mine, []); l.splice(i, 1); lsSet(K.mine, l); renderMine(); });
+            b3.title = 'Жою';
+            b3.addEventListener('click', async () => {
+                if (!confirm('Тестті жойсаңыз, оқушы сілтемесі мен нәтижелер де жойылады. Жою керек пе?')) return;
+                b3.disabled = true;
+                try { await api('/delete', { code: m.code, key: m.key }); }
+                catch (e) { if (e.status !== 404) { b3.disabled = false; setStatus('classStatus', 'Жою мүмкін болмады. Кейінірек қайталаңыз.', 'bad'); return; } }
+                const l = lsGet(K.mine, []).filter(x => x.code !== m.code); lsSet(K.mine, l); renderMine();
+            });
             btns.append(b1, b2, b3);
             row.append(info, btns);
             box.append(row);
@@ -374,7 +380,7 @@
             p.append(label, input, go, st);
             input.focus();
         } catch (e) {
-            failPanel('Викторина табылмады', e.status === 404 ? 'Код дұрыс емес немесе мерзімі өтіп кеткен.' : 'Сервермен байланыс жоқ. Кейінірек қайталаңыз.');
+            failPanel('Викторина табылмады', e.status === 404 ? 'Код дұрыс емес, тест жойылған немесе мерзімі өтіп кеткен.' : 'Сервермен байланыс жоқ. Кейінірек қайталаңыз.');
         }
     };
 
@@ -415,7 +421,7 @@
         $('tvCode').textContent = T.code;
         const stats = $('tvStats');
         stats.replaceChildren();
-        [[rows.length, 'қатысушы'], [playing.length, 'шешіп жатыр'], [done.length, 'аяқтады'], [done.length ? avg + '%' : '–', 'орташа'], [done.length ? best + '%' : '–', 'үздік']].forEach(([v, l]) => {
+        [[rows.length, 'қатысушы'], [playing.length, 'орындап жатыр'], [done.length, 'аяқтады'], [done.length ? avg + '%' : '–', 'орташа'], [done.length ? best + '%' : '–', 'үздік']].forEach(([v, l]) => {
             const box = el('div', 'qz-stat');
             box.append(el('b', '', String(v)), el('small', '', l));
             stats.append(box);
@@ -428,10 +434,10 @@
             const fresh = !T.seen.has(r.id + r.s);
             if (fresh && T.seen.size) tr.className = 'qz-new';
             T.seen.add(r.id + r.s);
-            const c0 = el('td', '', r.s === 'f' ? String(i + 1) : '·');
+            const c0 = el('td', '', String(i + 1));
             const c1 = el('td', 'qz-name', r.n);
             const c2 = el('td', '');
-            const badge = el('span', 'qz-state ' + (r.s === 'f' ? 'ok' : r.stale ? 'off' : 'go'), r.s === 'f' ? 'Аяқтады' : r.stale ? 'Аяқтамады' : 'Шешуде');
+            const badge = el('span', 'qz-state ' + (r.s === 'f' ? 'ok' : r.stale ? 'off' : 'go'), r.s === 'f' ? 'Аяқтады' : r.stale ? 'Аяқтамады' : 'Орындауда');
             c2.append(badge);
             const c3 = el('td', '');
             if (r.s === 'f') {

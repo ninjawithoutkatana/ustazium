@@ -7,6 +7,7 @@
 - «Ustazium Pass» renamed to «Ustazium Access» everywhere; the access screen has a compact layout, a new design and a code field with a floating label.
 - Sign-in and sign-up page: same new logo, colored wave edge and key icon in the access code field.
 - Sign-up page: text no longer overflows, added a line on how to get an Access code.
+- Quiz Maker: deleting a class quiz now also removes the student link and results.
 - Access screen: «Access деген не?» button opens an info window.
 - Burger menu: sections that need Access are greyed out for guests and show a hint when tapped.
 - «Жоба туралы» texts now match the home page wording; answer cards in «Owl Jump» no longer jump on hover.
