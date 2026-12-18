@@ -179,7 +179,7 @@ html, body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 #classroomBoard .cs-brand-icon i{font-size:15px}
 
 #csAbout .cs-about{display:block;position:relative;padding-left:20px;background:#fff}
-#csAbout .cs-about::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;background:repeating-linear-gradient(180deg,#ff6b9d 0 28px,#ffd93d 28px 56px,#7ed957 56px 84px,#4cc9f0 84px 112px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y}
+#csAbout .cs-about::before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;background:linear-gradient(180deg,#ff6b9d,#ffd93d);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H13C19 7 19 21 13 28C7 35 7 49 13 56H0Z'/%3E%3C/svg%3E") 0 0/20px 56px repeat-y}
 #csAbout .cs-about-art{display:none}
 #csAbout .cs-about-main{padding:24px 28px 26px 22px;gap:18px}
 #csAbout .cs-about .ab-head{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:6px 16px;padding-right:56px;padding-bottom:16px;border-bottom:2px dashed #cfc8e6}
