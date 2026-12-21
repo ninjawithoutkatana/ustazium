@@ -8,7 +8,7 @@
 - Sign-in and sign-up page: same new logo, colored wave edge and key icon in the access code field.
 - Sign-up page: text no longer overflows, added a line on how to get an Access code.
 - New tool: «Сөйлем құрастыру» (word-order exercise).
-- Digital Instruments: sorting (popular, rating, A–Z), and a «Жаңа» badge.
+- Digital Instruments: sorting (popular, rating, alphabet), and a «Жаңа» badge.
 - Wavy side stripes now use a smooth pink-to-yellow gradient everywhere.
 - Quiz Maker: deleting a class quiz now also removes the student link and results.
 - Access screen: «Access деген не?» button opens an info window.
