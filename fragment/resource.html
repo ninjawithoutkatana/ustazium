@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
     <link rel="stylesheet" href="/stylesheet/content.css?v=opt1">
-    <link rel="stylesheet" href="/stylesheet/resource.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/resource.css?v=opt4">
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
     <title>Ustazium Resources</title>
     <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt3zz">
     <link rel="stylesheet" href="/stylesheet/extras.css?v=opt84">
     <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <link rel="stylesheet" href="/stylesheet/account.css?v=opt12z">
     <script src="/script/extras.js?v=c16"></script>
     <script src="/script/cleanurl.js?v=1"></script>
 </head>
@@ -60,98 +61,26 @@
             <a class="content_tohome_link" href="/fragment/content.html"><i class="fas fa-arrow-left"></i> Артқа</a>
             <h1 class="content_title">Ustazium Resources</h1>
             <p class="content_linktree">басты бетше / бөлімдер / <b>Ресурстар</b></p>
-            <h3 class="content_subtitle">Мұғалімге қажетті барлық құжаттардың жинақтама бетшесі. Негізінен осы бетшедегі ресурстардың басым бөлігі ағылшын тілі пәніне арналған жинақтама материалдары.</h3>
+            <h3 class="content_subtitle">Мұғалімге қажетті құжаттар жинағы: ағылшын тілі пәніне арналған презентациялар мен әдістемелік материалдар.</h3>
 
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_powerpoint.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(1).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><span><i class="fas fa-money-bill"></i> Ақылы</span> &nbsp; <i class="fas fa-clock"></i> 22.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>english presentation</i></p>
-                    <h4 class="resources_title">Animals & Degrees of Comparison</h4>
-                    <p class="resources_description">Жануарлар және Сын есімнің шырайлары</p>
+            <div class="rs-share">
+                <div class="rs-share-text">
+                    <b>Тәжірибеңізбен бөлісіңіз</b>
+                    <span>Презентацияңызды немесе сабақ жоспарыңызды қосыңыз: тексеруден кейін осы бетте көрінеді.</span>
                 </div>
-                <div class="resources_purchase">
-                    <label class="resources_link" for="open-dialog"><i class="fa-solid fa-cart-arrow-down"></i> Жүктеу</label>
-                </div>
+                <button type="button" class="ua-btn primary" id="addResourceBtn">Ресурс қосу</button>
             </div>
 
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_powerpoint.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(2).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><b><i class="fa-regular fa-thumbs-up"></i> Тегін</b> &nbsp; <i class="fas fa-clock"></i> 22.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>english presentation</i></p>
-                    <h4 class="resources_title">Flora and Fauna in Kazakhstan</h4>
-                    <p class="resources_description">Қазақстанның флора және фаунасы</p>
+            <div class="rs-bar">
+                <div class="rs-search">
+                    <i class="ui-ico" style="--ico:url(/visual/icon/ui/ui_search.svg)" aria-hidden="true"></i>
+                    <input type="search" id="rsSearch" placeholder="Ресурстан іздеу..." aria-label="Ресурстан іздеу">
                 </div>
-                <div class="resources_purchase">
-                    <a class="resources_link" href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/yFs81RR6Tm88Gw" rel="noreferrer"><i class="fas fa-download"></i> Жүктеу</a>
-                </div>
+                <span class="rs-count" id="rsCount"></span>
             </div>
 
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_powerpoint.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(3).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><b><i class="fa-regular fa-thumbs-up"></i> Тегін</b> &nbsp; <i class="fas fa-clock"></i> 23.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>english presentation</i></p>
-                    <h4 class="resources_title">Past Simple</h4>
-                    <p class="resources_description">Жай өткен шақ</p>
-                </div>
-                <div class="resources_purchase">
-                    <a class="resources_link" href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/IikccFFhinisJQ" rel="noreferrer"><i class="fas fa-download"></i> Жүктеу</a>
-                </div>
-            </div>
-
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_powerpoint.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(4).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><b><i class="fa-regular fa-thumbs-up"></i> Тегін</b> &nbsp; <i class="fas fa-clock"></i> 23.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>english presentation</i></p>
-                    <h4 class="resources_title">Have got: affirmative</h4>
-                    <p class="resources_description">Иелік ету, адамдар мен заттарға байланысты қолданылатын етістік</p>
-                </div>
-                <div class="resources_purchase">
-                    <a class="resources_link" href="https://getfile.dokpub.com/yandex/get/https://disk.yandex.com/i/YobyljIm-aKp8w" rel="noreferrer"><i class="fas fa-download"></i> Жүктеу</a>
-                </div>
-            </div>
-
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_powerpoint.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(5).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><span><i class="fas fa-money-bill"></i> Ақылы</span> &nbsp; <i class="fas fa-clock"></i> 23.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>english presentation</i></p>
-                    <h4 class="resources_title">Wh-questions</h4>
-                    <p class="resources_description">Арнайы сұраулар. Жиі қолданылатын сұраулы сөздер</p>
-                </div>
-                <div class="resources_purchase">
-                    <label class="resources_link" for="open-dialog"><i class="fa-solid fa-cart-arrow-down"></i> Жүктеу</label>
-                </div>
-            </div>
-
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_word.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(6).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><span><i class="fas fa-money-bill"></i> Ақылы</span> &nbsp; <i class="fas fa-clock"></i> 23.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>әдіс-тәсіл</i></p>
-                    <h4 class="resources_title">Әдіс-тәсілдер жинағы</h4>
-                    <p class="resources_description">Сабақта қолданылатын әдіс-тәсілдермен психологиялық тренингтер жинағы</p>
-                </div>
-                <div class="resources_purchase">
-                    <label class="resources_link" for="open-dialog"><i class="fa-solid fa-cart-arrow-down"></i> Жүктеу</label>
-                </div>
-            </div>
-
-            <div class="resources_container">
-                <img loading="lazy" decoding="async" class="resources_type" src="/visual/icon/icon_word.svg" alt="resources_type">
-                <img loading="lazy" decoding="async" class="resources_type_preview" src="/visual/preview/preview_resource(7).png" alt="resources_type_preview">
-                <div class="resources_list">
-                    <p class="resources_author"><span><i class="fas fa-money-bill"></i> Ақылы</span> &nbsp; <i class="fas fa-clock"></i> 23.01.2023 &nbsp; <i class="fas fa-hashtag"></i> <i>әдіс-тәсіл</i></p>
-                    <h4 class="resources_title">Әдіс-тәсілдер қоймасы</h4>
-                    <p class="resources_description">Оқытудағы жаңа әдіс-тәсілдер қоржыны</p>
-                </div>
-                <div class="resources_purchase">
-                    <label class="resources_link" for="open-dialog"><i class="fa-solid fa-cart-arrow-down"></i> Жүктеу</label>
-                </div>
-            </div>
+            <div class="rs-list" id="rsList"></div>
+            <div class="rs-more-wrap"><button type="button" class="ua-btn" id="rsMore" hidden>Тағы көрсету</button></div>
 
             <div class="purchase_container">
                 <input type="checkbox" id="open-dialog" class="dialog_toggle" />
@@ -168,6 +97,10 @@
                     </div>
                 </div>
             </div>
+
+            <script src="/script/account.js?v=8"></script>
+            <script src="/script/material-form.js?v=2"></script>
+            <script src="/script/resource.js?v=1"></script>
 
         </div>
     </section>
@@ -204,7 +137,7 @@
             </div>
 
             <div class="dev-footer_bottom">
-                <span class="dev-footer_version">v9.4.4 <i>(build#1226)</i></span>
+                <span class="dev-footer_version">v9.4.5 <i>(build#1226)</i></span>
                 <p class="dev-footer_copy">&copy;2023-2026 <a class="page_footnote_copy_link" href="/component/developer.html">ninjawithoutkatana</a> - <a class="page_footnote_copy_link" href="/index.html">«Ustazium»</a> -
                     Open-source educational
                     platform. This project is licensed under the <a class="page_footnote_copy_link" href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener noreferrer">GNU

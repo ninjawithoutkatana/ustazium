@@ -355,7 +355,7 @@
 		var dock = document.querySelector(".ustazium-dock");
 		if (dock) foot.appendChild(dock);
 		var verEl = document.querySelector(".dev-footer_version");
-		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.4 (build#1226)";
+		var ver = verEl ? verEl.textContent.replace(/\s+/g, " ").trim() : "v9.4.5 (build#1226)";
 		var code = "", expAt = 0, logged = false, who = "";
 		var info = document.createElement("div"); info.className = "u-burger-info";
 		var row = document.createElement("button"); row.type = "button"; row.className = "u-burger-who"; row.setAttribute("aria-expanded", "false");

@@ -225,7 +225,7 @@
         root.append(c);
     };
 
-    const matSub = m => [m.type, m.class, m.subject].filter(Boolean).join(' · ');
+    const matSub = m => [m.sec === 'resource' ? 'Ресурс' : 'Материал', m.type, m.class, m.subject].filter(Boolean).join(' · ');
 
     const materialsCard = () => {
         const c = card('Менің материалдарым', null, 'lime', 'book-open');
@@ -233,7 +233,7 @@
         const tx = el('div', 'share-text');
         const chips = el('div', 'share-chips');
         ['Бөлісу', 'Тәжірибе алмасу', 'Бірге дамыту'].forEach(t => chips.append(el('span', '', t)));
-        tx.append(el('span', 'share-badge', 'Бірге өсеміз'), el('h2', 'share-title', 'Тәжірибеңізбен бөлісіңіз'), el('p', 'share-desc', 'Дайындаған кітабыңызды, жұмыс дәптеріңізді, презентацияңызды немесе сабақ жоспарыңызды қосыңыз: әріптестеріңіз пайдаланады, сіз де олардың тәжірибесінен үйренесіз.'), chips, btn('Материал қосу', 'primary', () => A.addMaterial(load)));
+        tx.append(el('span', 'share-badge', 'Бірге өсеміз'), el('h2', 'share-title', 'Тәжірибеңізбен бөлісіңіз'), el('p', 'share-desc', 'Дайындаған кітабыңызды, жұмыс дәптеріңізді, презентацияңызды немесе сабақ жоспарыңызды қосыңыз: әріптестеріңіз пайдаланады, сіз де олардың тәжірибесінен үйренесіз.'), chips, btn('Материал қосу', 'primary', () => A.addMaterial(load)), btn('Ресурс қосу', 'primary', () => A.addMaterial(load, 'resource')));
         const art = el('div', 'share-art');
         art.append(el('i'), el('i'), el('i'));
         ban.append(tx, art);
@@ -244,7 +244,7 @@
             list.innerHTML = '';
             try {
                 const res = await A.api('/materials/mine');
-                if (!res.items.length) list.append(el('p', 'ua-empty', 'Материал әлі қосылған жоқ. Қосқан материалыңыз тексеруден өткен соң Ustazium Materials бетінде көрінеді.'));
+                if (!res.items.length) list.append(el('p', 'ua-empty', 'Әлі ештеңе қосылған жоқ. Қосқаныңыз тексеруден өткен соң Materials немесе Resources бетінде көрінеді.'));
                 res.items.forEach(m => {
                     const it = el('div', 'ua-item');
                     const main = el('div', 'ua-item-main');

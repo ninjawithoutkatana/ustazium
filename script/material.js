@@ -282,7 +282,7 @@ const init = async () => {
     renderRows();
     let remote = [];
     if (A) {
-        try { remote = (await A.api('/materials')).items.map(fromRemote); } catch { }
+        try { remote = (await A.api('/materials')).items.filter(m => m.sec !== 'resource').map(fromRemote); } catch { }
     }
     materials.unshift(...remote);
     loadTable();

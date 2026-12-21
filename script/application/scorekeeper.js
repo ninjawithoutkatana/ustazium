@@ -1,4 +1,4 @@
-//APPLICATION?Ustaziumscorekeeper/v1.1(#ustazium9.4.4)
+//APPLICATION?Ustaziumscorekeeper/v1.1(#ustazium9.4.5)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let taskSeq = 0, playerSeq = 0;
 let time = 0,

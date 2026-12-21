@@ -27,27 +27,30 @@
         return i;
     };
 
-    A.addMaterial = onDone => {
+    const RES_TYPES = ['Презентация', 'Сабақ жоспары', 'Жұмыс парағы', 'Басқа'];
+
+    A.addMaterial = (onDone, sec) => {
         if (!A.requireLogin()) return;
-        modal('Материал қосу', ({ body, close }) => {
+        const isRes = sec === 'resource';
+        modal(isRes ? 'Ресурс қосу' : 'Материал қосу', ({ body, close }) => {
             const title = input('text', 'Мысалы: 6 сынып, Present Simple тапсырмалары', 120);
             const link = input('url', 'https://drive.google.com/...', 500);
-            const subject = input('text', 'Мысалы: Ағылшын тілі', 40);
-            const type = select(MAT.types, 'Жұмыс парағы');
+            const subject = input('text', isRes ? 'Мысалы: english presentation' : 'Мысалы: Ағылшын тілі', 40);
+            const type = isRes ? select(RES_TYPES, 'Презентация') : select(MAT.types, 'Жұмыс парағы');
             const cls = select(MAT.classes);
             const format = select(MAT.formats, 'PDF');
             const author = input('text', 'Бос қалдырсаңыз, сіздің атыңыз жазылады', 80);
             const desc = el('textarea', 'ua-input');
             desc.rows = 3;
             desc.maxLength = 300;
-            desc.placeholder = 'Қысқаша: материал не туралы';
+            desc.placeholder = isRes ? 'Қысқаша: ресурс не туралы' : 'Қысқаша: материал не туралы';
             const err = el('p', 'ua-error');
             err.hidden = true;
             const row = el('div', 'ua-row2');
             row.append(field('Түрі', type), field('Сынып', cls));
             const row2 = el('div', 'ua-row2');
-            row2.append(field('Пән', subject), field('Формат', format));
-            const hint = el('p', 'ua-hint', 'Файлды Google Drive, Mega немесе басқа орынға жүктеп, ашық сілтемесін қойыңыз. Материал тексерілгеннен кейін жалпы бетте көрінеді.');
+            row2.append(field(isRes ? 'Тақырып' : 'Пән', subject), field('Формат', format));
+            const hint = el('p', 'ua-hint', 'Файлды Google Drive, Mega немесе басқа орынға жүктеп, ашық сілтемесін қойыңыз. ' + (isRes ? 'Ресурс' : 'Материал') + ' тексерілгеннен кейін жалпы бетте көрінеді.');
             const send = el('button', 'ua-btn primary', 'Жіберу');
             send.type = 'button';
             send.addEventListener('click', async () => {
@@ -58,12 +61,12 @@
                 try {
                     const res = await A.api('/materials', 'POST', {
                         title: title.value, link: link.value, subject: subject.value, type: type.value,
-                        class: cls.value, format: format.value, author: author.value, desc: desc.value
+                        class: cls.value, format: format.value, author: author.value, desc: desc.value, sec: isRes ? 'resource' : 'material'
                     });
                     close();
                     if (onDone) onDone(res.item);
                 } catch (e) {
-                    err.textContent = e.code === 'too many' ? 'Күніне 10 материалға дейін қосуға болады.' : e.code === 'network' ? 'Серверге қосылу мүмкін емес.' : 'Жіберу мүмкін болмады. Деректерді тексеріңіз.';
+                    err.textContent = e.code === 'too many' ? 'Күніне 10 жазбаға дейін қосуға болады.' : e.code === 'network' ? 'Серверге қосылу мүмкін емес.' : 'Жіберу мүмкін болмады. Деректерді тексеріңіз.';
                     err.hidden = false;
                     send.disabled = false;
                 }

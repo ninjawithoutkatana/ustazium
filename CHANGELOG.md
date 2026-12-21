@@ -1,27 +1,20 @@
+## v9.4.5 (build#1226)
+
+- «Бөлімдер» page redesigned: compact cards, Digital Instruments and Lessons side by side.
+- «Ustazium Resources»: compact list with search; teachers can add their own resources, shown after moderation.
+
 ## v9.4.4 (build#1226)
 
-- New «Lessons» banner in the same style as other sections; «Lessons» now described as general lessons.
-- Site map rewritten: all pages and tools, clear names, tidy layout.
-- Home page: «Бастау» button for guests; signed-in users get «Бөлімдерге өту» and «Жеке кабинет».
-- New header design on all tool pages.
-- «Ustazium Pass» renamed to «Ustazium Access» everywhere; the access screen has a compact layout, a new design and a code field with a floating label.
-- Sign-in and sign-up page: same new logo, colored wave edge and key icon in the access code field.
-- Sign-up page: text no longer overflows, added a line on how to get an Access code.
 - New tool: «Сөйлем құрастыру» (word-order exercise).
-- Digital Instruments: sorting (popular, rating, alphabet), and a «Жаңа» badge.
-- Wavy side stripes now use a smooth pink-to-yellow gradient everywhere.
-- Quiz Maker: deleting a class quiz now also removes the student link and results.
-- Access screen: «Access деген не?» button opens an info window.
-- Burger menu: sections that need Access are greyed out for guests and show a hint when tapped.
-- «Жоба туралы» texts now match the home page wording; answer cards in «Owl Jump» no longer jump on hover.
-- «Ustazium Classroom» and «Ustazium BilimBoard»: info dialog in the new tool header style; top bars of both are now identical.
-- Tool and game sounds now use real recorded audio instead of synthesized beeps.
-- Side menu: new tile design, item animations removed.
-- Unified application ID labels in all tools.
-- Mobile fixes: «OiQor» suggestions and bottom buttons, «Ustazium Classroom» widgets fit the screen, «Жұмыс парағы» layout, tool info lists.
-- Optimization: images, previews and icons are re-compressed, the site is about half the size (23 MB → 12 MB) with the same look.
-- Fixed empty image placeholders on the material, specification and several game pages.
-- Tool versions: «Бос орындарды толтыру» v1.3, «Топқа сұрыптау» v1.2, «Сурет генераторы» v3.1, «Жұптастыру» v2.3, «Өрісті ашу» v1.2, «Тест құрастыру» v1.9.
+- Digital Instruments: sorting (popular, rating, alphabet) and a «Жаңа» badge.
+- New «Lessons» banner; site map rewritten with all pages and tools.
+- «Ustazium Pass» renamed to «Ustazium Access»; new access screen with an «Access деген не?» info window.
+- New sign-in and sign-up page design; home page buttons for guests and signed-in users.
+- Burger menu: sections that need Access are greyed out for guests; new tile design.
+- Quiz Maker: deleting a class quiz also removes the student link and results.
+- New header on all tool pages; «Ustazium Classroom» and «Ustazium BilimBoard» top bars are identical.
+- Tools and games use real recorded sounds.
+- Mobile fixes in several tools; images re-compressed, the site is about half the size.
 
 ## v9.4.3 (build#1226)
 - New tool «Ustazium BilimBoard» in «Digital Instruments» under the new «Интерактивті тақта» category, listed before «Ustazium Classroom»: an interactive whiteboard lesson builder with slides, 67 widgets, classes and lessons linked to the account, and a rating dialog.
