@@ -1,3 +1,1 @@
-.remotebutton{background-color:#e3e3e3;transition:0.3s;font-family:inherit;font-size:14px;font-weight:bold;border:none;border-radius:6px}
-.remotebutton:disabled{cursor:not-allowed}
-.remotebutton:hover:enabled{background-color:black;color:white;cursor:pointer}
+.remotebutton{padding:7px 14px;font-family:inherit;font-size:14px;font-weight:900;color:#1f1b3d;background-color:#ffd93d;border:3px solid #1f1b3d;border-radius:12px;box-shadow:3px 3px #1f1b3d;cursor:pointer}

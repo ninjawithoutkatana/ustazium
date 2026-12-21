@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" fill="none">
-    <defs>
-        <linearGradient id="millionGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F59E0B"/>
-            <stop offset="100%" stop-color="#DC2626"/>
-        </linearGradient>
-    </defs>
-    <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#millionGrad)"/>
-    <rect x="14" y="40" width="10" height="10" rx="2.5" fill="#FFFFFF" fill-opacity="0.55"/>
-    <rect x="27" y="30" width="10" height="20" rx="2.5" fill="#FFFFFF" fill-opacity="0.8"/>
-    <rect x="40" y="18" width="10" height="32" rx="2.5" fill="#FFFFFF"/>
-    <path d="M45 8.5l1.7 3.4 3.8.5-2.8 2.6.7 3.7-3.4-1.8-3.4 1.8.7-3.7-2.8-2.6 3.8-.5z" fill="#FDE047"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" viewBox="0 0 64 64"><defs><linearGradient id="millionGrad" x1="6" x2="58" y1="6" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs><rect width="56" height="56" x="4" y="4" fill="url(#millionGrad)" rx="18"/><rect width="10" height="10" x="14" y="40" fill="#fff" fill-opacity=".55" rx="2.5"/><rect width="10" height="20" x="27" y="30" fill="#fff" fill-opacity=".8" rx="2.5"/><rect width="10" height="32" x="40" y="18" fill="#fff" rx="2.5"/><path fill="#fde047" d="m45 8.5 1.7 3.4 3.8.5-2.8 2.6.7 3.7-3.4-1.8-3.4 1.8.7-3.7-2.8-2.6 3.8-.5z"/></svg>

@@ -8,20 +8,18 @@
     <meta name="referrer" content="no-referrer" />
 
 
-    <script src="/script/loader.js?v=6"></script>
-    <script src="/script/gate.js?v=39"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
-    <link rel="stylesheet" href="/stylesheet/content.css?v=opt1">
-    <link rel="stylesheet" href="/stylesheet/table.css?v=opt1">
-    <link rel="stylesheet" href="/stylesheet/resource.css?v=opt1">
-    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
+    <script src="/script/loader.js?v=953"></script>
+    <script src="/script/gate.js?v=953"></script>
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/content.css?v=953">
+        <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
     <title>Ustazium Materials</title>
-    <meta name="description" content="Ustazium Materials — мұғалімдер бөлісетін оқу материалдарының ашық қоры.">
+    <meta name="description" content="Ustazium Materials — кітаптар, презентациялар, сабақ жоспарлары және әдістемелік материалдар.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ustazium">
     <meta property="og:title" content="Ustazium Materials">
-    <meta property="og:description" content="Ustazium Materials — мұғалімдер бөлісетін оқу материалдарының ашық қоры.">
+    <meta property="og:description" content="Ustazium Materials — кітаптар, презентациялар, сабақ жоспарлары және әдістемелік материалдар.">
     <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
     <meta property="og:url" content="https://ustazium.kz/fragment/material.html">
     <meta name="twitter:card" content="summary">
@@ -29,12 +27,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt3zz">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt85">
-    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
-    <link rel="stylesheet" href="/stylesheet/account.css?v=opt12z">
-    <script src="/script/extras.js?v=c16"></script>
-    <script src="/script/cleanurl.js?v=1"></script>
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/account.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/material.css?v=953">
+    <script src="/script/extras.js?v=953"></script>
+    <script src="/script/cleanurl.js?v=953"></script>
 </head>
 
 <body>
@@ -62,77 +61,39 @@
             <a class="content_tohome_link" href="/fragment/content.html"><i class="fas fa-arrow-left"></i> Артқа</a>
             <h1 class="content_title">Ustazium Materials</h1>
             <p class="content_linktree">басты бетше / бөлімдер / <b>Материалдар</b></p>
-            <h3 class="content_subtitle">Мұғалімдер бөлісетін оқу материалдарының ашық қоры: кітаптар, жұмыс дәптерлері, презентациялар, сабақ жоспарлары, тапсырмалар.</h3>
+            <h3 class="content_subtitle">Кітаптар, презентациялар, сабақ жоспарлары және әдістемелік материалдар.</h3>
 
-            <div class="share-banner">
-                <div class="share-text">
-                    <span class="share-badge">Бірге өсеміз</span>
-                    <h2 class="share-title">Тәжірибеңізбен бөлісіңіз</h2>
-                    <p class="share-desc">Дайындаған кітабыңызды, жұмыс дәптеріңізді, презентацияңызды немесе сабақ жоспарыңызды қосыңыз: әріптестеріңіз пайдаланады, сіз де олардың тәжірибесінен үйренесіз.</p>
-                    <div class="share-chips"><span>Бөлісу</span><span>Тәжірибе алмасу</span><span>Бірге дамыту</span></div>
-                    <button type="button" class="ua-btn primary" id="addMaterialBtn">Материал қосу</button>
+            <div class="mt-share">
+                <div class="mt-share-text">
+                    <b>Тәжірибеңізбен бөлісіңіз</b>
+                    <span>Материалыңызды қосыңыз: тексеруден кейін осы бетте көрінеді.</span>
                 </div>
-                <div class="share-art" aria-hidden="true"><i></i><i></i><i></i></div>
+                <button type="button" class="ua-btn primary" id="mtAdd">Материал қосу</button>
             </div>
 
-            <main class="table">
-                <section class="table_header">
-                    <div class="table_title">
-                        <p class="table_name">Материалдар тізбегі</p>
-                        <p class="table_details"><i class="fa-solid fa-circle-info"></i> Жүктеу үшін жолақты басыңыз</p>
-                    </div>
-                    <div class="input-group">
-                        <input type="search" placeholder="Тізбектен іздеу...">
-                        <img loading="lazy" decoding="async" src="/visual/icon/icon_search.svg" alt="search_icon">
-                    </div>
-                </section>
-
-                <section class="table_body">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th><span class="icon-arrow"><i class="fa-solid fa-arrow-up"></i></span>Атауы</th>
-                                <th><span class="icon-arrow"><i class="fa-solid fa-arrow-up"></i></span>Түрі</th>
-                                <th><span class="icon-arrow"><i class="fa-solid fa-arrow-up"></i></span>Сынып</th>
-                                <th><span class="icon-arrow"><i class="fa-solid fa-arrow-up"></i></span>Пән</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                        </tbody>
-
-                    </table>
-                </section>
-
-                <div id="pagination" class="pagination-controls"></div>
-            </main>
-
-
-            <div class="material_container">
-                <input type="checkbox" id="open-dialog" class="dialog_toggle" />
-                <label class="dialog_backstage" for="open-dialog"></label>
-                <div class="dialog">
-                    <label class="dialog_close" for="open-dialog"></label>
-                    <div class="dialog_content">
-                        <h1 class="dialog_title"></h1>
-                        <div class="dialog_home">
-                            <img loading="lazy" decoding="async" class="material_preview" alt="material_preview" />
-                            <div class="material_details_list">
-                                <p class="dialog_description"><i class="fa-solid fa-circle-info"></i> <b>Анықтама</b></p>
-                                <div class="material_tags"><span class="status green"></span><span class="status blue"></span></div>
-                                <p class="dialog_description"></p>
-                                <p class="dialog_description format_line"><b>Формат:</b><img loading="lazy" decoding="async" class="format_icon" alt="format_icon" /><span class="format_text"></span></p>
-                                <p class="dialog_description"><b>Автор:</b> <span class="author"></span><br><b class="publisher_label">Баспа:</b> <span class="publisher"></span></p>
-                                <a class="dialog_link" href="#" target="_blank" rel="noopener noreferrer">Жүктеу <i class="fas fa-download"></i></a>
-                            </div>
-                        </div>
-                    </div>
+            <div class="mt-bar">
+                <div class="mt-search">
+                    <i class="ui-ico" style="--ico:url(/visual/icon/ui/ui_search.svg)" aria-hidden="true"></i>
+                    <input type="search" id="mtSearch" placeholder="Материалды іздеу..." aria-label="Материалды іздеу">
                 </div>
+                <select id="mtClass" class="mt-select" aria-label="Сынып"><option value="">Барлық сынып</option></select>
+                <select id="mtType" class="mt-select" aria-label="Түрі"><option value="">Барлық түрі</option></select>
+                <div class="mt-tabs" id="mtPrice" role="group" aria-label="Бағасы">
+                    <button type="button" class="is-on" data-v="all" aria-pressed="true">Барлығы</button>
+                    <button type="button" data-v="free" aria-pressed="false">Тегін</button>
+                    <button type="button" data-v="paid" aria-pressed="false">Ақылы</button>
+                </div>
+                <button type="button" class="mt-cart" id="mtCart" aria-label="Себет"><i class="fas fa-cart-shopping" aria-hidden="true"></i> Себет <b id="mtCartNum">0</b></button>
             </div>
+            <p class="mt-count" id="mtCount" aria-live="polite"></p>
 
-            <script src="/script/account.js?v=8"></script>
-            <script src="/script/material-form.js?v=2"></script>
-            <script src="/script/material.js?v=2"></script>
+            <div class="mt-grid" id="mtGrid"></div>
+            <div class="mt-more"><button type="button" class="ua-btn" id="mtMore" hidden>Тағы көрсету</button></div>
+
+            <script src="/script/account.js?v=953"></script>
+            <script src="/script/material-form.js?v=953"></script>
+            <script src="/script/shop.js?v=953"></script>
+            <script src="/script/material.js?v=953"></script>
 
         </div>
     </section>
@@ -169,7 +130,7 @@
             </div>
 
             <div class="dev-footer_bottom">
-                <span class="dev-footer_version">v9.4.5 <i>(build#1226)</i></span>
+                <span class="dev-footer_version">v9.5.0 <i>(build#0127)</i></span>
                 <p class="dev-footer_copy">&copy;2023-2026 <a class="page_footnote_copy_link" href="/component/developer.html">ninjawithoutkatana</a> - <a class="page_footnote_copy_link" href="/index.html">«Ustazium»</a> -
                     Open-source educational
                     platform. This project is licensed under the <a class="page_footnote_copy_link" href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank" rel="noopener noreferrer">GNU
