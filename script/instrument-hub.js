@@ -310,6 +310,20 @@ const tagClass = item => {
             ]
         },
         {
+            id: 'sentence',
+            appId: 'app28_',
+            added: '2026-12-18',
+            category: 'game',
+            categoryLabel: 'Сабақ және ойын',
+            title: 'Сөйлем құрастыру',
+            icon: '<img src="/visual/icon/icon_sentence.svg" width="34" height="34" alt="icon">',
+            subtitle: 'Сөздерден дұрыс сөйлем құрастыру жаттығуы.',
+            description: 'Араласып кеткен сөздерді басып, сөйлемді дұрыс ретке қоясыз.',
+            actions: [
+                { label: 'Қолдану', slug: 'sentence', url: '/instrument/sentence.html', primary: true }
+            ]
+        },
+        {
             id: 'groupsort',
             appId: 'app17_',
             category: 'game',
@@ -394,6 +408,22 @@ const tagClass = item => {
 
         let activeCategory = 'all';
         let currentModalItem = null;
+        let sortMode = 'default';
+        const sortEl = document.getElementById('hubSort');
+        const isNew = (item) => item.added && (Date.now() - Date.parse(item.added)) < 30 * 86400000;
+        const usageOf = (item) => (typeof globalData !== 'undefined' && globalData['usage_' + item.id]) || 0;
+        const ratingOf = (item) => {
+            const r = (typeof globalData !== 'undefined' && globalData[item.appId]) || [];
+            return r.length ? r.reduce((a, b) => a + b, 0) / r.length : 0;
+        };
+        function sortItems(list) {
+            const out = list.slice();
+            if (sortMode === 'popular') out.sort((a, b) => usageOf(b) - usageOf(a));
+            else if (sortMode === 'rating') out.sort((a, b) => ratingOf(b) - ratingOf(a) || usageOf(b) - usageOf(a));
+            else if (sortMode === 'az') out.sort((a, b) => a.title.localeCompare(b.title, 'kk'));
+            return out;
+        }
+        window.onHubDataLoaded = function () { if (sortMode === 'popular' || sortMode === 'rating') renderCards(); };
 
         function renderCards() {
             const query = searchInput.value.trim().toLowerCase();
@@ -409,11 +439,12 @@ const tagClass = item => {
             });
 
             emptyMsg.style.display = filtered.length === 0 ? 'block' : 'none';
+            const ordered = sortItems(filtered);
 
             if (countEl) countEl.textContent = filtered.length ? `Табылды: ${filtered.length} құрал` : '';
             const favs = readFavs();
 
-            filtered.forEach((item, idx) => {
+            ordered.forEach((item, idx) => {
                 const isFav = favs.includes(slugOf(item));
                 const card = document.createElement('article');
                 card.className = 'hub-card';
@@ -427,7 +458,7 @@ const tagClass = item => {
                         <button type="button" class="hub-fav${isFav ? ' on' : ''}" aria-pressed="${isFav}" aria-label="Таңдаулыға қосу" title="Таңдаулыға қосу">${starIcon(isFav)}</button>
                     </div>
                     <div class="hub-card-main">
-                        <h4 class="hub-card-title">${item.title}</h4>
+                        <h4 class="hub-card-title">${item.title}${isNew(item) ? ' <span class="hub-new">Жаңа</span>' : ''}</h4>
                         <span class="hub-card-tag ${tagClass(item)}">${item.categoryLabel}</span>
                         <p class="hub-card-desc">${item.subtitle}</p>
                     </div>
@@ -558,6 +589,7 @@ const tagClass = item => {
         });
 
         searchInput.addEventListener('input', renderCards);
+        if (sortEl) sortEl.addEventListener('change', () => { sortMode = sortEl.value; renderCards(); });
         window.addEventListener('ustazium:favs', () => { updateStats(); renderCards(); });
         updateStats();
         renderCards();

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/script/loader.js?v=6"></script>
+    <script src="/script/gate.js?v=39"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+
+
+    <link rel="stylesheet" href="/stylesheet/main.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=opt3">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-fillgaps.css?v=opt1">
+    <link rel="stylesheet" href="/stylesheet/style-sentence.css?v=2">
+
+    <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_sentence.svg">
+    <title>Ustazium Сөйлем құрастыру</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt3zz">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt84">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
+    <script src="/script/extras.js?v=c16"></script>
+    <script src="/script/cleanurl.js?v=1"></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navigation">
+            <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
+            <div class="title">
+                <h1 class="application-name">Сөйлем құрастыру</h1>
+                <p class="application-version">APPLICATION?Ustaziumsentence/v1.0(#ustazium9.4.4)/ID:app28_</p>
+            </div>
+            <div class="title">
+                <p class="summary_title">Қолданбаны бағалаңыз</p>
+                <div class="block" data-id="app28_">
+                    <form class="stars">
+                        <input type="radio" id="app28_5" name="app28_" value="5"><label for="app28_5">★</label>
+                        <input type="radio" id="app28_4" name="app28_" value="4"><label for="app28_4">★</label>
+                        <input type="radio" id="app28_3" name="app28_" value="3"><label for="app28_3">★</label>
+                        <input type="radio" id="app28_2" name="app28_" value="2"><label for="app28_2">★</label>
+                        <input type="radio" id="app28_1" name="app28_" value="1"><label for="app28_1">★</label>
+                    </form>
+                    <div class="summary"><i style="font-size: 14px;" class="fas fa-sync-alt"></i></div>
+                </div>
+            </div>
+            <a class="logotype" href="/fragment/instrument.html">
+                <p class="logotype-title">Applications</p>
+                <img class="logotype-icon" src="/visual/icon/icon_application.svg" alt="">
+            </a>
+        </nav>
+    </header>
+
+    <section class="page">
+        <div class="container">
+
+            <div class="gap-toolbar">
+                <div class="gap-tabs">
+                    <button type="button" class="button gap-btn" id="snModeBtn">
+                        <i class="fas fa-pen"></i> Тапсырма құрастыру
+                    </button>
+                </div>
+            </div>
+
+            <div id="snPlay" class="gap-workspace">
+                <div class="gap-board-header">
+                    <h2 id="snTitle">Сөйлем құрастыру</h2>
+                    <p id="snDesc" class="gap-desc">Сөздерді басып, сөйлемді дұрыс ретке қойыңыз.</p>
+                </div>
+
+                <div id="snBoard" class="gap-board"></div>
+
+                <div class="gap-board-footer">
+                    <div id="snBadge" class="gap-score-badge" style="display: none;"></div>
+                    <button type="button" class="button gap-btn" id="snClear">
+                        <i class="fas fa-eraser"></i> Тазарту
+                    </button>
+                    <button type="button" class="button gap-btn gap-btn-primary" id="snCheck">
+                        <i class="fas fa-check"></i> Тексеру
+                    </button>
+                </div>
+            </div>
+
+            <div id="snEdit" class="gap-editor" style="display: none;">
+                <div class="gap-form-group">
+                    <label for="snInTitle"><strong>Тапсырма тақырыбы:</strong></label>
+                    <input type="text" id="snInTitle" class="gap-input" maxlength="80" placeholder="Мысалы: Present Simple">
+                </div>
+
+                <div class="gap-form-group">
+                    <label for="snInDesc"><strong>Тапсырма нұсқаулығы:</strong></label>
+                    <input type="text" id="snInDesc" class="gap-input" maxlength="140" placeholder="Мысалы: Сөздерді дұрыс ретке қойып, сөйлем құраңыз">
+                </div>
+
+                <hr class="gap-divider">
+
+                <div class="gap-help-box">
+                    <strong>Сөйлемдерді жазу тәсілі:</strong> Әр жолға бір сөйлем жазыңыз. Аударма не нұсқау қосқыңыз келсе, сөйлемнен кейін <code>|</code> белгісін қойып жазыңыз (мысалы: <code>She goes to school. | Ол мектепке барады.</code>).
+                </div>
+
+                <div class="gap-form-group">
+                    <label for="snInList"><strong>Сөйлемдер:</strong></label>
+                    <textarea id="snInList" class="gap-textarea" rows="8" placeholder="Мысалы: She goes to school every day. | Ол күн сайын мектепке барады."></textarea>
+                </div>
+
+                <div class="gap-editor-actions">
+                    <button type="button" class="button gap-btn" id="snSample">
+                        <i class="fas fa-eye"></i> Үлгі тапсырма
+                    </button>
+                    <button type="button" class="button gap-btn gap-btn-success gap-save-btn" id="snSave">
+                        <i class="fas fa-check-circle"></i> Сақтау және бастау
+                    </button>
+                </div>
+                <p id="snEditMsg" class="sn-editmsg"></p>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="/script/application/shared.js"></script>
+    <script src="/script/application/sentence.js?v=4"></script>
+    <script src="/script/rating.js"></script>
+</body>
+
+</html>

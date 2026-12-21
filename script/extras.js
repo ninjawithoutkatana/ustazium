@@ -39,6 +39,7 @@
 		{ s: "openfield", t: "Өрісті ашу", i: "openfield", k: "открой поле" },
 		{ s: "crossword", t: "Сөзжұмбақ", i: "crossword", k: "сөзжұмбақ кроссворд" },
 		{ s: "fillgaps", t: "Бос орындарды толтыру", i: "fillgaps", k: "пропуски заполни пробелы" },
+		{ s: "sentence", t: "Сөйлем құрастыру", i: "sentence", k: "предложение слова порядок" },
 		{ s: "groupsort", t: "Топтарға сұрыптау", i: "groupsort", k: "сортировка группы" },
 		{ s: "timer", t: "Таймер", i: "timer", k: "таймер время" },
 		{ s: "stopwatch", t: "Секундомер", i: "stopwatch", k: "секундомер время" }
@@ -302,7 +303,7 @@
 	var LINKS = [
 		["Басты бет", "/index.html", "home", 0],
 		["Бөлімдер", "/fragment/content.html", "sections", 0],
-		["Digital Instruments", "/fragment/instrument.html", "tools", 1, "Құралдар"],
+		["Digital Instruments", "/fragment/instrument.html", "tools", 1, "Бөлімдер"],
 		["Ресурстар", "/fragment/resource.html", "resources", 1],
 		["Қосымшалар", "/fragment/platform.html", "platforms", 1],
 		["Интерактив ойындар", "/fragment/interactive.html", "interactive", 1],

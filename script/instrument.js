@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dataLoaded = true;
             applyCountsToDom();
             updateRatingDisplay(globalData);
+            if (typeof window.onHubDataLoaded === "function") window.onHubDataLoaded();
             if (typeof window.refreshActiveHubModal === "function") {
                 window.refreshActiveHubModal();
             }

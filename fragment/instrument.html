@@ -26,10 +26,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
     <link rel="stylesheet" href="/stylesheet/cartoon.css?v=opt4zz">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt84">
-    <link rel="stylesheet" href="/stylesheet/instrument-hub.css?v=opt5">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=opt124">
+    <link rel="stylesheet" href="/stylesheet/instrument-hub.css?v=opt12">
     <link rel="stylesheet" href="/stylesheet/dark.css?v=opt3">
-    <script src="/script/extras.js?v=c13"></script>
+    <script src="/script/extras.js?v=c16"></script>
     <link rel="stylesheet" href="/stylesheet/account.css?v=opt12z">
     <script src="/script/account.js?v=8"></script>
     <link rel="stylesheet" href="/stylesheet/inline.css?v=opt1">
@@ -84,6 +84,12 @@
                     <i class="ui-ico" style="--ico:url(/visual/icon/ui/ui_search.svg)" aria-hidden="true"></i>
                     <input type="search" id="hubSearchInput" placeholder="Құралды іздеу..." aria-label="Құралды іздеу">
                 </div>
+                <div class="hub-sortbox"><i class="ui-ico" style="--ico:url(/visual/icon/ui/ui_sort.svg)" aria-hidden="true"></i><select id="hubSort" class="hub-sort" aria-label="Сұрыптау">
+                    <option value="default">Сұрыптау: әдепкі</option>
+                    <option value="popular">Ең көп қолданылған</option>
+                    <option value="rating">Рейтинг бойынша</option>
+                    <option value="az">А–Я бойынша</option>
+                </select></div>
                 <div class="hub-tabs" role="group" aria-label="Санаттар">
                     <button type="button" class="hub-tab active" data-category="all">Барлығы <em></em></button>
                     <button type="button" class="hub-tab" data-category="board">Интерактивті тақта <em></em></button>
@@ -181,10 +187,10 @@
         </div>
     </footer>
 
-    <script src="/script/instrument-info.js?v=13"></script>
-    <script src="/script/instrument-banners.js?v=6"></script>
-    <script src="/script/instrument-hub.js?v=17"></script>
-    <script src="/script/instrument.js"></script>
+    <script src="/script/instrument-info.js?v=15"></script>
+    <script src="/script/instrument-banners.js?v=7"></script>
+    <script src="/script/instrument-hub.js?v=21"></script>
+    <script src="/script/instrument.js?v=2"></script>
 </body>
 
 </html>
