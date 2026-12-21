@@ -2,6 +2,7 @@
 
 - «Бөлімдер» page redesigned: compact cards, Digital Instruments and Lessons side by side.
 - «Ustazium Resources»: compact list with search; teachers can add their own resources, shown after moderation.
+- Fixed pop-up windows (Materials, Resources, Specifications, Interactive, site map) being cut off by the page footer.
 
 ## v9.4.4 (build#1226)
 

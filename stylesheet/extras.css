@@ -685,3 +685,5 @@ html[data-theme="dark"] .u-burger-menu .u-burger-link.is-locked{background:#2b27
 html[data-theme="dark"] .u-burger-menu .u-burger-link.is-locked .u-burger-ico{background:#3a3560}
 html[data-theme="dark"] .u-lock-toast{background:#3a3270;color:#fff4d6;border-color:#0d0a24;box-shadow:5px 5px 0 #0d0a24}
 @media (prefers-reduced-motion:reduce){.u-lock-toast{transition:none}}
+.dialog_backstage{z-index:1990}
+.dialog{z-index:2000}
