@@ -8,6 +8,8 @@
 - «Интерактивті сынып тақтасы»: safer opening of PDF, DOCX and PPTX files.
 - Fonts and libraries now load from the site itself.
 - The privacy policy is rewritten: what is stored, for how long and how to delete it.
+- «Жоба туралы» page redesigned: compact cards, the license opens in Kazakh or English.
+- Footer: links to the privacy policy and the terms of service on every page with a footer.
 
 ## v9.5.0 (build#0127)
 
