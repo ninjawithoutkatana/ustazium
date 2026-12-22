@@ -7,6 +7,10 @@
 - «Сурет генераторы»: clearer error messages, a failed request no longer starts the waiting time; the size option is removed.
 - «Ustazium BilimBoard»: the toolbar fits smaller screens, «Интерактив» is always visible.
 - One cartoon style everywhere: task tools, «Тест құрастыру», tables, dialogs, close buttons, platform guides, agreement and privacy pages; black cards in Interactive fixed.
+- Pop-up windows: the page behind no longer scrolls, a click outside does not close the window, one soft gray blurred background; browser confirmation messages are replaced with windows in the site style.
+- Support page rebuilt: topics, screenshots, request status and replies on the same page; a dot in the menu shows a new reply.
+- New «Сайт бойынша нұсқаулықтар» window on the support page: questions and answers by section, with search.
+- Password change in the profile and password recovery through support.
 - Dark theme: consistent buttons, borders and readable hints on all pages.
 - Mobile: better layout of filters, headings and the «Сайт картасы» page.
 - Faster loading: lighter images, icons and styles; the site is about 40% smaller.

@@ -13,12 +13,12 @@
     <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
     <meta property="og:url" content="https://ustazium.kz/instrument/classroom.html">
 
-    <script src="/script/loader.js?v=953"></script>
-    <script src="/script/gate.js?v=953"></script>
+    <script src="/script/loader.js?v=956"></script>
+    <script src="/script/gate.js?v=956"></script>
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
     <title>Интерактивті сынып тақтасы — Ustazium</title>
 
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=956">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -29,11 +29,13 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="/stylesheet/rating.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=953">
-    <script src="/script/cleanurl.js?v=953"></script>
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=956">
+    <script src="/script/cleanurl.js?v=956"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=956">
+    <script src="/script/modal.js?v=956" defer></script>
 </head>
 
 <body>
@@ -249,10 +251,10 @@
         </div>
     </div>
 
-    <script src="/script/account.js?v=953"></script>
-    <script src="/script/sfx.js?v=953"></script>
-    <script src="/script/application/classroom.js?v=953"></script>
-    <script src="/script/rating.js?v=953"></script>
+    <script src="/script/account.js?v=956"></script>
+    <script src="/script/sfx.js?v=956"></script>
+    <script src="/script/application/classroom.js?v=956"></script>
+    <script src="/script/rating.js?v=956"></script>
     <script>
         (function () {
             var m = document.getElementById("csAbout");
@@ -260,7 +262,6 @@
             var close = function () { m.hidden = true; };
             document.getElementById("btnAbout").addEventListener("click", open);
             document.getElementById("csAboutClose").addEventListener("click", close);
-            m.addEventListener("click", function (e) { if (e.target === m) close(); });
             document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
         })();
     </script>

@@ -7,33 +7,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-    <script src="/script/loader.js?v=953"></script>
-    <link rel="stylesheet" href="/stylesheet/main.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/content.css?v=953">
+    <script src="/script/loader.js?v=956"></script>
+    <link rel="stylesheet" href="/stylesheet/main.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/content.css?v=956">
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_support.svg">
     <title>Қолдау қызметі</title>
-    <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta name="description" content="Ustazium қолдау қызметі: қате туралы хабарлау, Access, материалдар және ұсыныстар.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ustazium">
     <meta property="og:title" content="Қолдау қызметі">
-    <meta property="og:description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
+    <meta property="og:description" content="Ustazium қолдау қызметі: қате туралы хабарлау, Access, материалдар және ұсыныстар.">
     <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
     <meta property="og:url" content="https://ustazium.kz/component/support.html">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffd93d">
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=953">
-    <link rel="stylesheet" href="https://cdn.quilljs.com/1.3.6/quill.snow.css">
-    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
-
-    <link rel="stylesheet" href="/stylesheet/page-support.css?v=953">
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/account.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/page-support.css?v=956">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=953">
-    <link rel="stylesheet" href="/stylesheet/dark.css?v=953">
-    <script src="/script/extras.js?v=953"></script>
-    <script src="/script/cleanurl.js?v=953"></script>
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=956">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=956">
+    <script src="/script/extras.js?v=956"></script>
+    <script src="/script/cleanurl.js?v=956"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=956">
+    <script src="/script/modal.js?v=956" defer></script>
 </head>
 
 <body>
@@ -55,32 +55,51 @@
 
             <a class="content_tohome_link" href="/index.html"><i class="fas fa-home"></i> Басты бетшеге оралу</a>
             <h1 class="content_title">Қолдау қызметі</h1>
-            <h3 class="content_subtitle">Қолдау қызметіне хабарласу үшін: электрондық поштаңызды, ұйым атауын жазыңыз және сұранысты толтырыңыз. Болғаннан соң <strong>Жіберу</strong> батырмасын басыңыз.</h3>
+            <h3 class="content_subtitle">Мәселені немесе ұсынысты жазыңыз, жауап осы бетте шығады.</h3>
 
-            <div class="container">
-                <form id="supportForm">
-                    <label for="email">Электрондық пошта (міндетті)</label>
-                    <input type="email" id="email" placeholder="Email енгізіңіз" required>
-                    <span class="error" id="emailError">Электрондық поштаны дұрыс енгізіңіз!</span>
+            <div class="hp-grid">
+                <form class="hp-card" id="hpForm" novalidate>
+                    <div class="hp-topics" id="hpTopics" role="radiogroup" aria-label="Тақырып"></div>
 
-                    <label for="organization">Ұйымның атауы</label>
-                    <input type="text" id="organization" placeholder="Ұйым атауын енгізіңіз" required>
-                    <span class="error" id="orgError">Ұйым атауында HTML тегтерін қолдануға болмайды!</span>
+                    <label class="hp-field" id="hpPageRow"><span>Қай бетте?</span>
+                        <select id="hpPage"><option value="">Таңдалмаған</option></select>
+                    </label>
 
-                    <label for="date">Құрылған күні</label>
-                    <input type="text" id="date" readonly>
+                    <div class="hp-field">
+                        <label for="hpText">Хабарлама</label>
+                        <textarea id="hpText" rows="6" maxlength="3000"></textarea>
+                        <div class="hp-under"><span id="hpPic"></span><span class="hp-count" id="hpCount"></span></div>
+                    </div>
 
-                    <label for="description">Сипаттама</label>
-                    <div id="editor" class="editor-container"></div>
+                    <div class="hp-two" id="hpGuest">
+                        <label class="hp-field"><span>Электрондық пошта</span><input type="email" id="hpEmail" maxlength="120" autocomplete="email" placeholder="mugalim@mail.kz"></label>
+                        <label class="hp-field"><span>Атыңыз (міндетті емес)</span><input type="text" id="hpName" maxlength="40" autocomplete="name"></label>
+                    </div>
+                    <p class="hp-who" id="hpWho" hidden><i class="fas fa-user"></i> <span id="hpWhoText"></span></p>
 
-                    <br>
-                    <button type="submit" class="home_welcome_tocontent_button">Жіберу</button>
+                    <p class="ua-error" id="hpErr" role="alert" hidden></p>
+                    <button type="submit" class="hp-send" id="hpSend"><i class="fas fa-paper-plane"></i> Жіберу</button>
+                    <p class="hp-tech" id="hpTech">Қатені тез табу үшін браузер атауы мен экран өлшемі қоса жіберіледі.</p>
                 </form>
 
-                <div id="successMessage">
-                    Сұраныс сәтті жіберілді! <br>
-                    <a id="downloadLink" href="#" download="request.html"><i class="fas fa-download"></i> Мәліметті жүктеу</a>
-                </div>
+                <aside class="hp-aside">
+                    <section class="hp-card">
+                        <h2>Менің сұраныстарым</h2>
+                        <div class="hp-list" id="hpList"></div>
+                    </section>
+                    <section class="hp-card">
+                        <h2>Тікелей байланыс</h2>
+                        <div class="hp-links">
+                            <a class="hp-link hp-link--wa" id="hpWa" href="https://wa.me/77789517778" target="_blank" rel="noopener noreferrer"><img src="/visual/icon/icon_whatsapp.svg" alt="" width="26" height="26"> WhatsApp</a>
+                            <a class="hp-link hp-link--mail" href="mailto:diplomatpanda@protonmail.com"><img src="/visual/icon/icon_mail.svg" alt="" width="26" height="26"> Пошта</a>
+                        </div>
+                    </section>
+                    <button type="button" class="hp-guide" id="hpGuide" aria-haspopup="dialog">
+                        <span class="hp-ico"><i class="fas fa-book-open"></i></span>
+                        <span class="hp-guide-text"><b>Сайт бойынша нұсқаулықтар</b><span>Жиі қойылатын сұрақтардың жауабы</span></span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </aside>
             </div>
 
         </div>
@@ -128,7 +147,10 @@
         </div>
     </footer>
 
-    <script src="/script/support.js?v=953"></script>
+    <script src="/script/account.js?v=956"></script>
+    <script src="/script/help.js?v=956"></script>
+    <script src="/script/support.js?v=956"></script>
+    <script src="/script/guide.js?v=956"></script>
 
 </body>
 
