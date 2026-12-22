@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.ninjawithoutkatana.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-    <script src="/script/loader.js?v=965"></script>
-    <script src="/script/gate.js?v=965"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/js/swiffy-slider.min.js" crossorigin="anonymous" defer></script>
-    <link href="https://cdn.jsdelivr.net/npm/swiffy-slider@1.6.0/dist/css/swiffy-slider.min.css" rel="stylesheet" crossorigin="anonymous">
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/style-sign.css?v=965" />
+    <script src="/script/loader.js?v=966"></script>
+    <script src="/script/gate.js?v=966"></script>
+    <script src="/script/vendor/swiffy-slider.min.js" defer></script>
+    <link href="/stylesheet/swiffy-slider.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/style-sign.css?v=966" />
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
     <title>Ustazium Жүйесіне кіру</title>
     <meta name="description" content="Ustazium — мұғалімдерге арналған цифрлық құралдар, ресурстар және интерактивті ойындар платформасы.">
@@ -24,12 +25,10 @@
     <meta property="og:url" content="https://ustazium.kz/sign.html">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffd93d">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon-sign.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=965">
-    <script src="/script/cleanurl.js?v=965"></script>
+    <link rel="stylesheet" href="/stylesheet/fonts.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/cartoon-sign.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=966">
+    <script src="/script/cleanurl.js?v=966"></script>
 </head>
 
 <body>
@@ -94,7 +93,7 @@
                             </div>
 
                             <div class="input-form">
-                                <input class="input-field" type="password" name="password" minlength="6" autocomplete="current-password" required />
+                                <input class="input-field" type="password" name="password" minlength="8" autocomplete="new-password" required />
                                 <label>Құпиясөз</label>
                             </div>
 
@@ -129,8 +128,8 @@
             </div>
         </div>
     </main>
-    <script src="/script/account.js?v=965"></script>
-    <script src="/script/sign-page.js?v=965"></script>
+    <script src="/script/account.js?v=966"></script>
+    <script src="/script/sign-page.js?v=966"></script>
 </body>
 
 </html>

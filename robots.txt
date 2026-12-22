@@ -3,6 +3,5 @@ Allow: /
 Disallow: /component/denied.html
 Disallow: /component/error.html
 Disallow: /live/
-Disallow: /component/notsupported.html
 
 Sitemap: https://ustazium.kz/sitemap.xml

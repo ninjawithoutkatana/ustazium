@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.ninjawithoutkatana.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/script/loader.js?v=965"></script>
-    <script src="/script/gate.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=965">
+    <script src="/script/loader.js?v=966"></script>
+    <script src="/script/gate.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=966">
 
 
-    <link rel="stylesheet" href="/stylesheet/main.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/application.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/rating.css?v=965">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=966">
 
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_score.svg">
     <title>Ustazium Бағалау журналы</title>
@@ -25,20 +26,18 @@
     <meta property="og:url" content="https://ustazium.kz/instrument/scorekeeper.html">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffd93d">
-    <link rel="stylesheet" href="/stylesheet/page-scorekeeper.css?v=965">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/dark.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/style-scorekeeper.css?v=965">
-    <script src="/script/extras.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=965">
-    <script src="/script/cleanurl.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/modal.css?v=965">
-    <script src="/script/modal.js?v=965" defer></script>
+    <link rel="stylesheet" href="/stylesheet/page-scorekeeper.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/fonts.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/style-scorekeeper.css?v=966">
+    <script src="/script/extras.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=966">
+    <script src="/script/cleanurl.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=966">
+    <script src="/script/modal.js?v=966" defer></script>
 </head>
 
 <body>
@@ -48,7 +47,7 @@
             <div class="title">
 
                 <h1 class="application-name">Бағалау журналы</h1>
-                <p class="application-version">APPLICATION?Ustaziumscorekeeper/v1.6(#ustazium9.5.0)/ID:app3_</p>
+                <p class="application-version">APPLICATION?Ustaziumscorekeeper/v1.6(#ustazium9.5.1)/ID:app3_</p>
             </div>
             <div class="title">
                 <p class="summary_title">Қолданбаны бағалаңыз</p>
@@ -77,9 +76,9 @@
                 <div class="sk-timer-box">
                     <div class="timer"><i class="fas fa-stopwatch"></i> <span id="time">00:00</span></div>
                     <div class="sk-timer-btns">
-                        <button class="sk-ico lg" id="startBtn" onclick="startTimer()" title="Бастау"><i class="fas fa-play"></i></button>
-                        <button class="sk-ico lg" id="pauseBtn" onclick="pauseTimer()" title="Тоқтату" disabled><i class="fas fa-pause"></i></button>
-                        <button class="sk-ico lg" onclick="resetTimer()" title="Нөлге қайтару"><i class="fas fa-undo"></i></button>
+                        <button class="sk-ico lg" id="startBtn" data-on-click="startTimer" title="Бастау"><i class="fas fa-play"></i></button>
+                        <button class="sk-ico lg" id="pauseBtn" data-on-click="pauseTimer" title="Тоқтату" disabled><i class="fas fa-pause"></i></button>
+                        <button class="sk-ico lg" data-on-click="resetTimer" title="Нөлге қайтару"><i class="fas fa-undo"></i></button>
                     </div>
                 </div>
                 <div id="clock" class="clock"></div>
@@ -99,7 +98,7 @@
                         <span id="displayGoal"></span>
                     </p>
 
-                    <button type="button" onclick="editLessonInfo()">
+                    <button type="button" data-on-click="editLessonInfo">
                         <i class="fas fa-edit"></i> Өзгерту
                     </button>
                 </div>
@@ -115,15 +114,15 @@
                         <textarea id="lessonGoal" rows="3" placeholder="Сабақтың мақсатын енгізіңіз"></textarea>
                     </div>
 
-                    <button type="button" onclick="saveLessonInfo()">
+                    <button type="button" data-on-click="saveLessonInfo">
                         <i class="fas fa-save"></i> Сақтау
                     </button>
 
-                    <button type="button" onclick="clearLessonInfo()" class="u19">
+                    <button type="button" data-on-click="clearLessonInfo" class="u19">
                         <i class="fas fa-trash"></i> Тазарту
                     </button>
 
-                    <button type="button" id="cancelLessonBtn" onclick="cancelLessonEdit()" style="display: none;">
+                    <button type="button" id="cancelLessonBtn" data-on-click="cancelLessonEdit" style="display: none;">
                         Болдырмау
                     </button>
                 </div>
@@ -143,14 +142,14 @@
                 <tbody id="tasks"></tbody>
             </table>
 
-            <button id="taskToggleBtn" onclick="toggleTaskFields()"><i class="fas fa-plus"></i> Тапсырма
+            <button id="taskToggleBtn" data-on-click="toggleTaskFields"><i class="fas fa-plus"></i> Тапсырма
                 қосу</button>
             <div id="taskFields" style="display: none;">
-                <input type="text" id="taskName" placeholder="Тапсырма атауы" oninput="checkTaskFields()" style="width: 30%;">
-                <input type="text" id="taskCriteria" placeholder="Дескриптор" oninput="checkTaskFields()" style="width: 30%;">
-                <input type="number" id="taskMark" placeholder="Ұпай" min="1" max="10" step=1 onchange="this.value=Math.min(Math.max(parseInt(this.value,10)||+this.min,+this.min),+this.max)" oninput="checkTaskFields()" style="width: 10%;">
-                <input type="text" id="taskTime" placeholder="Орындау уақыты" oninput="checkTaskFields()" style="width: 10%;">
-                <button id="taskAddBtn" onclick="addTask()"><i class="fas fa-plus"></i></button>
+                <input type="text" id="taskName" placeholder="Тапсырма атауы" data-on-input="checkTaskFields" style="width: 30%;">
+                <input type="text" id="taskCriteria" placeholder="Дескриптор" data-on-input="checkTaskFields" style="width: 30%;">
+                <input type="number" id="taskMark" placeholder="Ұпай" min="1" max="10" step=1 data-on-change="clamp" data-on-input="checkTaskFields" style="width: 10%;">
+                <input type="text" id="taskTime" placeholder="Орындау уақыты" data-on-input="checkTaskFields" style="width: 10%;">
+                <button id="taskAddBtn" data-on-click="addTask"><i class="fas fa-plus"></i></button>
             </div>
 
             <h2>Оқушылар және ұпайлар</h2>
@@ -165,11 +164,11 @@
                 <tbody id="players"></tbody>
             </table>
 
-            <button id="playerToggleBtn" onclick="togglePlayerFields()"><i class="fas fa-plus"></i> Оқушы
+            <button id="playerToggleBtn" data-on-click="togglePlayerFields"><i class="fas fa-plus"></i> Оқушы
                 қосу</button>
             <div id="playerFields" style="display: none;">
-                <input type="text" id="playerName" placeholder="Оқушының аты-жөні" oninput="checkPlayerFields()" style="width: 92%;">
-                <button id="playerAddBtn" onclick="addPlayer()"><i class="fas fa-plus"></i></button>
+                <input type="text" id="playerName" placeholder="Оқушының аты-жөні" data-on-input="checkPlayerFields" style="width: 92%;">
+                <button id="playerAddBtn" data-on-click="addPlayer"><i class="fas fa-plus"></i></button>
             </div>
             <div class="sk-panel">
                 <div class="sk-panel-class">
@@ -177,26 +176,27 @@
                     <div id="classPick"></div>
                 </div>
                 <div class="sk-panel-btns">
-                    <button type="button" class="sk-main" onclick="saveLessonToHistory()"><i class="fas fa-bookmark"></i> Сабақты тарихқа сақтау</button>
-                    <button type="button" onclick="resetScores()"><i class="fas fa-eraser"></i> Ұпайларды нөлдеу</button>
+                    <button type="button" class="sk-main" data-on-click="saveLessonToHistory"><i class="fas fa-bookmark"></i> Сабақты тарихқа сақтау</button>
+                    <button type="button" data-on-click="resetScores"><i class="fas fa-eraser"></i> Ұпайларды нөлдеу</button>
                 </div>
             </div>
 
             <h2>Сабақтар тарихы</h2>
             <div id="historyBox"></div>
             <div class="sk-actions" id="historyActions" style="display: none;">
-                <button type="button" onclick="downloadHistoryCsv()"><i class="fas fa-file-csv"></i> CSV жүктеу</button>
-                <button type="button" onclick="clearHistory()" class="u19"><i class="fas fa-trash"></i> Тарихты тазалау</button>
+                <button type="button" data-on-click="downloadHistoryCsv"><i class="fas fa-file-csv"></i> CSV жүктеу</button>
+                <button type="button" data-on-click="clearHistory" class="u19"><i class="fas fa-trash"></i> Тарихты тазалау</button>
             </div>
             <br>
-            <p class="content_link" onclick="javascript:window.open('https://www.bilimclass.kz/2026/frontoffice/dashboard/')">BilimClass
+            <p class="content_link" data-open="https://www.bilimclass.kz/2026/frontoffice/dashboard/" role="link" tabindex="0">BilimClass
                 өту <i class="fas fa-external-link-alt"></i></p>
         </div>
     </section>
 
-    <script src="/script/account.js?v=965"></script>
-    <script src="/script/application/scorekeeper.js?v=965"></script>
-    <script src="/script/rating.js?v=965"></script>
+    <script src="/script/account.js?v=966"></script>
+    <script src="/script/act.js?v=966"></script>
+    <script src="/script/application/scorekeeper.js?v=966"></script>
+    <script src="/script/rating.js?v=966"></script>
 
 </body>
 

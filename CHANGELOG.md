@@ -1,3 +1,14 @@
+## v9.5.1 (build#0127)
+
+- Security and privacy update for the whole site.
+- «Тест құрастыру»: in class tests the correct answers appear after the student finishes the test.
+- Live lessons: students see only their own answers; names and answers are removed when the lesson ends.
+- Comments and likes moved to the Ustazium account system; an approved comment is removed together with the account.
+- New passwords need at least 8 characters.
+- «Интерактивті сынып тақтасы»: safer opening of PDF, DOCX and PPTX files.
+- Fonts and libraries now load from the site itself.
+- The privacy policy is rewritten: what is stored, for how long and how to delete it.
+
 ## v9.5.0 (build#0127)
 
 - «Ustazium Resources» is removed: everything is now in «Ustazium Materials», a card catalog with search, class, type and price filters.

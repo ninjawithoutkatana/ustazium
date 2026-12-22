@@ -3,16 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.ninjawithoutkatana.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/script/loader.js?v=965"></script>
-    <script src="/script/gate.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=965">
+    <script src="/script/loader.js?v=966"></script>
+    <script src="/script/gate.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=966">
 
 
-    <link rel="stylesheet" href="/stylesheet/main.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/application.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/rating.css?v=965">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=966">
 
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_timer.svg">
     <title>Ustazium Таймер</title>
@@ -25,18 +26,16 @@
     <meta property="og:url" content="https://ustazium.kz/instrument/timer.html">
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffd93d">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/dark.css?v=965">
-    <script src="/script/extras.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=965">
-    <script src="/script/cleanurl.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/modal.css?v=965">
-    <script src="/script/modal.js?v=965" defer></script>
+    <link rel="stylesheet" href="/stylesheet/fonts.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/tools-ui.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=966">
+    <script src="/script/extras.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=966">
+    <script src="/script/cleanurl.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=966">
+    <script src="/script/modal.js?v=966" defer></script>
 </head>
 
 <body>
@@ -45,7 +44,7 @@
             <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
             <div class="title">
                 <h1 class="application-name">Таймер</h1>
-                <p class="application-version">APPLICATION?Ustaziumtimer/v0.4(#ustazium9.5.0)/ID:app6_</p>
+                <p class="application-version">APPLICATION?Ustaziumtimer/v0.4(#ustazium9.5.1)/ID:app6_</p>
             </div>
             <div class="title">
                 <p class="summary_title">Қолданбаны бағалаңыз</p>
@@ -77,9 +76,9 @@
             </div>
             <br>
             <div class="u49" style="display:flex">
-                <input id="timerInput" type="number" value="5" min="1" max="59" step="1" placeholder="мин" onchange="this.value=Math.min(Math.max(parseInt(this.value,10)||+this.min,+this.min),+this.max)" style="resize: none; width:3em; height:1em; font-family:inherit; font-size: 20px; font-weight: bold; margin-right: 25px; border: dotted; border-radius: 10px;" required />
-                <button class="button" id="tstart" onclick="startTimer()" style="margin-right: 20px;">Бастау</button>
-                <button class="button_red" id="tend" disabled onclick="resetTimer()">Жою</button>
+                <input id="timerInput" type="number" value="5" min="1" max="59" step="1" placeholder="мин" data-on-change="clamp" style="resize: none; width:3em; height:1em; font-family:inherit; font-size: 20px; font-weight: bold; margin-right: 25px; border: dotted; border-radius: 10px;" required />
+                <button class="button" id="tstart" data-on-click="startTimer" style="margin-right: 20px;">Бастау</button>
+                <button class="button_red" id="tend" disabled data-on-click="resetTimer">Жою</button>
             </div>
 
             <div id="tIns"></div>
@@ -91,8 +90,9 @@
         </div>
     </section>
 
-    <script src="/script/application/timer.js?v=965"></script>
-    <script src="/script/rating.js?v=965"></script>
+    <script src="/script/act.js?v=966"></script>
+    <script src="/script/application/timer.js?v=966"></script>
+    <script src="/script/rating.js?v=966"></script>
 </body>
 
 </html>

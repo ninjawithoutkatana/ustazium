@@ -3,17 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://*.ninjawithoutkatana.workers.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-    <script src="/script/loader.js?v=965"></script>
-    <script src="/script/gate.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/main.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/application.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/style-application.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/rating.css?v=965">
+    <script src="/script/loader.js?v=966"></script>
+    <script src="/script/gate.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/main.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/application.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/style-application.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=966">
 
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_imagegenerator.svg">
     <title>Ustazium Сурет генераторы</title>
@@ -27,20 +28,18 @@
     <meta name="twitter:card" content="summary">
     <meta name="theme-color" content="#ffd93d">
 
-    <link rel="stylesheet" href="/stylesheet/page-imagegenerator.css?v=965">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/extras.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/dark.css?v=965">
-    <script src="/script/extras.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/account.css?v=965">
-    <script src="/script/account.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=965">
-    <script src="/script/cleanurl.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/modal.css?v=965">
-    <script src="/script/modal.js?v=965" defer></script>
+    <link rel="stylesheet" href="/stylesheet/page-imagegenerator.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/fonts.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/cartoon.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/extras.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/dark.css?v=966">
+    <script src="/script/extras.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/account.css?v=966">
+    <script src="/script/account.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=966">
+    <script src="/script/cleanurl.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=966">
+    <script src="/script/modal.js?v=966" defer></script>
 </head>
 
 <body>
@@ -49,7 +48,7 @@
             <a class="navigationmenu-link" href="/fragment/instrument.html"><i class="fas fa-door-open"></i> Шығу</a>
             <div class="title">
                 <h1 class="application-name">Сурет генераторы</h1>
-                <p class="application-version">APPLICATION?Ustaziumimagegenerator/v3.2(#ustazium9.5.0)/ID:app10_</p>
+                <p class="application-version">APPLICATION?Ustaziumimagegenerator/v3.2(#ustazium9.5.1)/ID:app10_</p>
             </div>
             <div class="title">
                 <p class="summary_title">Қолданбаны бағалаңыз</p>
@@ -88,16 +87,16 @@
                     <div class="example-prompts">
                         <p class="example-label">Ұсыныс сұраныстар тізбегі</p>
                         <div class="example-chips">
-                            <span class="example-chip" onclick="useExamplePrompt('Distant exoplanet in deep space with three moons, a giant ring system, and sleek spaceships floating nearby, sci-fi digital art, high detail')">Space Landscape</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Enchanted forest at night with glowing bioluminescent mushrooms and ancient magical trees, soft mist, mystical atmosphere, detailed illustration')">Fairy Forest</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Futuristic Kazakh steppe at sunset with high-tech yurts, autonomous drones herding livestock, cyber-ethnic style, wide cinematic view')">Kazakh Steppe Future</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Futuristic underwater city beneath clear glass domes, surrounded by colorful fish, coral reefs, and glowing lights, ultra detailed')">Underwater City</span>
-                            <span class="example-chip" onclick="useExamplePrompt('A brave Kazakh warrior standing on a mountain peak facing a giant dragon, dramatic lighting, epic fantasy art')">Dragon and Warrior</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Ancient Otrar city with turquoise domes and intricate mosaic walls shining in bright golden sunlight, historical Central Asian architecture')">Historic Otrar</span>
-                            <span class="example-chip" onclick="useExamplePrompt('A sailing ship flying through the sky among clouds and birds at sunset, warm golden light on sails, fantasy concept art')">Sky Ship</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Friendly robots of different shapes gardening in a future park, planting flowers and watering plants, colorful cartoon style')">Robot Garden</span>
-                            <span class="example-chip" onclick="useExamplePrompt('Modern futuristic Kazakh school classroom with smart interactive boards, educational drones, and subtle traditional ornaments')">Future Kazakh School</span>
-                            <span class="example-chip" onclick="useExamplePrompt('School students wearing traditional Kazakh national attire standing in front of a school in spring, warm sunny atmosphere, natural portrait')">Students in National Attire</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Distant exoplanet in deep space with three moons, a giant ring system, and sleek spaceships floating nearby, sci-fi digital art, high detail">Space Landscape</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Enchanted forest at night with glowing bioluminescent mushrooms and ancient magical trees, soft mist, mystical atmosphere, detailed illustration">Fairy Forest</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Futuristic Kazakh steppe at sunset with high-tech yurts, autonomous drones herding livestock, cyber-ethnic style, wide cinematic view">Kazakh Steppe Future</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Futuristic underwater city beneath clear glass domes, surrounded by colorful fish, coral reefs, and glowing lights, ultra detailed">Underwater City</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="A brave Kazakh warrior standing on a mountain peak facing a giant dragon, dramatic lighting, epic fantasy art">Dragon and Warrior</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Ancient Otrar city with turquoise domes and intricate mosaic walls shining in bright golden sunlight, historical Central Asian architecture">Historic Otrar</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="A sailing ship flying through the sky among clouds and birds at sunset, warm golden light on sails, fantasy concept art">Sky Ship</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Friendly robots of different shapes gardening in a future park, planting flowers and watering plants, colorful cartoon style">Robot Garden</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="Modern futuristic Kazakh school classroom with smart interactive boards, educational drones, and subtle traditional ornaments">Future Kazakh School</span>
+                            <span class="example-chip" data-on-click="useExamplePrompt" data-arg="School students wearing traditional Kazakh national attire standing in front of a school in spring, warm sunny atmosphere, natural portrait">Students in National Attire</span>
                         </div>
                     </div>
 
@@ -115,7 +114,7 @@
                             </div>
                         </div>
 
-                        <button id="generateBtn" type="button" class="home_welcome_tocontent_button" onclick="generateImages()">Суретті генерациялау</button>
+                        <button id="generateBtn" type="button" class="home_welcome_tocontent_button" data-on-click="generateImages">Суретті генерациялау</button>
 
                         <div class="error-container hidden" id="errorContainer">
                             <p class="error-message" id="errorMessage"></p>
@@ -147,8 +146,9 @@
         </div>
     </div>
 
-    <script src="/script/application/imagegenerator.js?v=965"></script>
-    <script src="/script/rating.js?v=965"></script>
+    <script src="/script/act.js?v=966"></script>
+    <script src="/script/application/imagegenerator.js?v=966"></script>
+    <script src="/script/rating.js?v=966"></script>
 </body>
 
 </html>

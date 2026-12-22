@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Ustazium Classroom — сабаққа арналған интерактивті сынып тақтасы: таймер, кездейсоқ оқушы, топтар, бор, құжаттар.">
@@ -13,29 +14,30 @@
     <meta property="og:image" content="https://ustazium.kz/visual/icon/icon_ustazium.png">
     <meta property="og:url" content="https://ustazium.kz/instrument/classroom.html">
 
-    <script src="/script/loader.js?v=965"></script>
-    <script src="/script/gate.js?v=965"></script>
+    <script src="/script/loader.js?v=966"></script>
+    <script src="/script/gate.js?v=966"></script>
     <link rel="icon" type="image/svg+xml" href="/visual/icon/icon_ustazium.svg">
     <title>Интерактивті сынып тақтасы — Ustazium</title>
 
-    <link rel="stylesheet" href="/stylesheet/icons.css?v=965">
+    <link rel="stylesheet" href="/stylesheet/icons.css?v=966">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/script/vendor/qrcode.min.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="/script/vendor/pdf.min.js"></script>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="/script/vendor/jszip.min.js"></script>
+    <script src="/script/vendor/purify.min.js"></script>
+    <script src="/script/vendor/mammoth.browser.min.js"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/stylesheet/fonts.css?v=966">
 
-    <link rel="stylesheet" href="/stylesheet/rating.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=965">
-    <link rel="stylesheet" href="/stylesheet/inline.css?v=965">
-    <script src="/script/cleanurl.js?v=965"></script>
-    <link rel="stylesheet" href="/stylesheet/modal.css?v=965">
-    <script src="/script/modal.js?v=965" defer></script>
+    <link rel="stylesheet" href="/stylesheet/rating.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/style-classroom.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/classroom-utility.css?v=966">
+    <link rel="stylesheet" href="/stylesheet/inline.css?v=966">
+    <script src="/script/cleanurl.js?v=966"></script>
+    <link rel="stylesheet" href="/stylesheet/modal.css?v=966">
+    <script src="/script/modal.js?v=966" defer></script>
 </head>
 
 <body>
@@ -232,7 +234,7 @@
             <div class="cs-about-main">
                 <button type="button" class="cs-about-x" id="csAboutClose" aria-label="Жабу"><i class="fas fa-xmark"></i></button>
                 <div class="ab-head"><img class="ab-ico" src="/visual/icon/icon_classroom.svg" alt="" width="60" height="60"><div class="ab-tt"><h2 id="csAboutTitle">Ustazium Classroom</h2>
-<p class="cs-about-id">APPLICATION?UstaziumClassroom/v1.8(#ustazium9.5.0)/ID:app19_</p></div></div>
+<p class="cs-about-id">APPLICATION?UstaziumClassroom/v1.8(#ustazium9.5.1)/ID:app19_</p></div></div>
                 <div class="cs-about-rate">
                     <p class="summary_title">Қолданбаны бағалаңыз</p>
                     <div class="block" data-id="app19_">
@@ -251,20 +253,11 @@
         </div>
     </div>
 
-    <script src="/script/account.js?v=965"></script>
-    <script src="/script/sfx.js?v=965"></script>
-    <script src="/script/application/classroom.js?v=965"></script>
-    <script src="/script/rating.js?v=965"></script>
-    <script>
-        (function () {
-            var m = document.getElementById("csAbout");
-            var open = function () { m.hidden = false; };
-            var close = function () { m.hidden = true; };
-            document.getElementById("btnAbout").addEventListener("click", open);
-            document.getElementById("csAboutClose").addEventListener("click", close);
-            document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) close(); });
-        })();
-    </script>
+    <script src="/script/account.js?v=966"></script>
+    <script src="/script/sfx.js?v=966"></script>
+    <script src="/script/application/classroom.js?v=966"></script>
+    <script src="/script/rating.js?v=966"></script>
+    <script src="/script/about-panel.js?v=966" data-panel="csAbout" data-open="btnAbout" data-close="csAboutClose"></script>
 
 </body>
 

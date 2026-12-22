@@ -6,4 +6,4 @@ var minutes=0,seconds=0,milliSec=0,interval,index=1,min=document.getElementById(
                <td>${seconds} сек</td>
                <td>${milliSec} мс</td>
           </tr>
-     </tbody>`;tbody.insertAdjacentHTML("beforeend",lapRow)}
+     </tbody>`;tbody.insertAdjacentHTML("beforeend",lapRow)}UstaziumAct({startStopWatch:()=>startStopWatch(),pauseStopWatch:()=>pauseStopWatch(),showLap:()=>showLap(),reset:()=>reset()});

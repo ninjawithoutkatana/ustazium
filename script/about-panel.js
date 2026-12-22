@@ -1,0 +1,1 @@
+(function(){var d=document.currentScript.dataset,m=document.getElementById(d.panel),close=function(){m.hidden=!0};document.getElementById(d.open).addEventListener("click",function(){m.hidden=!1}),document.getElementById(d.close).addEventListener("click",close),document.addEventListener("keydown",function(e){e.key==="Escape"&&!m.hidden&&close()})})();

@@ -1,0 +1,1 @@
+(function(){try{localStorage.getItem("ustazium-vp4:"+location.pathname)===null&&document.documentElement.classList.add("uv-lock")}catch{}setTimeout(function(){document.documentElement.classList.remove("uv-lock")},45e3)})();
