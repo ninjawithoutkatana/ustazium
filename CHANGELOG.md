@@ -11,6 +11,7 @@
 - Support page rebuilt: topics, screenshots, request status and replies on the same page; a dot in the menu shows a new reply.
 - New «Сайт бойынша нұсқаулықтар» window on the support page: questions and answers by section, with search.
 - Password change in the profile and password recovery through support.
+- New home page: a board with mini tools to try, sections with icons, tools by lesson stage and a short start guide.
 - Dark theme: consistent buttons, borders and readable hints on all pages.
 - Mobile: better layout of filters, headings and the «Сайт картасы» page.
 - Faster loading: lighter images, icons and styles; the site is about 40% smaller.
