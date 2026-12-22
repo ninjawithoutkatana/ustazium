@@ -11,6 +11,7 @@
 - «Жоба туралы» page redesigned: compact cards, the license opens in Kazakh or English.
 - Privacy policy and terms of service redesigned: contents on the side, short sections with icons.
 - Footer: links to the privacy policy and the terms of service on every page with a footer.
+- Side menu rebuilt: one column of equal buttons, clearer current page, larger tool buttons.
 - Backgrounds: the dots are replaced with small light shapes on all pages and tool banners.
 
 ## v9.5.0 (build#0127)
