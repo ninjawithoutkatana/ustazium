@@ -9,6 +9,7 @@
 - Fonts and libraries now load from the site itself.
 - The privacy policy is rewritten: what is stored, for how long and how to delete it.
 - «Жоба туралы» page redesigned: compact cards, the license opens in Kazakh or English.
+- Privacy policy and terms of service redesigned: contents on the side, short sections with icons.
 - Footer: links to the privacy policy and the terms of service on every page with a footer.
 - Backgrounds: the dots are replaced with small light shapes on all pages and tool banners.
 
