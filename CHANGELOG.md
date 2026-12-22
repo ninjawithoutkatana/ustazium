@@ -11,7 +11,7 @@
 - Support page rebuilt: topics, screenshots, request status and replies on the same page; a dot in the menu shows a new reply.
 - New «Сайт бойынша нұсқаулықтар» window on the support page: questions and answers by section, with search.
 - Password change in the profile and password recovery through support.
-- New home page: a board with mini tools to try, sections with icons, tools by lesson stage and a short start guide.
+- New home page: a board with mini tools that play by themselves until you try them, sections with icons, tools by lesson stage and a short start guide.
 - Buttons, cards and fields react the same way on every page; cut-off borders on hover and focus are fixed.
 - «Тоқсандық сапа пайызын есептеу»: a more compact table, up to 5 БЖБ fit without scrolling.
 - Dark theme: consistent buttons, borders and readable hints on all pages.
