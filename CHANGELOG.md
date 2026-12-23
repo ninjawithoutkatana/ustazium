@@ -1,5 +1,6 @@
 ## v9.5.1 (build#0127)
 
+- New tool «Рефлексия»: build your own reflection from ready templates or blocks, students answer from their phones by QR code and the results appear live; history and CSV export.
 - Security and privacy update for the whole site.
 - «Тест құрастыру»: in class tests the correct answers appear after the student finishes the test.
 - Live lessons: students see only their own answers; names and answers are removed when the lesson ends.
